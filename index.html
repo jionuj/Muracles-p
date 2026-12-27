@@ -34,14 +34,15 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MIRACLESPROOF" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://miraclesp.xyz https://*.translate.goog; script-src 'self' 'unsafe-inline' https://miraclesp.xyz https://*.translate.goog https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://miraclesp.xyz https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' https://miraclesp.xyz https://fonts.gstatic.com data:; img-src 'self' data: https://miraclesp.xyz https://*.translate.goog https://upload.wikimedia.org https://thumb.wikimedia.org https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://miraclesp.xyz https://*.translate.goog https://miraclesproof-ai.jionuj09.workers.dev https://miraclesproof-admin.jionuj09.workers.dev https://*.wikipedia.org https://api.getbible.net https://bible-api.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com https://translate.googleapis.com https://*.translate.goog; object-src 'none'; base-uri 'self' https://miraclesp.xyz; form-action 'self' https://*.translate.goog" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self' https://miraclesp.xyz https://*.translate.goog; script-src 'self' 'unsafe-inline' https://miraclesp.xyz https://*.translate.goog https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://miraclesp.xyz https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' https://miraclesp.xyz https://fonts.gstatic.com data:; img-src 'self' data: https://miraclesp.xyz https://*.translate.goog https://upload.wikimedia.org https://thumb.wikimedia.org https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://miraclesp.xyz https://*.translate.goog https://miraclesproof-ai.jionuj09.workers.dev https://miraclesproof-admin.jionuj09.workers.dev https://*.wikipedia.org https://api.getbible.net https://bible-api.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com https://translate.googleapis.com https://*.translate.goog; object-src 'none'; base-uri 'self' https://miraclesp.xyz; form-action 'self' https://*.translate.goog" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
   <link rel="apple-touch-icon" href="./assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261226p" />
+  <link rel="stylesheet" href="./styles.css?v=20261227a" />
 </head>
 <body>
   <!-- Live Full-Viewport Three.js WebGL & Custom GLSL Shader Canvas -->
@@ -80,7 +81,7 @@
         <a href="#bible" data-i18n="navBible">Holy Bible</a>
         <a href="#universal" data-i18n="navUniversal">14.5K Index</a>
         <a href="#calendar" data-i18n="navCalendar">Calendar</a>
-        <a href="#councils">Councils</a>
+        <a href="#councils">Vatican &amp; Councils</a>
         <a href="#guide" data-i18n="navGuide">Guide</a>
       </nav>
 
@@ -541,22 +542,31 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-eyebrow ember-eyebrow">Magisterium &amp; Conciliar Sources</p>
-            <h2 class="section-title">Ecumenical Councils &amp; Vatican II</h2>
+            <p class="section-eyebrow ember-eyebrow">Official Holy See Archive &middot; Direct vatican.va Links</p>
+            <h2 class="section-title">Vatican Library, Councils &amp; Magisterium</h2>
             <p class="section-sub">
-              All <strong>21 Ecumenical Councils</strong> recognized by the Catholic Church, all <strong>16 official documents of the Second Vatican Council</strong> (linked directly to <strong>vatican.va</strong>), and <strong>12 classic Church-approved Marian apparitions</strong>. <em>Note:</em> Ecumenical Councils teach universal doctrine; individual canonizations and miracles are decreed by the Pope via the Dicastery for the Causes of Saints.
+              Explore <strong>345 official documents pulled directly from vatican.va</strong> (Catechism, 1983 Code of Canon Law, Roman Curia, Popes <strong>Leo XIV</strong>, Francis, Benedict XVI, St. John Paul II, St. Paul VI, St. John XXIII, Pius XII, Pius XI, Benedict XV, St. Pius X &amp; Leo XIII), plus all <strong>21 Ecumenical Councils</strong>, <strong>16 Vatican II documents</strong>, and <strong>12 classic Church-approved Marian apparitions</strong>.
             </p>
           </div>
-          <a class="btn-secondary" href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/index.htm" target="_blank" rel="noopener noreferrer">Official Vatican II &nearr;</a>
+          <a class="btn-secondary" href="https://www.vatican.va/content/vatican/en.html" target="_blank" rel="noopener noreferrer">Visit vatican.va &nearr;</a>
         </div>
 
-        <div class="uni-mode-switch" id="councils-tabs" role="tablist" aria-label="Councils archive view">
-          <button class="uni-mode-btn active" type="button" data-council-tab="vatican2" role="tab" aria-selected="true">16 Vatican II Documents</button>
+        <div class="uni-mode-switch" id="councils-tabs" role="tablist" aria-label="Vatican and Councils archive view">
+          <button class="uni-mode-btn active" type="button" data-council-tab="vatican" role="tab" aria-selected="true">345 Vatican.va Docs</button>
+          <button class="uni-mode-btn" type="button" data-council-tab="vatican2" role="tab" aria-selected="false">16 Vatican II Docs</button>
           <button class="uni-mode-btn" type="button" data-council-tab="councils" role="tab" aria-selected="false">21 Ecumenical Councils</button>
           <button class="uni-mode-btn" type="button" data-council-tab="apparitions" role="tab" aria-selected="false">12 Approved Apparitions</button>
         </div>
 
+        <div class="vatican-filter-row" id="vatican-filter-row">
+          <input class="vatican-search" id="vatican-search-input" type="search" placeholder="Search encyclicals, Catechism, Canon Law, Leo XIV, Francis…" aria-label="Search official Vatican documents" />
+          <select class="vatican-select" id="vatican-pope-select" aria-label="Filter by Pope or source">
+            <option value="all">All Popes &amp; Holy See Sources</option>
+          </select>
+        </div>
+
         <div class="councils-grid" id="councils-grid"></div>
+        <div class="load-more-row" id="vatican-more-wrap" style="margin-top:20px;"></div>
       </div>
     </section>
   </main>
@@ -794,6 +804,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=20261226p"></script>
+  <script type="module" src="./app.js?v=20261227a"></script>
 </body>
 </html>

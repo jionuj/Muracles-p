@@ -7,10 +7,10 @@ import {
   MONTHS
 } from './data/index.js';
 import { CATHOLIC_BIBLE_BOOKS, FEATURED_PASSAGES } from './data/bible-index.js';
-import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261226p';
+import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261227a';
 import { answerQuestion } from './assistant.js';
-import { initWebGLScene } from './scene3d.js?v=20261226p';
-import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261226p';
+import { initWebGLScene } from './scene3d.js?v=20261227a';
+import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227a';
 
 const FALLBACK_PORTRAIT = './assets/logo.jpg';
 const FALLBACK_ART = './assets/manuscript.jpg';
@@ -81,15 +81,30 @@ function formatRichText(str) {
   return escapeHtml(str).replace(/\*([^*\n]{1,120})\*/g, '<em>$1</em>');
 }
 
+function stripCtrl(s) {
+  return String(s ?? '').replace(/[\x00-\x1F\x7F]/g, '');
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 12000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function safeHttpUrl(url, fallback = '') {
   if (!url) return fallback;
-  const trimmed = String(url).trim();
-  if (trimmed.startsWith('./') || (trimmed.startsWith('/') && !trimmed.startsWith('//'))) {
+  const trimmed = stripCtrl(url).trim();
+  if (!trimmed || trimmed.startsWith('//')) return fallback;
+  if (trimmed.startsWith('./') || trimmed.startsWith('/')) {
     return escapeHtml(trimmed);
   }
   try {
     const parsed = new URL(trimmed);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+    if (parsed.protocol === 'https:') {
       return escapeHtml(parsed.href);
     }
   } catch {
@@ -1858,7 +1873,7 @@ function renderCatalog10k() {
 
 async function initCatalog10k() {
   try {
-    const resp = await fetch('./data/catalog-10k.json?v=20261226p');
+    const resp = await fetch('./data/catalog-10k.json?v=20261227a');
     if (!resp.ok) throw new Error('Catalog fetch failed');
     const data = await resp.json();
     catalogState.categories = data.categories || {};
@@ -1923,7 +1938,7 @@ async function initCatalog10k() {
 
 async function loadExtendedSaints() {
   try {
-    const resp = await fetch('./data/extended-saints.json?v=20261226p');
+    const resp = await fetch('./data/extended-saints.json?v=20261227a');
     if (!resp.ok) return;
     const extras = await resp.json();
     if (!Array.isArray(extras) || extras.length === 0) return;
@@ -2011,7 +2026,7 @@ function applySiteConfigOverrides(cfg) {
       const mainEl = document.querySelector('main');
       mainEl?.parentNode?.insertBefore(banner, mainEl);
     }
-    banner.textContent = cfg.banner.trim().slice(0, 160);
+    banner.textContent = stripCtrl(cfg.banner).trim().slice(0, 160);
     banner.hidden = false;
   } else {
     const existing = document.getElementById('site-announcement-banner');
@@ -2019,11 +2034,11 @@ function applySiteConfigOverrides(cfg) {
   }
   if (typeof cfg.eyebrow === 'string' && cfg.eyebrow.trim()) {
     const node = document.querySelector('[data-i18n="heroEyebrow"]');
-    if (node) node.textContent = cfg.eyebrow.trim().slice(0, 70);
+    if (node) node.textContent = stripCtrl(cfg.eyebrow).trim().slice(0, 70);
   }
   if (typeof cfg.lead === 'string' && cfg.lead.trim()) {
     const node = document.querySelector('[data-i18n="heroLead"]');
-    if (node) node.textContent = cfg.lead.trim().slice(0, 320);
+    if (node) node.textContent = stripCtrl(cfg.lead).trim().slice(0, 320);
   }
   if (typeof cfg.spotlight === 'string' && cfg.spotlight.trim()) {
     const match = SAINTS.find((s) => s.id === cfg.spotlight.trim());
@@ -2037,7 +2052,7 @@ async function fetchLiveSiteConfig() {
     if (localStorage.getItem('mp_admin_worker_ready') !== '1') return;
   } catch { return; }
   try {
-    const resp = await fetch(`${ADMIN_WORKER_URL}/config`, { method: 'GET' });
+    const resp = await fetchWithTimeout(`${ADMIN_WORKER_URL}/config`, { method: 'GET' }, 8000);
     if (!resp.ok) return;
     const data = await resp.json();
     applySiteConfigOverrides(data);
@@ -2096,11 +2111,12 @@ function initAdminStudio() {
       loginStatus.textContent = 'Verifying via private Cloudflare Worker…';
     }
     try {
-      const resp = await fetch(`${ADMIN_WORKER_URL}/login`, {
+      if (el('admin-pass')) el('admin-pass').value = '';
+      const resp = await fetchWithTimeout(`${ADMIN_WORKER_URL}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
-      });
+      }, 10000);
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.token) {
         if (loginStatus) {
@@ -2181,14 +2197,72 @@ function initAdminStudio() {
 
 
 // =====================================================================
-// OFFICIAL ECUMENICAL COUNCILS, VATICAN II & APPROVED APPARITIONS
+// OFFICIAL VATICAN LIBRARY (345 DOCS), COUNCILS & APPROVED APPARITIONS
 // =====================================================================
-let activeCouncilTab = 'vatican2';
+let activeCouncilTab = 'vatican';
+let vaticanDocs = [];
+let vaticanQuery = '';
+let vaticanPope = 'all';
+let vaticanVisible = 24;
+
+function renderVaticanPopes() {
+  const sel = el('vatican-pope-select');
+  if (!sel || sel.options.length > 1) return;
+  const popes = [...new Set(vaticanDocs.map((d) => d.pope))];
+  for (const p of popes) {
+    const opt = document.createElement('option');
+    opt.value = p;
+    const count = vaticanDocs.filter((d) => d.pope === p).length;
+    opt.textContent = `${p} (${count})`;
+    sel.appendChild(opt);
+  }
+}
 
 function renderCouncils() {
   const grid = el('councils-grid');
+  const filterRow = el('vatican-filter-row');
+  const moreWrap = el('vatican-more-wrap');
   if (!grid) return;
-  if (activeCouncilTab === 'vatican2') {
+
+  if (filterRow) filterRow.style.display = activeCouncilTab === 'vatican' ? 'flex' : 'none';
+  if (moreWrap) moreWrap.innerHTML = '';
+
+  if (activeCouncilTab === 'vatican') {
+    if (!vaticanDocs.length) {
+      grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">Loading 345 official documents from Vatican.va archive…</p>';
+      return;
+    }
+    const q = vaticanQuery.trim().toLowerCase();
+    const filtered = vaticanDocs.filter((d) => {
+      if (vaticanPope !== 'all' && d.pope !== vaticanPope) return false;
+      if (q && !(`${d.title} ${d.pope} ${d.type} ${d.year}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    const shown = filtered.slice(0, vaticanVisible);
+    if (!shown.length) {
+      grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">No matching Vatican documents found. Try clearing your search filter.</p>';
+      return;
+    }
+    grid.innerHTML = shown.map((d) => `
+      <article class="council-card">
+        <div class="council-meta">
+          <span class="council-badge">${escapeHtml(d.type)}</span>
+          <span class="council-date">${escapeHtml(d.year || 'Official')}</span>
+        </div>
+        <h3 class="council-title">${escapeHtml(d.title)}</h3>
+        <p class="council-sub">${escapeHtml(d.pope)}</p>
+        <a class="link-subtle council-link" href="${safeHttpUrl(d.url)}" target="_blank" rel="noopener noreferrer">Read on vatican.va &nearr;</a>
+      </article>
+    `).join('');
+    if (moreWrap && filtered.length > shown.length) {
+      const rem = filtered.length - shown.length;
+      moreWrap.innerHTML = `<button class="btn-primary btn-ember" type="button" id="vatican-more-btn">Load 24 More (${rem} remaining)</button>`;
+      el('vatican-more-btn')?.addEventListener('click', () => {
+        vaticanVisible += 24;
+        renderCouncils();
+      });
+    }
+  } else if (activeCouncilTab === 'vatican2') {
     grid.innerHTML = VATICAN_II_DOCUMENTS.map((d) => `
       <article class="council-card">
         <div class="council-meta">
@@ -2229,6 +2303,22 @@ function renderCouncils() {
   }
 }
 
+async function loadVaticanDocs() {
+  try {
+    const resp = await fetchWithTimeout('./data/vatican.json?v=20261227a', {}, 12000);
+    if (!resp.ok) return;
+    const data = await resp.json();
+    vaticanDocs = Array.isArray(data.documents) ? data.documents : [];
+    renderVaticanPopes();
+    renderCouncils();
+  } catch {
+    const grid = el('councils-grid');
+    if (grid && activeCouncilTab === 'vatican') {
+      grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">Unable to load Vatican archive right now. Please refresh.</p>';
+    }
+  }
+}
+
 function initCouncils() {
   const wrap = el('councils-tabs');
   if (!wrap) return;
@@ -2236,6 +2326,7 @@ function initCouncils() {
     const btn = e.target.closest('[data-council-tab]');
     if (!btn) return;
     activeCouncilTab = btn.dataset.councilTab;
+    vaticanVisible = 24;
     wrap.querySelectorAll('.uni-mode-btn').forEach((b) => {
       const active = b === btn;
       b.classList.toggle('active', active);
@@ -2243,7 +2334,18 @@ function initCouncils() {
     });
     renderCouncils();
   });
+  el('vatican-search-input')?.addEventListener('input', (e) => {
+    vaticanQuery = e.target.value || '';
+    vaticanVisible = 24;
+    renderCouncils();
+  });
+  el('vatican-pope-select')?.addEventListener('change', (e) => {
+    vaticanPope = e.target.value || 'all';
+    vaticanVisible = 24;
+    renderCouncils();
+  });
   renderCouncils();
+  void loadVaticanDocs();
 }
 
 init();

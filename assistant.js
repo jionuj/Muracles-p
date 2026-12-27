@@ -34,9 +34,11 @@ function fmt(s) {
 
 function safeUrl(u) {
   if (!u) return '';
+  const clean = String(u).replace(/[\x00-\x1F\x7F]/g, '').trim();
+  if (!clean || clean.startsWith('//')) return '';
   try {
-    const p = new URL(String(u));
-    return p.protocol === 'https:' || p.protocol === 'http:' ? esc(p.href) : '';
+    const p = new URL(clean);
+    return p.protocol === 'https:' ? esc(p.href) : '';
   } catch {
     return '';
   }

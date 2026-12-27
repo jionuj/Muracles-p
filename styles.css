@@ -5811,3 +5811,47 @@ section[id] {
   font-size: 0.78rem;
   align-self: flex-start;
 }
+
+
+/* v5.7: Vatican Library Filter Bar */
+.vatican-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.vatican-search,
+.vatican-select {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(13, 13, 20, 0.72);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  outline: none;
+}
+.vatican-search {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.vatican-select {
+  flex: 0 1 260px;
+  min-width: 0;
+  cursor: pointer;
+}
+.vatican-search:focus,
+.vatican-select:focus {
+  border-color: var(--ember);
+}
+[data-theme="light"] .vatican-search,
+[data-theme="light"] .vatican-select {
+  background: rgba(255, 252, 246, 0.95);
+  border-color: rgba(58, 42, 28, 0.2);
+  color: #231A14;
+}
+@media (max-width: 640px) {
+  .vatican-select {
+    flex: 1 1 100%;
+  }
+}

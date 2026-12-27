@@ -27,7 +27,7 @@ export const ECUMENICAL_COUNCILS = [
   { num: 17, name: 'Council of Basel–Ferrara–Florence', year: '1431–1445', pope: 'Eugene IV', focus: 'Issued decrees of union with Eastern Churches and clarified the seven sacraments.', url: 'https://www.papalencyclicals.net/councils/ecum17.htm' },
   { num: 18, name: 'Fifth Lateran Council', year: '1512–1517', pope: 'Julius II / Leo X', focus: 'Passed pre-Reformation disciplinary decrees and affirmed the immortality of the human soul.', url: 'https://www.papalencyclicals.net/councils/ecum18.htm' },
   { num: 19, name: 'Council of Trent', year: '1545–1563', pope: 'Paul III / Pius IV', focus: 'Defined the 73-book Catholic biblical canon, justification, seven sacraments, the Mass, and seminaries.', url: 'https://www.papalencyclicals.net/councils/trent.htm' },
-  { num: 20, name: 'First Vatican Council (Vatican I)', year: '1869–1870', pope: 'Bl. Pius IX', focus: 'Promulgated Dei Filius (faith and reason) and Pastor Aeternus (papal primacy and infallibility ex cathedra).', url: 'https://www.vatican.va/archive/hist_councils/i_vatican_council/index.htm' },
+  { num: 20, name: 'First Vatican Council (Vatican I)', year: '1869–1870', pope: 'Bl. Pius IX', focus: 'Promulgated Dei Filius (faith and reason) and Pastor Aeternus (papal primacy and infallibility ex cathedra).', url: 'https://www.vatican.va/archive/hist_councils/index.htm' },
   { num: 21, name: 'Second Vatican Council (Vatican II)', year: '1962–1965', pope: 'St. John XXIII / St. Paul VI', focus: 'Promulgated 16 pastoral & dogmatic documents renewing liturgy, Scripture, ecclesiology, and mission in the modern world.', url: 'https://www.vatican.va/archive/hist_councils/ii_vatican_council/index.htm' }
 ];
 
@@ -58,7 +58,7 @@ export const APPROVED_APPARITIONS = [
   { name: 'Our Lady of Lourdes', location: 'Lourdes, France', year: '1858', status: 'Approved by Bishop (1862) & Universal Feast', url: 'https://www.lourdes-france.org/en/' },
   { name: 'Our Lady of Champion', location: 'Wisconsin, United States', year: '1859', status: 'Approved by Bishop (2010)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Champion' },
   { name: 'Our Lady of Pontmain', location: 'Mayenne, France', year: '1871', status: 'Approved by Bishop (1872)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Pontmain' },
-  { name: 'Our Lady of Knock', location: 'County Mayo, Ireland', year: '1879', status: 'Approved Pilgrimage & Papal Visits', url: 'https://www.knockshrine.ie/' },
+  { name: 'Our Lady of Knock', location: 'County Mayo, Ireland', year: '1879', status: 'Approved Pilgrimage & Papal Visits', url: 'https://en.wikipedia.org/wiki/Knock_Shrine' },
   { name: 'Our Lady of Fátima', location: 'Fátima, Portugal', year: '1917', status: 'Approved by Bishop (1930) & Universal Feast', url: 'https://www.fatima.pt/en' },
   { name: 'Our Lady of Beauraing', location: 'Beauraing, Belgium', year: '1932–1933', status: 'Approved by Bishop (1949)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Beauraing' },
   { name: 'Our Lady of Banneux', location: 'Banneux, Belgium', year: '1933', status: 'Approved by Bishop (1949)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Banneux' },

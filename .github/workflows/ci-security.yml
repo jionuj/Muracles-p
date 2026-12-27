@@ -21,18 +21,23 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Run JavaScript syntax check
+      - name: Run JavaScript syntax check (all modules)
         run: |
           node --check app.js
           node --check assistant.js
+          node --check scene3d.js
+          node --check data/councils.js
+          node --check data/i18n.js
+          node --check vendor/three.module.min.js
 
-      - name: Validate saints, Bible, languages & 14k catalog integrity
+      - name: Validate saints, Bible, councils, Vatican & catalog integrity
         run: |
           node --input-type=module -e "
             import fs from 'fs';
             import { SAINTS, MIRACLE_SPOTLIGHTS } from './data/index.js';
             import { CATHOLIC_BIBLE_BOOKS } from './data/bible-index.js';
             import { WORLD_LANGUAGES } from './data/i18n.js';
+            import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js';
             const ids = new Set();
             for (const s of SAINTS) {
               if (ids.has(s.id)) throw new Error('Duplicate ID: ' + s.id);
@@ -45,26 +50,46 @@ jobs:
               }
             }
             if (CATHOLIC_BIBLE_BOOKS.length !== 73) throw new Error('Expected 73 Catholic Bible books');
+            if (ECUMENICAL_COUNCILS.length !== 21) throw new Error('Expected 21 Ecumenical Councils');
+            if (VATICAN_II_DOCUMENTS.length !== 16) throw new Error('Expected 16 Vatican II docs');
+            const ext = JSON.parse(fs.readFileSync('./data/extended-saints.json', 'utf8'));
+            if (!Array.isArray(ext) || ext.length < 1500) throw new Error('Unexpected extended-saints count: ' + ext.length);
             const catalog = JSON.parse(fs.readFileSync('./data/catalog-10k.json', 'utf8'));
             if (catalog.total !== catalog.entries.length || catalog.total < 10000) {
               throw new Error('Catalog integrity check failed: ' + catalog.total);
             }
-            console.log('Verified', SAINTS.length, 'saints,', MIRACLE_SPOTLIGHTS.length, 'spotlights,', CATHOLIC_BIBLE_BOOKS.length, 'Bible books,', WORLD_LANGUAGES.length, 'languages,', catalog.total, 'catalog entries.');
+            const vatican = JSON.parse(fs.readFileSync('./data/vatican.json', 'utf8'));
+            if (vatican.total !== vatican.documents.length || vatican.total < 300) {
+              throw new Error('Vatican dataset integrity failed: ' + vatican.total);
+            }
+            for (const d of vatican.documents) {
+              if (!String(d.url || '').startsWith('https://www.vatican.va/')) {
+                throw new Error('Non-vatican.va URL found: ' + d.url);
+              }
+            }
+            console.log('Verified:', SAINTS.length, 'core,', ext.length, 'extended,', catalog.total, 'catalog,', vatican.total, 'vatican.va docs,', CATHOLIC_BIBLE_BOOKS.length, 'Bible books,', WORLD_LANGUAGES.length, 'languages,', APPROVED_APPARITIONS.length, 'apparitions.');
           "
 
-      - name: Static XSS, CSP & external link security checks
+      - name: Static XSS, secrets, HTTPS & external link security checks
         run: |
-          if grep -E '\son(error|click|load|submit|change|input)=' index.html app.js assistant.js; then
+          if grep -En '\son(error|click|load|submit|change|input|mouseover|mouseout|focus|blur|keydown|keyup)=' index.html app.js assistant.js scene3d.js; then
             echo "Found forbidden inline event handler!"
             exit 1
           fi
-          if grep -E '\b(eval\(|new Function\(|document\.write\()' app.js assistant.js; then
+          if grep -En '\b(eval\(|new Function\(|document\.write\(|outerHTML\s*=|insertAdjacentHTML\()' app.js assistant.js scene3d.js; then
             echo "Found forbidden dangerous JavaScript sink!"
             exit 1
           fi
-          # Ensure every target="_blank" link in HTML/JS carries rel="noopener noreferrer"
+          if grep -En 'javascript:|nvapi-|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AIza[A-Za-z0-9_-]{30,}|BEGIN [A-Z ]*PRIVATE KEY' index.html app.js assistant.js scene3d.js data/councils.js data/i18n.js; then
+            echo "Found potential secret or unsafe URI scheme!"
+            exit 1
+          fi
           if grep -n 'target="_blank"' index.html app.js assistant.js | grep -v 'noopener'; then
             echo "Found target=_blank link missing rel=noopener noreferrer!"
             exit 1
           fi
-          echo "Security checks passed."
+          if grep -En 'http://' index.html app.js assistant.js scene3d.js data/councils.js | grep -vE 'www\.w3\.org|sitemaps\.org'; then
+            echo "Found insecure http:// link!"
+            exit 1
+          fi
+          echo "All security checks passed."
