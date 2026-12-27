@@ -7,10 +7,10 @@ import {
   MONTHS
 } from './data/index.js';
 import { CATHOLIC_BIBLE_BOOKS, FEATURED_PASSAGES } from './data/bible-index.js';
-import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261227c';
+import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261227d';
 import { answerQuestion } from './assistant.js';
-import { initWebGLScene } from './scene3d.js?v=20261227c';
-import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227c';
+import { initWebGLScene } from './scene3d.js?v=20261227d';
+import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227d';
 
 const FALLBACK_PORTRAIT = './assets/logo.jpg';
 const FALLBACK_ART = './assets/manuscript.jpg';
@@ -1873,7 +1873,7 @@ function renderCatalog10k() {
 
 async function initCatalog10k() {
   try {
-    const resp = await fetch('./data/catalog-10k.json?v=20261227c');
+    const resp = await fetch('./data/catalog-10k.json?v=20261227d');
     if (!resp.ok) throw new Error('Catalog fetch failed');
     const data = await resp.json();
     catalogState.categories = data.categories || {};
@@ -1938,7 +1938,7 @@ async function initCatalog10k() {
 
 async function loadExtendedSaints() {
   try {
-    const resp = await fetch('./data/extended-saints.json?v=20261227c');
+    const resp = await fetch('./data/extended-saints.json?v=20261227d');
     if (!resp.ok) return;
     const extras = await resp.json();
     if (!Array.isArray(extras) || extras.length === 0) return;
@@ -1957,7 +1957,7 @@ async function loadExtendedSaints() {
     const miraclesStr = getTotalMiracles().toLocaleString();
     if (el('stat-saints')) el('stat-saints').textContent = saintsStr;
     if (el('stat-miracles')) el('stat-miracles').textContent = miraclesStr;
-    const catStr = catalogState.loaded ? catalogState.entries.length.toLocaleString() : '14,502';
+    const catStr = catalogState.loaded ? catalogState.entries.length.toLocaleString() : '14,559';
     const subD = document.querySelector('.ai-sub-desktop');
     const subM = document.querySelector('.ai-sub-mobile');
     if (subD) subD.textContent = `${saintsStr} Saints · 73-Book Bible · ${catStr} Index`;
@@ -2355,8 +2355,8 @@ function renderCouncils() {
 async function loadVaticanDocs() {
   try {
     const [vResp, pResp] = await Promise.all([
-      fetchWithTimeout('./data/vatican.json?v=20261227c', {}, 12000),
-      fetchWithTimeout('./data/papal-canonizations.json?v=20261227c', {}, 12000)
+      fetchWithTimeout('./data/vatican.json?v=20261227d', {}, 12000),
+      fetchWithTimeout('./data/papal-canonizations.json?v=20261227d', {}, 12000)
     ]);
     if (vResp.ok) {
       const vData = await vResp.json();
