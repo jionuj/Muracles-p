@@ -176,7 +176,7 @@ export function initWebGLScene() {
 
   const texLoader = new THREE.TextureLoader();
   let crossReady = false;
-  const crossTex = texLoader.load('./assets/st-thomas-cross.png?v=20261227a', (tex) => {
+  const crossTex = texLoader.load('./assets/st-thomas-cross.png?v=20261227b', (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.minFilter = THREE.LinearMipmapLinearFilter;
     tex.magFilter = THREE.LinearFilter;

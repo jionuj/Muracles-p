@@ -7,10 +7,10 @@ import {
   MONTHS
 } from './data/index.js';
 import { CATHOLIC_BIBLE_BOOKS, FEATURED_PASSAGES } from './data/bible-index.js';
-import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261227a';
+import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261227b';
 import { answerQuestion } from './assistant.js';
-import { initWebGLScene } from './scene3d.js?v=20261227a';
-import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227a';
+import { initWebGLScene } from './scene3d.js?v=20261227b';
+import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227b';
 
 const FALLBACK_PORTRAIT = './assets/logo.jpg';
 const FALLBACK_ART = './assets/manuscript.jpg';
@@ -1873,7 +1873,7 @@ function renderCatalog10k() {
 
 async function initCatalog10k() {
   try {
-    const resp = await fetch('./data/catalog-10k.json?v=20261227a');
+    const resp = await fetch('./data/catalog-10k.json?v=20261227b');
     if (!resp.ok) throw new Error('Catalog fetch failed');
     const data = await resp.json();
     catalogState.categories = data.categories || {};
@@ -1938,7 +1938,7 @@ async function initCatalog10k() {
 
 async function loadExtendedSaints() {
   try {
-    const resp = await fetch('./data/extended-saints.json?v=20261227a');
+    const resp = await fetch('./data/extended-saints.json?v=20261227b');
     if (!resp.ok) return;
     const extras = await resp.json();
     if (!Array.isArray(extras) || extras.length === 0) return;
@@ -1957,7 +1957,7 @@ async function loadExtendedSaints() {
     const miraclesStr = getTotalMiracles().toLocaleString();
     if (el('stat-saints')) el('stat-saints').textContent = saintsStr;
     if (el('stat-miracles')) el('stat-miracles').textContent = miraclesStr;
-    const catStr = catalogState.loaded ? catalogState.entries.length.toLocaleString() : '14,580';
+    const catStr = catalogState.loaded ? catalogState.entries.length.toLocaleString() : '14,582';
     const subD = document.querySelector('.ai-sub-desktop');
     const subM = document.querySelector('.ai-sub-mobile');
     if (subD) subD.textContent = `${saintsStr} Saints · 73-Book Bible · ${catStr} Index`;
@@ -2201,30 +2201,43 @@ function initAdminStudio() {
 // =====================================================================
 let activeCouncilTab = 'vatican';
 let vaticanDocs = [];
+let papalRecords = [];
 let vaticanQuery = '';
 let vaticanPope = 'all';
 let vaticanVisible = 24;
 
 function renderVaticanPopes() {
   const sel = el('vatican-pope-select');
-  if (!sel || sel.options.length > 1) return;
-  const popes = [...new Set(vaticanDocs.map((d) => d.pope))];
+  if (!sel) return;
+  const list = activeCouncilTab === 'papal' ? papalRecords : vaticanDocs;
+  const prev = vaticanPope;
+  sel.innerHTML = '<option value="all">All Popes &amp; Holy See Sources</option>';
+  const popes = [...new Set(list.map((d) => d.pope))];
   for (const p of popes) {
     const opt = document.createElement('option');
     opt.value = p;
-    const count = vaticanDocs.filter((d) => d.pope === p).length;
+    const count = list.filter((d) => d.pope === p).length;
     opt.textContent = `${p} (${count})`;
     sel.appendChild(opt);
   }
+  if (popes.includes(prev)) sel.value = prev;
+  else { sel.value = 'all'; vaticanPope = 'all'; }
 }
 
 function renderCouncils() {
   const grid = el('councils-grid');
   const filterRow = el('vatican-filter-row');
   const moreWrap = el('vatican-more-wrap');
+  const searchInp = el('vatican-search-input');
   if (!grid) return;
 
-  if (filterRow) filterRow.style.display = activeCouncilTab === 'vatican' ? 'flex' : 'none';
+  const showFilter = activeCouncilTab === 'vatican' || activeCouncilTab === 'papal';
+  if (filterRow) filterRow.style.display = showFilter ? 'flex' : 'none';
+  if (searchInp) {
+    searchInp.placeholder = activeCouncilTab === 'papal'
+      ? 'Search canonized saint, date, Pope (e.g. Carlo Acutis, Leo XIV, Francis)…'
+      : 'Search encyclicals, Catechism, Canon Law, Leo XIV, Francis…';
+  }
   if (moreWrap) moreWrap.innerHTML = '';
 
   if (activeCouncilTab === 'vatican') {
@@ -2252,6 +2265,42 @@ function renderCouncils() {
         <h3 class="council-title">${escapeHtml(d.title)}</h3>
         <p class="council-sub">${escapeHtml(d.pope)}</p>
         <a class="link-subtle council-link" href="${safeHttpUrl(d.url)}" target="_blank" rel="noopener noreferrer">Read on vatican.va &nearr;</a>
+      </article>
+    `).join('');
+    if (moreWrap && filtered.length > shown.length) {
+      const rem = filtered.length - shown.length;
+      moreWrap.innerHTML = `<button class="btn-primary btn-ember" type="button" id="vatican-more-btn">Load 24 More (${rem} remaining)</button>`;
+      el('vatican-more-btn')?.addEventListener('click', () => {
+        vaticanVisible += 24;
+        renderCouncils();
+      });
+    }
+  } else if (activeCouncilTab === 'papal') {
+    if (!papalRecords.length) {
+      grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">Loading 372 papal canonization records…</p>';
+      return;
+    }
+    const q = vaticanQuery.trim().toLowerCase();
+    const filtered = papalRecords.filter((r) => {
+      if (vaticanPope !== 'all' && r.pope !== vaticanPope) return false;
+      if (q && !(`${r.name} ${r.pope} ${r.date} ${r.place}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    const shown = filtered.slice(0, vaticanVisible);
+    if (!shown.length) {
+      grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">No matching papal canonization records found.</p>';
+      return;
+    }
+    grid.innerHTML = shown.map((r) => `
+      <article class="council-card">
+        <div class="council-meta">
+          <span class="council-badge approved">Canonized</span>
+          <span class="council-date">${escapeHtml(r.date)}</span>
+        </div>
+        <h3 class="council-title">${escapeHtml(r.name)}</h3>
+        <p class="council-sub">${escapeHtml(r.pope)}</p>
+        ${r.place ? `<p class="council-desc">${escapeHtml(r.place)}</p>` : ''}
+        <a class="link-subtle council-link" href="${safeHttpUrl(r.url)}" target="_blank" rel="noopener noreferrer">Source Record &nearr;</a>
       </article>
     `).join('');
     if (moreWrap && filtered.length > shown.length) {
@@ -2305,15 +2354,23 @@ function renderCouncils() {
 
 async function loadVaticanDocs() {
   try {
-    const resp = await fetchWithTimeout('./data/vatican.json?v=20261227a', {}, 12000);
-    if (!resp.ok) return;
-    const data = await resp.json();
-    vaticanDocs = Array.isArray(data.documents) ? data.documents : [];
+    const [vResp, pResp] = await Promise.all([
+      fetchWithTimeout('./data/vatican.json?v=20261227b', {}, 12000),
+      fetchWithTimeout('./data/papal-canonizations.json?v=20261227b', {}, 12000)
+    ]);
+    if (vResp.ok) {
+      const vData = await vResp.json();
+      vaticanDocs = Array.isArray(vData.documents) ? vData.documents : [];
+    }
+    if (pResp.ok) {
+      const pData = await pResp.json();
+      papalRecords = Array.isArray(pData.records) ? pData.records : [];
+    }
     renderVaticanPopes();
     renderCouncils();
   } catch {
     const grid = el('councils-grid');
-    if (grid && activeCouncilTab === 'vatican') {
+    if (grid && (activeCouncilTab === 'vatican' || activeCouncilTab === 'papal')) {
       grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">Unable to load Vatican archive right now. Please refresh.</p>';
     }
   }
@@ -2327,11 +2384,15 @@ function initCouncils() {
     if (!btn) return;
     activeCouncilTab = btn.dataset.councilTab;
     vaticanVisible = 24;
+    vaticanPope = 'all';
+    vaticanQuery = '';
+    if (el('vatican-search-input')) el('vatican-search-input').value = '';
     wrap.querySelectorAll('.uni-mode-btn').forEach((b) => {
       const active = b === btn;
       b.classList.toggle('active', active);
       b.setAttribute('aria-selected', String(active));
     });
+    renderVaticanPopes();
     renderCouncils();
   });
   el('vatican-search-input')?.addEventListener('input', (e) => {
