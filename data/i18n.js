@@ -14,7 +14,7 @@ export const UI_TRANSLATIONS = {
     navGuide: 'Guide',
     heroEyebrow: 'Illustrated Compendium · 1st to 21st Century',
     heroTitle: 'Lives of Grace,<br />Stories of Wonder',
-    heroLead: 'An illustrated Catholic archive pairing historic art, shrine photos, 2,392 curated biographies, 2,482 labeled miracles & accounts, the 73-book Catholic Bible, and 14,587 indexed entries: saints, blesseds, Venerables, miracles and shrines.',
+    heroLead: 'An illustrated Catholic archive pairing historic art, shrine photos, 2,392 curated biographies, 2,531 labeled miracles & accounts, the 73-book Catholic Bible, and 14,587 indexed entries: saints, blesseds, Venerables, miracles and shrines.',
     searchPlaceholder: 'Search saint, miracle, India, healing, Bible…',
     searchBtn: 'Explore Archive',
     bibleEyebrow: 'Complete Sacred Scripture · All 73 Books',

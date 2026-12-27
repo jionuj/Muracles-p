@@ -5855,3 +5855,472 @@ section[id] {
     flex: 1 1 100%;
   }
 }
+
+/* =====================================================================
+   v6.2: SAVED SAINTS BOOKMARKS & DAILY CATHOLIC COMPANION (#devotions)
+   ===================================================================== */
+.results-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.saved-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 16, 24, 0.65);
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.saved-filter-btn:hover,
+.saved-filter-btn.active {
+  border-color: var(--ember);
+  color: var(--ember);
+  background: rgba(212, 175, 55, 0.12);
+}
+[data-theme="light"] .saved-filter-btn {
+  background: rgba(255, 252, 246, 0.92);
+  border-color: rgba(58, 42, 28, 0.2);
+  color: #3A2A1C;
+}
+[data-theme="light"] .saved-filter-btn.active {
+  background: rgba(180, 128, 42, 0.16);
+  border-color: #9A6B1A;
+  color: #6B440C;
+}
+
+.saint-save-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(9, 10, 15, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+.saint-save-btn:hover {
+  transform: scale(1.08);
+  border-color: var(--ember);
+  color: var(--ember);
+}
+.saint-save-btn.saved {
+  background: rgba(212, 175, 55, 0.24);
+  border-color: var(--ember);
+  color: #F8D568;
+}
+
+.modal-era-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.modal-save-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.modal-save-btn:hover,
+.modal-save-btn.saved {
+  background: rgba(212, 175, 55, 0.18);
+  border-color: var(--ember);
+  color: #F8D568;
+}
+[data-theme="light"] .modal-save-btn {
+  background: rgba(58, 42, 28, 0.06);
+  border-color: rgba(58, 42, 28, 0.22);
+  color: #2B2018;
+}
+[data-theme="light"] .modal-save-btn.saved {
+  background: rgba(180, 128, 42, 0.18);
+  border-color: #9A6B1A;
+  color: #6B440C;
+}
+
+#devotions {
+  scroll-margin-top: 96px;
+}
+
+.liturgical-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: linear-gradient(135deg, rgba(16, 17, 26, 0.84), rgba(10, 10, 16, 0.76));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  margin-bottom: 22px;
+}
+.lit-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.lit-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.22);
+}
+.lit-eyebrow {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.lit-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+.lit-note {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.lit-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.lit-chip-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ember);
+  font-weight: 700;
+}
+.lit-rosary-jump {
+  white-space: nowrap;
+}
+[data-theme="light"] .liturgical-banner {
+  background: linear-gradient(135deg, rgba(255, 252, 245, 0.96), rgba(247, 239, 224, 0.92));
+  border-color: rgba(154, 107, 26, 0.26);
+}
+[data-theme="light"] .lit-swatch {
+  border-color: rgba(58, 42, 28, 0.25);
+}
+
+.devotion-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.rosary-mystery-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.mystery-tab {
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 15, 22, 0.72);
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.mystery-tab strong {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.mystery-tab span {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.mystery-tab:hover,
+.mystery-tab.active {
+  border-color: var(--ember);
+  background: rgba(212, 175, 55, 0.12);
+}
+[data-theme="light"] .mystery-tab {
+  background: rgba(255, 252, 246, 0.92);
+  border-color: rgba(58, 42, 28, 0.16);
+}
+[data-theme="light"] .mystery-tab.active {
+  background: rgba(180, 128, 42, 0.15);
+  border-color: #9A6B1A;
+}
+
+.rosary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.rosary-active-card,
+.rosary-list-card,
+.guide-ref-card {
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(13, 14, 21, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+[data-theme="light"] .rosary-active-card,
+[data-theme="light"] .rosary-list-card,
+[data-theme="light"] .guide-ref-card {
+  background: rgba(255, 252, 246, 0.95);
+  border-color: rgba(58, 42, 28, 0.16);
+}
+
+.rosary-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+.rosary-progress-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+[data-theme="light"] .rosary-progress-bar {
+  background: rgba(58, 42, 28, 0.1);
+}
+.rosary-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #B88728, #F0CA67);
+  transition: width 0.25s ease;
+}
+.rosary-current-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--ink);
+}
+.rosary-fruit {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  color: var(--ember);
+}
+.rosary-reflection {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.rosary-beads {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.rosary-bead {
+  aspect-ratio: 1;
+  min-width: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-muted);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
+}
+.rosary-bead:hover {
+  transform: scale(1.07);
+  border-color: var(--ember);
+}
+.rosary-bead.done {
+  background: radial-gradient(circle at 30% 30%, #F8DF8A, #B58222);
+  border-color: #F4CF6C;
+  color: #151008;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+}
+[data-theme="light"] .rosary-bead {
+  border-color: rgba(58, 42, 28, 0.24);
+  background: rgba(58, 42, 28, 0.05);
+  color: #4A392C;
+}
+.rosary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.rosary-hint {
+  margin: 12px 0 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.rosary-list-card h4 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+.rosary-decade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.decade-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.decade-row strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.decade-row small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.decade-row.active {
+  border-color: var(--ember);
+  background: rgba(212, 175, 55, 0.12);
+}
+.decade-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ember);
+}
+.decade-row.done .decade-num {
+  background: rgba(212, 175, 55, 0.25);
+  border-color: var(--ember);
+}
+[data-theme="light"] .decade-row {
+  border-color: rgba(58, 42, 28, 0.14);
+  background: rgba(58, 42, 28, 0.02);
+}
+[data-theme="light"] .decade-row.active {
+  background: rgba(180, 128, 42, 0.14);
+  border-color: #9A6B1A;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.guide-ref-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.guide-ref-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+.guide-ref-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-soft);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+.guide-ref-list li + li {
+  margin-top: 5px;
+}
+
+@media (max-width: 960px) {
+  .rosary-mystery-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rosary-grid {
+    grid-template-columns: 1fr;
+  }
+  .lit-right {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 520px) {
+  .rosary-beads {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .rosary-mystery-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .liturgical-banner {
+    padding: 16px;
+  }
+  .rosary-active-card,
+  .rosary-list-card,
+  .guide-ref-card {
+    padding: 16px;
+  }
+}

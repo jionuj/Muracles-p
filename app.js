@@ -7,10 +7,11 @@ import {
   MONTHS
 } from './data/index.js';
 import { CATHOLIC_BIBLE_BOOKS, FEATURED_PASSAGES } from './data/bible-index.js';
-import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261227f';
+import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261227g';
 import { answerQuestion } from './assistant.js';
-import { initWebGLScene } from './scene3d.js?v=20261227f';
-import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227f';
+import { initWebGLScene } from './scene3d.js?v=20261227g';
+import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227g';
+import { getLiturgicalSeason, ROSARY_MYSTERIES, getTodaysMysteryKey, CATHOLIC_GUIDES, DEVOTION_LINKS } from './data/devotions.js?v=20261227g';
 
 const FALLBACK_PORTRAIT = './assets/logo.jpg';
 const FALLBACK_ART = './assets/manuscript.jpg';
@@ -36,6 +37,7 @@ const state = {
   miracle: 'all',
   letter: 'all',
   sort: 'alpha',
+  onlySaved: false,
   visibleCount: PAGE_STEP,
   selectedMonth: new Date().getMonth() + 1,
   activeSaintId: null,
@@ -605,18 +607,20 @@ function getFilteredSaints() {
   const q = state.search.trim().toLowerCase();
 
   let list = SAINTS.filter((saint) => {
+    if (state.onlySaved && !savedSaintsSet.has(saint.id)) return false;
     if (state.era !== 'all' && saint.era !== state.era) return false;
     if (state.region !== 'All Regions' && saint.region !== state.region) return false;
-    if (state.miracle !== 'all' && !saint.miracleCategories.includes(state.miracle)) return false;
-    if (state.letter !== 'all' && cleanSortName(saint)[0].toUpperCase() !== state.letter) return false;
+    if (state.miracle !== 'all' && !(saint.miracleCategories || []).includes(state.miracle)) return false;
+    if (state.letter !== 'all' && (cleanSortName(saint)[0] || '').toUpperCase() !== state.letter) return false;
 
     if (q) {
       const haystack = [
         saint.name, saint.fullName, saint.title, saint.origin, saint.region,
-        saint.feastDay, saint.shortSummary, ...saint.patronage, ...saint.symbols,
-        ...saint.story,
-        ...saint.miracles.map((m) => `${m.title} ${m.type} ${m.description} ${m.explanation}`),
-        saint.explanation.historicalContext, saint.explanation.spiritualMeaning
+        saint.feastDay, saint.shortSummary, saint.canonized,
+        ...(saint.patronage || []), ...(saint.symbols || []),
+        ...(saint.story || []),
+        ...(saint.miracles || []).map((m) => `${m.title || ''} ${m.type || ''} ${m.description || ''} ${m.explanation || ''}`),
+        saint.explanation?.historicalContext || '', saint.explanation?.spiritualMeaning || ''
       ].join(' ').toLowerCase();
       return haystack.includes(q);
     }
@@ -626,11 +630,11 @@ function getFilteredSaints() {
   if (state.sort === 'alpha') {
     list.sort((a, b) => cleanSortName(a).localeCompare(cleanSortName(b)));
   } else if (state.sort === 'chronological') {
-    list.sort((a, b) => a.birthYear - b.birthYear);
+    list.sort((a, b) => (a.birthYear || 0) - (b.birthYear || 0));
   } else if (state.sort === 'newest') {
-    list.sort((a, b) => b.birthYear - a.birthYear);
+    list.sort((a, b) => (b.birthYear || 0) - (a.birthYear || 0));
   } else if (state.sort === 'feast') {
-    list.sort((a, b) => (a.feastMonth * 100 + a.feastDate) - (b.feastMonth * 100 + b.feastDate));
+    list.sort((a, b) => ((a.feastMonth || 99) * 100 + (a.feastDate || 99)) - ((b.feastMonth || 99) * 100 + (b.feastDate || 99)));
   }
 
   return list;
@@ -645,7 +649,10 @@ function renderDirectory() {
   const resetBtn = el('reset-filters-btn');
   const moreWrap = el('load-more-wrap');
 
+  updateSavedUiCounters();
+
   const isFiltered =
+    state.onlySaved ||
     state.search.trim() !== '' ||
     state.era !== 'all' ||
     state.region !== 'All Regions' ||
@@ -667,7 +674,8 @@ function renderDirectory() {
   empty.hidden = true;
   grid.innerHTML = visible.map((saint) => {
     const era = getEraLabel(saint.era);
-    const mCount = saint.miracles.length;
+    const mCount = (saint.miracles || []).length;
+    const isSaved = savedSaintsSet.has(saint.id);
     return `
       <article class="saint-card" data-open-saint="${escapeHtml(saint.id)}" role="button" tabindex="0" aria-label="Read about ${escapeHtml(saint.name)}">
         <div class="saint-portrait${!saint.image ? ' is-fallback' : ''}">
@@ -679,6 +687,7 @@ function renderDirectory() {
             referrerpolicy="no-referrer"
           />
           <span class="saint-era-badge">${escapeHtml(era.numeral)} &middot; ${escapeHtml(saint.region === 'Middle East & Africa' ? 'East & Africa' : saint.region)}</span>
+          <button class="saint-save-btn${isSaved ? ' saved' : ''}" type="button" data-save-saint="${escapeHtml(saint.id)}" aria-label="${isSaved ? 'Remove from saved saints' : 'Save saint'}" aria-pressed="${isSaved}" title="${isSaved ? 'Saved' : 'Save saint'}">${isSaved ? '&#9733;' : '&#9734;'}</button>
           <div class="saint-feast-pill">
             <span>Feast: ${escapeHtml(saint.feastDay)}</span>
             <span class="saint-miracle-count">${mCount} miracle${mCount === 1 ? '' : 's'}</span>
@@ -690,7 +699,7 @@ function renderDirectory() {
           <p class="saint-card-dates">${escapeHtml(saint.lived)}${saint.origin && !saint.title.toLowerCase().includes(saint.origin.toLowerCase().slice(0, 16)) && !saint.origin.toLowerCase().includes(saint.title.toLowerCase().slice(0, 16)) ? ` &middot; ${escapeHtml(saint.origin)}` : ''}</p>
           <p class="saint-card-summary">${formatRichText(saint.shortSummary)}</p>
           <div class="patron-row">
-            ${saint.patronage.slice(0, 3).map((p) => `<span class="patron-tag">${escapeHtml(p)}</span>`).join('')}
+            ${(saint.patronage || []).slice(0, 3).map((p) => `<span class="patron-tag">${escapeHtml(p)}</span>`).join('')}
           </div>
         </div>
       </article>
@@ -726,16 +735,17 @@ function renderDirectory() {
 }
 
 function resetFilters() {
+  state.onlySaved = false;
   state.search = '';
   state.era = 'all';
   state.region = 'All Regions';
   state.miracle = 'all';
   state.letter = 'all';
   state.visibleCount = PAGE_STEP;
-  el('filter-search').value = '';
-  el('hero-search-input').value = '';
-  el('filter-region').value = 'All Regions';
-  el('filter-miracle').value = 'all';
+  if (el('filter-search')) el('filter-search').value = '';
+  if (el('hero-search-input')) el('hero-search-input').value = '';
+  if (el('filter-region')) el('filter-region').value = 'All Regions';
+  if (el('filter-miracle')) el('filter-miracle').value = 'all';
   renderDirectory();
 }
 
@@ -1263,7 +1273,10 @@ function openSaintModal(saintId, pushHash = true) {
       </figure>
 
       <div>
-        <p class="modal-era-line">Era ${escapeHtml(era.numeral)} &middot; ${escapeHtml(era.label)} &middot; ${escapeHtml(saint.region)}</p>
+        <div class="modal-era-row">
+          <p class="modal-era-line">Era ${escapeHtml(era.numeral)} &middot; ${escapeHtml(era.label)} &middot; ${escapeHtml(saint.region)}</p>
+          <button class="modal-save-btn${savedSaintsSet.has(saint.id) ? ' saved' : ''}" type="button" data-save-saint="${escapeHtml(saint.id)}" aria-pressed="${savedSaintsSet.has(saint.id)}">${savedSaintsSet.has(saint.id) ? '&#9733; Saved' : '&#9734; Save Saint'}</button>
+        </div>
         <h2 class="modal-saint-name" id="modal-title">${escapeHtml(saint.name)}</h2>
         <p class="modal-saint-full">${escapeHtml(saint.fullName)}</p>
         <p class="modal-saint-title">${escapeHtml(saint.title)}</p>
@@ -1271,10 +1284,10 @@ function openSaintModal(saintId, pushHash = true) {
         <dl class="meta-ledger">
           <div class="meta-item"><dt>Feast Day</dt><dd>${escapeHtml(saint.feastDay)}</dd></div>
           <div class="meta-item"><dt>Lived</dt><dd>${escapeHtml(saint.lived)}</dd></div>
-          <div class="meta-item"><dt>Origin / Ministry</dt><dd>${escapeHtml(saint.origin)}</dd></div>
-          <div class="meta-item"><dt>Canonized</dt><dd>${escapeHtml(saint.canonized)}</dd></div>
-          <div class="meta-item"><dt>Patronage</dt><dd>${escapeHtml(saint.patronage.join(', '))}</dd></div>
-          <div class="meta-item"><dt>Iconography &amp; Symbols</dt><dd>${escapeHtml(saint.symbols.join(', '))}</dd></div>
+          ${saint.origin && saint.origin.toLowerCase() !== (saint.title || '').toLowerCase() ? `<div class="meta-item"><dt>Origin / Ministry</dt><dd>${escapeHtml(saint.origin)}</dd></div>` : ''}
+          <div class="meta-item"><dt>Canonized / Status</dt><dd>${escapeHtml(saint.canonized)}</dd></div>
+          ${(saint.patronage || []).length ? `<div class="meta-item"><dt>Patronage</dt><dd>${escapeHtml((saint.patronage || []).join(', '))}</dd></div>` : ''}
+          ${(saint.symbols || []).length ? `<div class="meta-item"><dt>Iconography &amp; Symbols</dt><dd>${escapeHtml((saint.symbols || []).join(', '))}</dd></div>` : ''}
         </dl>
 
         <div class="detail-quote">
@@ -1453,6 +1466,14 @@ function toggleTheme() {
 
 function bindEvents() {
   document.addEventListener('click', (e) => {
+    const saveBtn = e.target.closest('[data-save-saint]');
+    if (saveBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleSavedSaint(saveBtn.dataset.saveSaint);
+      return;
+    }
+
     const openTarget = e.target.closest('[data-open-saint]');
     if (openTarget) { e.preventDefault(); openSaintModal(openTarget.dataset.openSaint); return; }
 
@@ -1518,7 +1539,9 @@ function bindEvents() {
       void openUniversalModal(e.target.dataset.openUni);
     }
     if (e.key === 'Escape') {
-      if (el('lang-modal').classList.contains('open')) closeLangModal();
+      const adminModal = el('admin-modal');
+      if (adminModal && !adminModal.hidden) return;
+      if (el('lang-modal')?.classList.contains('open')) closeLangModal();
       else if (state.activeSaintId || state.activeUniversalTitle) closeSaintModal();
     } else if (e.key === 'ArrowRight' && state.activeSaintId) {
       navigateModal(1);
@@ -1526,12 +1549,21 @@ function bindEvents() {
       navigateModal(-1);
     } else if (e.key === '/' && !state.activeSaintId && !state.activeUniversalTitle && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
       e.preventDefault();
-      el('explore').scrollIntoView({ behavior: 'smooth' });
-      window.setTimeout(() => el('filter-search').focus(), 220);
+      el('explore')?.scrollIntoView({ behavior: 'smooth' });
+      window.setTimeout(() => el('filter-search')?.focus(), 220);
     }
   });
 
-  el('hero-search-form').addEventListener('submit', (e) => {
+  el('saved-filter-btn')?.addEventListener('click', () => {
+    state.onlySaved = !state.onlySaved;
+    state.visibleCount = PAGE_STEP;
+    if (state.onlySaved && savedSaintsSet.size === 0) {
+      showToast('Tap ☆ on any saint card to save it here');
+    }
+    renderDirectory();
+  });
+
+  el('hero-search-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = el('hero-search-input').value;
     state.search = q; state.letter = 'all'; state.visibleCount = PAGE_STEP;
@@ -1873,7 +1905,7 @@ function renderCatalog10k() {
 
 async function initCatalog10k() {
   try {
-    const resp = await fetch('./data/catalog-10k.json?v=20261227f');
+    const resp = await fetch('./data/catalog-10k.json?v=20261227g');
     if (!resp.ok) throw new Error('Catalog fetch failed');
     const data = await resp.json();
     catalogState.categories = data.categories || {};
@@ -1938,7 +1970,7 @@ async function initCatalog10k() {
 
 async function loadExtendedSaints() {
   try {
-    const resp = await fetch('./data/extended-saints.json?v=20261227f');
+    const resp = await fetch('./data/extended-saints.json?v=20261227g');
     if (!resp.ok) return;
     const extras = await resp.json();
     if (!Array.isArray(extras) || extras.length === 0) return;
@@ -1994,6 +2026,7 @@ function init() {
   initScrollExperience();
   initWebGLScene();
   initCouncils();
+  initDevotions();
   initAdminStudio();
   void fetchLiveSiteConfig();
   void loadExtendedSaints();
@@ -2355,8 +2388,8 @@ function renderCouncils() {
 async function loadVaticanDocs() {
   try {
     const [vResp, pResp] = await Promise.all([
-      fetchWithTimeout('./data/vatican.json?v=20261227f', {}, 12000),
-      fetchWithTimeout('./data/papal-canonizations.json?v=20261227f', {}, 12000)
+      fetchWithTimeout('./data/vatican.json?v=20261227g', {}, 12000),
+      fetchWithTimeout('./data/papal-canonizations.json?v=20261227g', {}, 12000)
     ]);
     if (vResp.ok) {
       const vData = await vResp.json();
@@ -2407,6 +2440,293 @@ function initCouncils() {
   });
   renderCouncils();
   void loadVaticanDocs();
+}
+
+// =====================================================================
+// SAVED SAINTS BOOKMARKS & DAILY CATHOLIC COMPANION (#devotions)
+// =====================================================================
+const SAVED_KEY = 'mp_saved_saints_v1';
+const ROSARY_KEY = 'mp_rosary_state_v1';
+
+function loadSavedSet() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+    return new Set(Array.isArray(raw) ? raw.filter((x) => typeof x === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+const savedSaintsSet = loadSavedSet();
+
+function persistSavedSet() {
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSaintsSet]));
+  } catch {}
+}
+
+function updateSavedUiCounters() {
+  const n = savedSaintsSet.size;
+  const countEl = el('saved-count');
+  const btn = el('saved-filter-btn');
+  if (countEl) countEl.textContent = String(n);
+  if (btn) {
+    btn.classList.toggle('active', state.onlySaved);
+    btn.setAttribute('aria-pressed', String(state.onlySaved));
+  }
+}
+
+function toggleSavedSaint(saintId) {
+  if (!saintId) return;
+  const adding = !savedSaintsSet.has(saintId);
+  if (adding) savedSaintsSet.add(saintId);
+  else savedSaintsSet.delete(saintId);
+  persistSavedSet();
+  updateSavedUiCounters();
+
+  document.querySelectorAll(`[data-save-saint="${CSS.escape(saintId)}"]`).forEach((btn) => {
+    btn.classList.toggle('saved', adding);
+    btn.setAttribute('aria-pressed', String(adding));
+    if (btn.classList.contains('modal-save-btn')) {
+      btn.innerHTML = adding ? '&#9733; Saved' : '&#9734; Save Saint';
+    } else {
+      btn.innerHTML = adding ? '&#9733;' : '&#9734;';
+      btn.title = adding ? 'Saved' : 'Save saint';
+      btn.setAttribute('aria-label', adding ? 'Remove from saved saints' : 'Save saint');
+    }
+  });
+  if (state.onlySaved) renderDirectory();
+  showToast(adding ? 'Saved to your Saints list' : 'Removed from Saved Saints');
+}
+
+function loadRosaryState() {
+  const fallback = { mystery: getTodaysMysteryKey(), decade: 0, bead: 0 };
+  try {
+    const raw = JSON.parse(localStorage.getItem(ROSARY_KEY) || 'null');
+    if (!raw || !ROSARY_MYSTERIES[raw.mystery]) return fallback;
+    return {
+      mystery: raw.mystery,
+      decade: Math.max(0, Math.min(4, Number(raw.decade) || 0)),
+      bead: Math.max(0, Math.min(10, Number(raw.bead) || 0))
+    };
+  } catch {
+    return fallback;
+  }
+}
+
+let activeDevotionTab = 'rosary';
+let rosaryState = loadRosaryState();
+
+function persistRosaryState() {
+  try {
+    localStorage.setItem(ROSARY_KEY, JSON.stringify(rosaryState));
+  } catch {}
+}
+
+function renderLiturgicalBanner() {
+  const banner = el('liturgical-banner');
+  if (!banner) return;
+  const now = new Date();
+  const lit = getLiturgicalSeason(now);
+  const dateStr = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const todaysKey = getTodaysMysteryKey(now);
+  const todayMystery = ROSARY_MYSTERIES[todaysKey];
+  banner.innerHTML = `
+    <div class="lit-left">
+      <span class="lit-swatch" style="background:${escapeHtml(lit.swatch)};" aria-hidden="true"></span>
+      <div>
+        <div class="lit-eyebrow">${escapeHtml(dateStr)} &middot; Vestment Color: <strong>${escapeHtml(lit.color)}</strong></div>
+        <h3 class="lit-title">${escapeHtml(lit.season)}</h3>
+        <p class="lit-note">${escapeHtml(lit.note)}</p>
+      </div>
+    </div>
+    <div class="lit-right">
+      <span class="lit-chip-label">Today’s Rosary</span>
+      <button class="btn-secondary lit-rosary-jump" type="button" id="lit-jump-today">${escapeHtml(todayMystery.name)} &rarr;</button>
+    </div>
+  `;
+  el('lit-jump-today')?.addEventListener('click', () => {
+    rosaryState.mystery = todaysKey;
+    persistRosaryState();
+    activeDevotionTab = 'rosary';
+    syncDevotionTabs();
+    renderDevotionPanel();
+  });
+}
+
+function syncDevotionTabs() {
+  document.querySelectorAll('#devotion-tabs [data-dev-tab]').forEach((b) => {
+    const active = b.dataset.devTab === activeDevotionTab;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', String(active));
+  });
+}
+
+function renderDevotionPanel() {
+  const panel = el('devotion-panel');
+  if (!panel) return;
+
+  if (activeDevotionTab === 'rosary') {
+    const mys = ROSARY_MYSTERIES[rosaryState.mystery] || ROSARY_MYSTERIES.joyful;
+    const currentItem = mys.items[rosaryState.decade] || mys.items[0];
+    const completed = rosaryState.decade * 10 + rosaryState.bead;
+    const pct = Math.min(100, Math.round((completed / 50) * 100));
+    const beads = Array.from({ length: 10 }, (_, idx) => {
+      const done = idx < rosaryState.bead;
+      return `<button class="rosary-bead${done ? ' done' : ''}" type="button" data-rosary-bead="${idx + 1}" aria-label="Hail Mary ${idx + 1} of 10" aria-pressed="${done}">${idx + 1}</button>`;
+    }).join('');
+    panel.innerHTML = `
+      <div class="rosary-shell">
+        <div class="rosary-mystery-tabs" role="tablist" aria-label="Rosary mysteries">
+          ${Object.values(ROSARY_MYSTERIES).map((m) => `
+            <button class="mystery-tab${m.id === rosaryState.mystery ? ' active' : ''}" type="button" data-mystery-key="${escapeHtml(m.id)}" role="tab" aria-selected="${m.id === rosaryState.mystery}">
+              <strong>${escapeHtml(m.name)}</strong>
+              <span>${escapeHtml(m.days)}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="rosary-grid">
+          <div class="rosary-active-card">
+            <div class="rosary-progress-meta">
+              <span>Decade ${rosaryState.decade + 1} of 5 &middot; ${escapeHtml(currentItem.scripture)}</span>
+              <span><strong>${completed}/50</strong> Hail Marys (${pct}%)</span>
+            </div>
+            <div class="rosary-progress-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+            <h3 class="rosary-current-title">${escapeHtml(currentItem.title)}</h3>
+            <p class="rosary-fruit">Spiritual Fruit: <strong>${escapeHtml(currentItem.fruit)}</strong></p>
+            <p class="rosary-reflection">${escapeHtml(currentItem.reflection)}</p>
+
+            <div class="rosary-beads" role="group" aria-label="10 Hail Mary beads">
+              ${beads}
+            </div>
+
+            <div class="rosary-actions">
+              <button class="btn-primary btn-ember" type="button" id="rosary-next-btn">${rosaryState.bead >= 10 ? (rosaryState.decade >= 4 ? 'Rosary Complete — Restart' : 'Next Decade &rarr;') : 'Next Bead (+1)'}</button>
+              <button class="btn-secondary" type="button" id="rosary-reset-btn">Reset Counter</button>
+            </div>
+            <p class="rosary-hint">Progress saves automatically on your device (works offline).</p>
+          </div>
+
+          <div class="rosary-list-card">
+            <h4>All Five ${escapeHtml(mys.name)}</h4>
+            <div class="rosary-decade-list">
+              ${mys.items.map((it, idx) => `
+                <button class="decade-row${idx === rosaryState.decade ? ' active' : ''}${idx < rosaryState.decade ? ' done' : ''}" type="button" data-rosary-decade="${idx}">
+                  <span class="decade-num">${idx < rosaryState.decade ? '&#10003;' : idx + 1}</span>
+                  <span>
+                    <strong>${escapeHtml(it.title.replace(/^\d+\.\s*/, ''))}</strong>
+                    <small>${escapeHtml(it.scripture)} &middot; ${escapeHtml(it.fruit)}</small>
+                  </span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    el('rosary-next-btn')?.addEventListener('click', () => {
+      if (rosaryState.bead < 10) {
+        rosaryState.bead += 1;
+      } else if (rosaryState.decade < 4) {
+        rosaryState.decade += 1;
+        rosaryState.bead = 0;
+        showToast(`Beginning ${mys.items[rosaryState.decade].title}`);
+      } else {
+        rosaryState.decade = 0;
+        rosaryState.bead = 0;
+        showToast('Rosary completed — Amen! Counter reset.');
+      }
+      persistRosaryState();
+      renderDevotionPanel();
+    });
+
+    el('rosary-reset-btn')?.addEventListener('click', () => {
+      rosaryState.decade = 0;
+      rosaryState.bead = 0;
+      persistRosaryState();
+      renderDevotionPanel();
+      showToast('Rosary counter reset');
+    });
+    return;
+  }
+
+  if (activeDevotionTab === 'guides') {
+    panel.innerHTML = `
+      <div class="guides-grid">
+        ${CATHOLIC_GUIDES.map((g) => `
+          <article class="guide-ref-card">
+            <div class="guide-ref-top">
+              <span class="council-badge">${escapeHtml(g.tag)}</span>
+              <a class="link-subtle" href="${safeHttpUrl(g.url)}" target="_blank" rel="noopener noreferrer">Catechism &nearr;</a>
+            </div>
+            <h3>${escapeHtml(g.title)}</h3>
+            <ul class="guide-ref-list">
+              ${g.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+            </ul>
+          </article>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  // Official Vatican prayers & links
+  panel.innerHTML = `
+    <div class="councils-grid">
+      ${DEVOTION_LINKS.map((d) => {
+        const isInternal = d.url.startsWith('#');
+        const href = isInternal ? d.url : safeHttpUrl(d.url);
+        return `
+          <article class="council-card">
+            <div class="council-meta"><span class="council-badge">${isInternal ? 'Built-In' : 'Official Vatican.va'}</span></div>
+            <h3 class="council-title">${escapeHtml(d.title)}</h3>
+            <p class="council-desc">${escapeHtml(d.desc)}</p>
+            <a class="link-subtle council-link" href="${href}"${isInternal ? '' : ' target="_blank" rel="noopener noreferrer"'}>${isInternal ? 'Open Bible Reader &rarr;' : 'Open Official Text &nearr;'}</a>
+          </article>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function initDevotions() {
+  if (!el('devotions')) return;
+  renderLiturgicalBanner();
+  renderDevotionPanel();
+  el('devotion-tabs')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-dev-tab]');
+    if (!btn) return;
+    activeDevotionTab = btn.dataset.devTab;
+    syncDevotionTabs();
+    renderDevotionPanel();
+  });
+  el('devotion-panel')?.addEventListener('click', (e) => {
+    const mBtn = e.target.closest('[data-mystery-key]');
+    if (mBtn && ROSARY_MYSTERIES[mBtn.dataset.mysteryKey]) {
+      rosaryState.mystery = mBtn.dataset.mysteryKey;
+      rosaryState.decade = 0;
+      rosaryState.bead = 0;
+      persistRosaryState();
+      renderDevotionPanel();
+      return;
+    }
+    const dBtn = e.target.closest('[data-rosary-decade]');
+    if (dBtn) {
+      rosaryState.decade = Math.max(0, Math.min(4, Number(dBtn.dataset.rosaryDecade) || 0));
+      rosaryState.bead = 0;
+      persistRosaryState();
+      renderDevotionPanel();
+      return;
+    }
+    const bBtn = e.target.closest('[data-rosary-bead]');
+    if (bBtn) {
+      rosaryState.bead = Math.max(0, Math.min(10, Number(bBtn.dataset.rosaryBead) || 0));
+      persistRosaryState();
+      renderDevotionPanel();
+    }
+  });
 }
 
 init();
