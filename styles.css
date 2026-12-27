@@ -5968,6 +5968,25 @@ section[id] {
 #devotions {
   scroll-margin-top: 96px;
 }
+[data-theme="light"] #devotions {
+  background-color: #FAF6F0;
+}
+[data-theme="light"] #devotions .section-title {
+  color: #1E150F;
+}
+[data-theme="light"] #devotions .section-sub {
+  color: #463628;
+}
+[data-theme="light"] #devotions .section-eyebrow {
+  color: #8A5A12;
+}
+[data-theme="dark"] #devotions .section-head > div {
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: rgba(10, 11, 17, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
 
 .liturgical-banner {
   display: flex;
