@@ -69,7 +69,7 @@ jobs:
             }
             const papal = JSON.parse(fs.readFileSync('./data/papal-canonizations.json', 'utf8'));
             if (papal.total !== papal.records.length || papal.total < 300) throw new Error('Papal canonizations check failed: ' + papal.total);
-            console.log('Verified:', papal.total, 'papal canonizations,',, SAINTS.length, 'core,', ext.length, 'extended,', catalog.total, 'catalog,', vatican.total, 'vatican.va docs,', CATHOLIC_BIBLE_BOOKS.length, 'Bible books,', WORLD_LANGUAGES.length, 'languages,', APPROVED_APPARITIONS.length, 'apparitions.');
+            console.log('Verified:', papal.total, 'papal canonizations,', SAINTS.length, 'core,', ext.length, 'extended,', catalog.total, 'catalog,', vatican.total, 'vatican.va docs,', CATHOLIC_BIBLE_BOOKS.length, 'Bible books,', WORLD_LANGUAGES.length, 'languages,', APPROVED_APPARITIONS.length, 'apparitions.');
           "
 
       - name: Static XSS, secrets, HTTPS & external link security checks
