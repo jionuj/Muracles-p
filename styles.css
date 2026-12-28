@@ -6402,24 +6402,24 @@ section[id] {
 }
 
 .brand-logo-wrap {
-  background: transparent !important;
-  border-color: rgba(212, 175, 55, 0.32) !important;
+  background: #09090C !important;
+  border-color: rgba(212, 175, 55, 0.36) !important;
 }
 .brand-logo {
   border-radius: 50%;
-  object-fit: cover;
-  transform: scale(1.12);
+  object-fit: contain;
+  transform: scale(1.0);
 }
 
-/* Seamless dark fallback crest (no white circular crop needed for new obsidian PNG) */
+/* Seamless dark fallback crest (St. Thomas Kerala Cross on obsidian) */
 .saint-portrait.is-fallback {
-  background: radial-gradient(circle at 50% 45%, #1A0F12, #09090C 74%) !important;
+  background: radial-gradient(circle at 50% 45%, #1A140C, #09090C 74%) !important;
 }
 .saint-portrait.is-fallback img {
   clip-path: none !important;
   transform: none !important;
   object-fit: contain !important;
-  padding: 24px !important;
+  padding: 20px !important;
 }
 
 /* Slightly deeper frosted dark surface on Bento tiles so stats read crisply over the 3D Cross */

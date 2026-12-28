@@ -12,9 +12,9 @@ import { answerQuestion } from './assistant.js';
 import { initWebGLScene } from './scene3d.js?v=20261227g';
 import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227g';
 import { getLiturgicalSeason, ROSARY_MYSTERIES, getTodaysMysteryKey, CATHOLIC_GUIDES, DEVOTION_LINKS } from './data/devotions.js?v=20261227g';
-import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261228a';
+import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261228c';
 
-const FALLBACK_PORTRAIT = './assets/icon-192.png?v=20261228a';
+const FALLBACK_PORTRAIT = './assets/icon-192.png?v=20261228c';
 const FALLBACK_ART = './assets/manuscript.jpg';
 const PAGE_STEP = 16;
 
