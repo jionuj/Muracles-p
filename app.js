@@ -12,9 +12,9 @@ import { answerQuestion } from './assistant.js';
 import { initWebGLScene } from './scene3d.js?v=20261227g';
 import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227g';
 import { getLiturgicalSeason, ROSARY_MYSTERIES, getTodaysMysteryKey, CATHOLIC_GUIDES, DEVOTION_LINKS } from './data/devotions.js?v=20261227g';
-import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261228c';
+import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261228d';
 
-const FALLBACK_PORTRAIT = './assets/icon-192.png?v=20261228c';
+const FALLBACK_PORTRAIT = './assets/icon-192.png?v=20261228d';
 const FALLBACK_ART = './assets/manuscript.jpg';
 const PAGE_STEP = 16;
 
@@ -2024,7 +2024,7 @@ async function loadExtendedSaints() {
     const miraclesStr = getTotalMiracles().toLocaleString();
     if (el('stat-saints')) el('stat-saints').textContent = saintsStr;
     if (el('stat-miracles')) el('stat-miracles').textContent = miraclesStr;
-    const catStr = catalogState.loaded ? catalogState.entries.length.toLocaleString() : '14,587';
+    const catStr = catalogState.loaded ? catalogState.entries.length.toLocaleString() : '14,487';
     const subD = document.querySelector('.ai-sub-desktop');
     const subM = document.querySelector('.ai-sub-mobile');
     if (subD) subD.textContent = `${saintsStr} Saints · 73-Book Bible · ${catStr} Index`;
