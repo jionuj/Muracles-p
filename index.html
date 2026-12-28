@@ -36,19 +36,19 @@
   <meta name="apple-mobile-web-app-title" content="MIRACLESPROOF" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self' https://miraclesp.xyz https://*.translate.goog; script-src 'self' 'unsafe-inline' https://miraclesp.xyz https://*.translate.goog https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://miraclesp.xyz https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' https://miraclesp.xyz https://fonts.gstatic.com data:; img-src 'self' data: https://miraclesp.xyz https://*.translate.goog https://upload.wikimedia.org https://thumb.wikimedia.org https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://miraclesp.xyz https://*.translate.goog https://miraclesproof-ai.jionuj09.workers.dev https://miraclesproof-admin.jionuj09.workers.dev https://*.wikipedia.org https://api.getbible.net https://bible-api.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com https://translate.googleapis.com https://*.translate.goog; object-src 'none'; base-uri 'self' https://miraclesp.xyz; form-action 'self' https://*.translate.goog" />
-  <link rel="manifest" href="./manifest.webmanifest?v=20261228d" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=20261228d" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20261228d" />
+  <link rel="manifest" href="./manifest.webmanifest?v=20261228e" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=20261228e" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20261228e" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261228d" />
+  <link rel="stylesheet" href="./styles.css?v=20261228e" />
 </head>
 <body>
   <!-- Sacred Obsidian Boot Splash (smoothly fades out once app initializes) -->
   <div class="boot-splash notranslate" id="boot-splash" aria-hidden="true">
     <div class="boot-splash-ring">
-      <img src="./assets/icon-192.png?v=20261228d" alt="" width="112" height="112" />
+      <img src="./assets/icon-192.png?v=20261228e" alt="" width="112" height="112" />
     </div>
     <span class="boot-splash-title">MIRACLESPROOF</span>
   </div>
@@ -75,11 +75,11 @@
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="MIRACLESPROOF Home">
         <span class="brand-logo-wrap">
-          <img class="brand-logo" src="./assets/icon-192.png?v=20261228d" alt="MIRACLESPROOF Saint Thomas Kerala Cross (Mar Thoma Sliba) emblem" />
+          <img class="brand-logo" src="./assets/icon-192.png?v=20261228e" alt="MIRACLESPROOF Saint Thomas Kerala Cross (Mar Thoma Sliba) emblem" />
         </span>
         <span class="brand-text">
           <span class="brand-name notranslate">MIRACLESPROOF</span>
-          <span class="brand-sub">Saints, Miracles &amp; Bible</span>
+          <span class="brand-sub">Faith accounts and their sources</span>
         </span>
       </a>
 
@@ -348,8 +348,8 @@
             <select class="filter-select" id="bible-book-select" aria-label="Choose Bible book"></select>
             <select class="filter-select" id="bible-chapter-select" aria-label="Choose chapter"></select>
             <select class="filter-select" id="bible-translation-select" aria-label="Choose Bible translation">
-              <option value="drc">Douay-Rheims Catholic (DRC — 73 Books)</option>
-              <option value="web">World English Bible (WEB — Modern)</option>
+              <option value="drc">Douay-Rheims Catholic (DRC — 73 Books, public domain)</option>
+              <option value="web">World English Bible (WEB — Not an officially approved Catholic translation)</option>
             </select>
             <div class="bible-btn-group">
               <button class="icon-btn" id="bible-prev-ch" type="button" title="Previous chapter">&larr; Prev</button>
@@ -358,6 +358,9 @@
               <button class="icon-btn" id="bible-font-inc" type="button" title="Larger text">A+</button>
             </div>
           </div>
+          <p class="legal-inline-note" role="note" style="margin:8px 0 0;font-size:0.78rem;color:var(--ink-muted);">
+            DRC is a historic public-domain Catholic translation. <strong>WEB is not an officially approved Catholic translation.</strong> Machine translation. Not a Church-approved Bible.
+          </p>
 
           <div class="bible-reader-header">
             <div>
@@ -582,7 +585,10 @@
             <p class="section-eyebrow ember-eyebrow">Official Holy See Archive &middot; Direct vatican.va Links</p>
             <h2 class="section-title">Vatican Library, Councils &amp; Magisterium</h2>
             <p class="section-sub">
-              Explore <strong>345 official documents pulled directly from vatican.va</strong> (Catechism, 1983 Code of Canon Law, Roman Curia, Popes <strong>Leo XIV</strong>, Francis, Benedict XVI, St. John Paul II, St. Paul VI, St. John XXIII, Pius XII, Pius XI, Benedict XV, St. Pius X &amp; Leo XIII), plus all <strong>21 Ecumenical Councils</strong>, <strong>16 Vatican II documents</strong>, and <strong>12 classic Church-approved Marian apparitions</strong>, and <strong>372 formally canonized saints &amp; groups listed by Pope and date</strong> (<em>note:</em> Popes canonize saints via the Dicastery for the Causes of Saints, not Ecumenical Councils).
+              Explore <strong>345 official documents linked directly to vatican.va</strong> (Catechism, 1983 Code of Canon Law, Roman Curia, Popes <strong>Leo XIV</strong>, Francis, Benedict XVI, St. John Paul II, St. Paul VI, St. John XXIII, Pius XII, Pius XI, Benedict XV, St. Pius X &amp; Leo XIII), plus all <strong>21 Ecumenical Councils</strong> (note: the 73-book biblical canon was defined at the <strong>Council of Trent, Session IV, 8 April 1546</strong>, distinct from Vatican II’s <em>Dei Verbum</em> on Revelation), <strong>16 Vatican II documents</strong>, <strong>12 Marian apparition cases</strong>, and <strong>372 canonization entries listed by Pope and date</strong> (Popes canonize saints via the Dicastery for the Causes of Saints, not Ecumenical Councils).
+            </p>
+            <p class="legal-inline-note" role="note" style="margin:10px 0 0;font-size:0.8rem;color:var(--ink-muted);">
+              <strong>Private revelations &amp; 2024 Vatican norms:</strong> Catholics are <strong>not required</strong> to believe in private revelations (<a href="https://www.vatican.va/archive/ENG0015/__PK.HTM" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">CCC 66–67</a>). Under the <a href="https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2024/05/17/240517h.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">May 2024 DDF norms</a>, new cases normally receive a <em>nihil obstat</em> (“no objection”), not a declaration of supernatural origin.
             </p>
           </div>
           <a class="btn-secondary" href="https://www.vatican.va/content/vatican/en.html" target="_blank" rel="noopener noreferrer">Visit vatican.va &nearr;</a>
@@ -593,7 +599,7 @@
           <button class="uni-mode-btn" type="button" data-council-tab="papal" role="tab" aria-selected="false">372 Papal Canonizations</button>
           <button class="uni-mode-btn" type="button" data-council-tab="vatican2" role="tab" aria-selected="false">16 Vatican II Docs</button>
           <button class="uni-mode-btn" type="button" data-council-tab="councils" role="tab" aria-selected="false">21 Ecumenical Councils</button>
-          <button class="uni-mode-btn" type="button" data-council-tab="apparitions" role="tab" aria-selected="false">12 Approved Apparitions</button>
+          <button class="uni-mode-btn" type="button" data-council-tab="apparitions" role="tab" aria-selected="false">12 Marian Apparitions</button>
         </div>
 
         <div class="vatican-filter-row" id="vatican-filter-row">
@@ -629,15 +635,15 @@
 
       <div class="footer-grid">
         <div class="footer-rose">
-          <img src="./assets/icon-192.png?v=20261228d" alt="MIRACLESPROOF Saint Thomas Kerala Cross emblem" />
+          <img src="./assets/icon-192.png?v=20261228e" alt="MIRACLESPROOF Saint Thomas Kerala Cross emblem" />
         </div>
         <div>
           <h3 class="footer-heading">About Scope &amp; Honesty</h3>
           <p class="footer-text">
-            <strong>MIRACLESPROOF</strong> brings together <strong>2,380 curated biographies</strong>, <strong>2,519 miracle &amp; canonization records</strong>, the <strong>entire 73-book Catholic Bible</strong>, <strong>14,487 Catholic-filtered indexed entries</strong>, <strong>345 official vatican.va documents</strong>, <strong>372 named papal canonizations</strong>, and all <strong>21 Ecumenical Councils &amp; 16 Vatican II documents</strong> — with live machine translation into <strong>109 languages</strong>.
+            <strong>MIRACLESPROOF</strong> is an <strong>independently maintained</strong> Catholic information resource — <strong>not</strong> an official publication of the Holy See, the Vatican, a dicastery, or any diocese. References to Church documents are provided for education and do not imply endorsement.
           </p>
           <p class="footer-text">
-            <em>Important distinction:</em> Ecumenical Councils define universal Catholic doctrine and the 73-book biblical canon, while Popes proclaim individual canonizations, beatifications, and Doctors of the Church via the Dicastery for the Causes of Saints (<a href="https://www.causesanti.va/en.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">causesanti.va</a>). Biography summaries are drawn from Wikipedia/New Advent and are regularly audited to remove unapproved, condemned, folk, or non-Catholic entries — always cross-check definitive decrees against <strong>vatican.va</strong>, <strong>causesanti.va</strong>, and the <strong>Roman Martyrology</strong>.
+            Ecumenical Councils define universal doctrine and the 73-book biblical canon (Trent, Session IV, 8 April 1546); Popes proclaim canonizations and beatifications via <a href="https://www.causesanti.va/en.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">causesanti.va</a>. Wikipedia-derived summaries are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">CC BY-SA 4.0</a>. Last reviewed: <strong>28 December 2026</strong>.
           </p>
         </div>
         <div>
@@ -656,7 +662,7 @@
       <div class="footer-bottom">
         <span><span class="notranslate">MIRACLESPROOF</span> &mdash; Created with &hearts; by <a class="notranslate" href="https://www.instagram.com/_nynoah_/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);font-weight:600;">@_NYNOAH_</a></span>
         <span class="footer-meta-right">
-          <span class="kbd-only">Press <strong>/</strong> to search &middot; <strong>&larr; / &rarr;</strong> inside reader &middot; </span>
+          <a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Terms &amp; Takedown</a> &middot; <a href="https://github.com/jionuj/Muracles-p/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener noreferrer">Licenses</a> &middot;
           <button class="footer-admin-link" id="open-admin-btn" type="button" aria-label="Open site admin login">Admin</button>
         </span>
       </div>
@@ -745,7 +751,7 @@
 
     <div class="ai-messages" id="ai-messages" aria-live="polite">
       <div class="ai-welcome">
-        <p class="ai-welcome-lead">Peace be with you. Ask anything about <strong>Catholic saints</strong>, <strong>verified miracles</strong>, <strong>prayers</strong>, or any <strong>Bible verse</strong>.</p>
+        <p class="ai-welcome-lead">Peace be with you. Ask anything about <strong>Catholic saints</strong>, <strong>Catholic miracle accounts, labeled by approval status</strong>, <strong>prayers</strong>, or any <strong>Bible verse</strong>.</p>
         <div class="ai-starter-grid">
           <button class="ai-starter-card" type="button" data-ai-prompt="Who is today's saint?">
             <span class="ai-starter-title">Today's Saint</span>
@@ -757,7 +763,7 @@
           </button>
           <button class="ai-starter-card" type="button" data-ai-prompt="Miracle of Lanciano">
             <span class="ai-starter-title">Miracle of Lanciano</span>
-            <span class="ai-starter-sub">Eucharistic science</span>
+            <span class="ai-starter-sub">Venerated tradition</span>
           </button>
           <button class="ai-starter-card" type="button" data-ai-prompt="St. Francis of Assisi miracles">
             <span class="ai-starter-title">St. Francis</span>
@@ -782,7 +788,7 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
       </form>
-      <div class="ai-composer-note"><span class="kbd-only">Enter to send &middot; Esc to close &middot; </span>Verify doctrine with Church &amp; Scripture</div>
+      <div class="ai-composer-note">AI answers can be wrong and are not official Church teaching. Do not enter personal info.</div>
     </div>
   </aside>
 
@@ -842,6 +848,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=20261228d"></script>
+  <script type="module" src="./app.js?v=20261228e"></script>
 </body>
 </html>

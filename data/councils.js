@@ -50,17 +50,22 @@ export const VATICAN_II_DOCUMENTS = [
   { latin: 'Dignitatis Humanae', english: 'Declaration on Religious Freedom', type: 'Declaration', date: '7 Dec 1965', summary: 'Taught that the human person has a right to religious freedom rooted in inherent dignity.', url: 'https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_en.html' }
 ];
 
+// Note on Marian apparitions: Catholics are not required to believe in
+// private revelations. Under the May 2024 Vatican (DDF) norms, new cases
+// normally receive a nihil obstat ("no objection"), not a declaration of
+// supernatural origin. Older bishop approvals below state who approved each
+// and when.
 export const APPROVED_APPARITIONS = [
-  { name: 'Our Lady of Guadalupe', location: 'Mexico City, Mexico', year: '1531', status: 'Church Approved (Historical / Papal)', url: 'https://www.vatican.va/content/vatican/en.html' },
-  { name: 'Our Lady of Laus', location: 'Saint-Étienne-le-Laus, France', year: '1664–1718', status: 'Approved by Bishop (2008)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Laus' },
-  { name: 'Our Lady of the Miraculous Medal', location: 'Rue du Bac, Paris, France', year: '1830', status: 'Approved Devotion (Paris / Rome)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_the_Miraculous_Medal' },
-  { name: 'Our Lady of La Salette', location: 'Isère, France', year: '1846', status: 'Approved by Bishop (1851)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_La_Salette' },
-  { name: 'Our Lady of Lourdes', location: 'Lourdes, France', year: '1858', status: 'Approved by Bishop (1862) & Universal Feast', url: 'https://www.lourdes-france.org/en/' },
-  { name: 'Our Lady of Champion', location: 'Wisconsin, United States', year: '1859', status: 'Approved by Bishop (2010)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Champion' },
-  { name: 'Our Lady of Pontmain', location: 'Mayenne, France', year: '1871', status: 'Approved by Bishop (1872)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Pontmain' },
-  { name: 'Our Lady of Knock', location: 'County Mayo, Ireland', year: '1879', status: 'Approved Pilgrimage & Papal Visits', url: 'https://en.wikipedia.org/wiki/Knock_Shrine' },
-  { name: 'Our Lady of Fátima', location: 'Fátima, Portugal', year: '1917', status: 'Approved by Bishop (1930) & Universal Feast', url: 'https://www.fatima.pt/en' },
-  { name: 'Our Lady of Beauraing', location: 'Beauraing, Belgium', year: '1932–1933', status: 'Approved by Bishop (1949)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Beauraing' },
-  { name: 'Our Lady of Banneux', location: 'Banneux, Belgium', year: '1933', status: 'Approved by Bishop (1949)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Banneux' },
-  { name: 'Our Lady of Kibeho', location: 'Kibeho, Rwanda', year: '1981–1989', status: 'Approved by Bishop (2001)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Kibeho' }
+  { name: 'Our Lady of Guadalupe', location: 'Mexico City, Mexico', year: '1531', status: 'Venerated since 1531 (Bp. Juan de Zumárraga); papal honors incl. 1754 & 2002', url: 'https://www.vatican.va/content/vatican/en.html' },
+  { name: 'Our Lady of Laus', location: 'Saint-Étienne-le-Laus, France', year: '1664–1718', status: 'Approved by Bishop Jean-Michel Di Falco (4 May 2008)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Laus' },
+  { name: 'Our Lady of the Miraculous Medal', location: 'Rue du Bac, Paris, France', year: '1830', status: 'Devotion authorized by Abp. Hyacinthe-Louis de Quélen (1836) & Rome', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_the_Miraculous_Medal' },
+  { name: 'Our Lady of La Salette', location: 'Isère, France', year: '1846', status: 'Approved by Bishop Philibert de Bruillard (19 Sep 1851)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_La_Salette' },
+  { name: 'Our Lady of Lourdes', location: 'Lourdes, France', year: '1858', status: 'Approved by Bishop Bertrand-Sévère Laurence (18 Jan 1862); Universal Feast', url: 'https://www.lourdes-france.org/en/' },
+  { name: 'Our Lady of Champion', location: 'Wisconsin, United States', year: '1859', status: 'Approved by Bishop David Ricken (8 Dec 2010)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Champion' },
+  { name: 'Our Lady of Pontmain', location: 'Mayenne, France', year: '1871', status: 'Approved by Bishop Casimir-Alexis-Joseph Wicart (2 Feb 1872)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Pontmain' },
+  { name: 'Our Lady of Knock', location: 'County Mayo, Ireland', year: '1879', status: 'Pilgrimage shrine; papal visits (1979, 2018); Int’l Sanctuary (2021)', url: 'https://en.wikipedia.org/wiki/Knock_Shrine' },
+  { name: 'Our Lady of Fátima', location: 'Fátima, Portugal', year: '1917', status: 'Approved by Bishop José Alves Correia da Silva (13 Oct 1930); Universal Feast', url: 'https://www.fatima.pt/en' },
+  { name: 'Our Lady of Beauraing', location: 'Beauraing, Belgium', year: '1932–1933', status: 'Approved by Bishop André-Marie Charue (2 Jul 1949)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Beauraing' },
+  { name: 'Our Lady of Banneux', location: 'Banneux, Belgium', year: '1933', status: 'Approved by Bishop Louis-Joseph Kerkhofs (22 Aug 1949)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Banneux' },
+  { name: 'Our Lady of Kibeho', location: 'Kibeho, Rwanda', year: '1981–1989', status: 'Approved by Bishop Augustin Misago (29 Jun 2001)', url: 'https://en.wikipedia.org/wiki/Our_Lady_of_Kibeho' }
 ];

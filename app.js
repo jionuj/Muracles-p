@@ -7,14 +7,14 @@ import {
   MONTHS
 } from './data/index.js';
 import { CATHOLIC_BIBLE_BOOKS, FEATURED_PASSAGES } from './data/bible-index.js';
-import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261227g';
+import { UI_TRANSLATIONS, WORLD_LANGUAGES } from './data/i18n.js?v=20261228e';
 import { answerQuestion } from './assistant.js';
-import { initWebGLScene } from './scene3d.js?v=20261227g';
-import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227g';
-import { getLiturgicalSeason, ROSARY_MYSTERIES, getTodaysMysteryKey, CATHOLIC_GUIDES, DEVOTION_LINKS } from './data/devotions.js?v=20261227g';
-import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261228d';
+import { initWebGLScene } from './scene3d.js?v=20261228e';
+import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261228e';
+import { getLiturgicalSeason, ROSARY_MYSTERIES, getTodaysMysteryKey, CATHOLIC_GUIDES, DEVOTION_LINKS } from './data/devotions.js?v=20261228e';
+import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261228e';
 
-const FALLBACK_PORTRAIT = './assets/icon-192.png?v=20261228d';
+const FALLBACK_PORTRAIT = './assets/icon-192.png?v=20261228e';
 const FALLBACK_ART = './assets/manuscript.jpg';
 const PAGE_STEP = 16;
 
@@ -1940,7 +1940,7 @@ function renderCatalog10k() {
 
 async function initCatalog10k() {
   try {
-    const resp = await fetch('./data/catalog-10k.json?v=20261227g');
+    const resp = await fetch('./data/catalog-10k.json?v=20261228e');
     if (!resp.ok) throw new Error('Catalog fetch failed');
     const data = await resp.json();
     catalogState.categories = data.categories || {};
@@ -2005,7 +2005,7 @@ async function initCatalog10k() {
 
 async function loadExtendedSaints() {
   try {
-    const resp = await fetch('./data/extended-saints.json?v=20261227g');
+    const resp = await fetch('./data/extended-saints.json?v=20261228e');
     if (!resp.ok) return;
     const extras = await resp.json();
     if (!Array.isArray(extras) || extras.length === 0) return;
@@ -2429,8 +2429,8 @@ function renderCouncils() {
 async function loadVaticanDocs() {
   try {
     const [vResp, pResp] = await Promise.all([
-      fetchWithTimeout('./data/vatican.json?v=20261227g', {}, 12000),
-      fetchWithTimeout('./data/papal-canonizations.json?v=20261227g', {}, 12000)
+      fetchWithTimeout('./data/vatican.json?v=20261228e', {}, 12000),
+      fetchWithTimeout('./data/papal-canonizations.json?v=20261228e', {}, 12000)
     ]);
     if (vResp.ok) {
       const vData = await vResp.json();

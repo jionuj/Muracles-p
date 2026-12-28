@@ -88789,7 +88789,7 @@
     "feastDay": "Check Dicastery / Martyrology",
     "feastMonth": 0,
     "feastDate": 0,
-    "canonized": "Eucharistic Miracle (Historical Recognition)",
+    "canonized": "Eucharistic Miracle — Venerated Tradition",
     "patronage": [
       "Catholic Faith"
     ],
@@ -88797,24 +88797,25 @@
       "eucharistic"
     ],
     "symbols": [],
-    "shortSummary": "The Miracle of Lanciano is a Eucharistic miracle said to have occurred in the eighth century in the city of Lanciano, Italy. According to tradition, a Basilian monk who had doubts about the real presence of Christ in the Eucharist found, when he said the words",
+    "shortSummary": "A widely venerated 8th-century Eucharistic tradition in Lanciano, Italy. According to Catholic tradition, a monk doubting the Real Presence saw the consecrated bread and wine take the appearance of flesh and blood. Laboratory analyses are historical studies and not a Vatican ruling.",
     "story": [
-      "The Miracle of Lanciano is a Eucharistic miracle said to have occurred in the eighth century in the city of Lanciano, Italy. According to tradition, a Basilian monk who had doubts about the real presence of Christ in the Eucharist found, when he said the words of consecration at Mass, that the bread and wine changed into flesh and blood. The Catholic Church officially recognizes this miracle as authentic. Numerous analyses have been performed on the relic and the historical tradition."
+      "The Eucharistic account of Lanciano is a widely venerated Catholic tradition dating back to the 8th century in Lanciano, Italy. According to tradition, a Basilian monk experiencing doubts about the Real Presence of Christ in the Eucharist saw the bread and wine take on the appearance of flesh and blood during Mass.",
+      "Modern laboratory studies (such as the 1970–71 examinations commissioned locally) have been widely cited by believers, but they are historical/medical analyses — not a formal Vatican doctrinal ruling. Catholics are venerating the Real Presence of Christ taught by the Church, while private historical reports are never required as an article of faith."
     ],
     "miracles": [
       {
-        "title": "Eucharistic miracle of Lanciano — Eucharistic Miracle",
-        "type": "Eucharistic Miracle",
+        "title": "Eucharistic Miracle of Lanciano (Venerated Tradition)",
+        "type": "Venerated Tradition — Historical Account",
         "date": "See source page",
-        "description": "The Miracle of Lanciano is a Eucharistic miracle said to have occurred in the eighth century in the city of Lanciano, Italy. According to tradition, a Basilian monk who had doubts about the real presence of Christ in the Eucharist found, when he said the words",
-        "explanation": "According to tradition, a Basilian monk who had doubts about the real presence of Christ in the Eucharist found, when he said the words of consecration at Mass, that the bread and wine changed into flesh and blood. The Catholic Church officially recognizes this miracle as authentic. Numerous analyses have been performed on the relic and the historical tradition.",
+        "description": "According to 8th-century tradition in Lanciano, Italy, consecrated bread and wine appeared as flesh and blood during Mass. Subsequent scientific/medical examinations are independent historical studies and are not presented as a Vatican ruling.",
+        "explanation": "Presented as a venerated Catholic tradition linked to faith in the Real Presence of Christ in the Eucharist. Always distinguish traditional devotion and historical examinations from formal papal decrees or defined dogma.",
         "sourceUrl": "https://en.wikipedia.org/wiki/Eucharistic_miracle_of_Lanciano"
       }
     ],
     "explanation": {
-      "historicalContext": "Listed under Eucharistic miracles. Individual dates and miracle decrees should be cross-checked against causesanti.va / vatican.va.",
+      "historicalContext": "8th-century Eucharistic tradition in Lanciano, Italy. Historical laboratory examinations are not a formal Vatican ruling.",
       "spiritualMeaning": "Recognized in the Catholic Church under: Eucharistic Miracle (Check Local/Papal Status).",
-      "whyHonored": "Eighth century Eucharistic miracle according to Catholic tradition"
+      "whyHonored": "Honored as a longstanding devotional tradition pointing toward the Real Presence of Christ in the Eucharist."
     },
     "quote": {
       "text": "Cross-check official decrees on vatican.va and causesanti.va.",
