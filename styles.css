@@ -6343,3 +6343,92 @@ section[id] {
     padding: 16px;
   }
 }
+
+/* =====================================================================
+   v6.3: SACRED OBSIDIAN BOOT SPLASH, SEAMLESS ICON & BENTO CONTRAST
+   ===================================================================== */
+.boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 46%, rgba(120, 48, 22, 0.2), #09090C 58%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.boot-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.boot-splash-ring {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.boot-splash-ring::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  box-shadow: 0 0 42px rgba(212, 175, 55, 0.22);
+  animation: splashPulse 1.8s ease-in-out infinite;
+}
+.boot-splash-ring img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+.boot-splash-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.28em;
+  color: #E8C76A;
+}
+@keyframes splashPulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.55; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-splash-ring::before { animation: none; }
+}
+
+.brand-logo-wrap {
+  background: transparent !important;
+  border-color: rgba(212, 175, 55, 0.32) !important;
+}
+.brand-logo {
+  border-radius: 50%;
+  object-fit: cover;
+  transform: scale(1.12);
+}
+
+/* Seamless dark fallback crest (no white circular crop needed for new obsidian PNG) */
+.saint-portrait.is-fallback {
+  background: radial-gradient(circle at 50% 45%, #1A0F12, #09090C 74%) !important;
+}
+.saint-portrait.is-fallback img {
+  clip-path: none !important;
+  transform: none !important;
+  object-fit: contain !important;
+  padding: 24px !important;
+}
+
+/* Slightly deeper frosted dark surface on Bento tiles so stats read crisply over the 3D Cross */
+[data-theme="dark"] .bento-tile {
+  background: rgba(12, 12, 18, 0.72) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+[data-theme="dark"] .bento-tile .stat-label,
+[data-theme="dark"] .bento-tile .bento-label {
+  color: rgba(244, 240, 232, 0.88);
+}

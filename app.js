@@ -12,8 +12,9 @@ import { answerQuestion } from './assistant.js';
 import { initWebGLScene } from './scene3d.js?v=20261227g';
 import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261227g';
 import { getLiturgicalSeason, ROSARY_MYSTERIES, getTodaysMysteryKey, CATHOLIC_GUIDES, DEVOTION_LINKS } from './data/devotions.js?v=20261227g';
+import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261228a';
 
-const FALLBACK_PORTRAIT = './assets/logo.jpg';
+const FALLBACK_PORTRAIT = './assets/icon-192.png?v=20261228a';
 const FALLBACK_ART = './assets/manuscript.jpg';
 const PAGE_STEP = 16;
 
@@ -366,22 +367,43 @@ function getProxyActiveLang() {
   return params.get('_x_tr_tl') || null;
 }
 
+let origEnCaptured = false;
+
+function captureEnglishOriginals() {
+  if (origEnCaptured) return;
+  origEnCaptured = true;
+  document.querySelectorAll('[data-i18n]').forEach((node) => {
+    node.dataset.enOrig = node.textContent;
+  });
+  const heroTitleEl = el('hero-title');
+  if (heroTitleEl) heroTitleEl.dataset.enHtml = heroTitleEl.innerHTML;
+  const heroInput = el('hero-search-input');
+  if (heroInput) heroInput.dataset.enPh = heroInput.placeholder;
+  resetOriginalTextCache(document.body);
+}
+
 function applyBuiltInUiPack(code) {
   const pack = UI_TRANSLATIONS[code] || UI_TRANSLATIONS.en;
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     const key = node.dataset.i18n;
-    if (pack[key]) node.textContent = pack[key];
+    if (code === 'en') {
+      if (node.dataset.enOrig) node.textContent = node.dataset.enOrig;
+    } else if (pack[key]) {
+      node.textContent = pack[key];
+    }
   });
   const heroTitleEl = el('hero-title');
   if (heroTitleEl) {
     if (code === 'en') {
-      heroTitleEl.innerHTML = 'Miracles<br />that make people<br /><span class="hero-accent">wonder</span>';
+      heroTitleEl.innerHTML = heroTitleEl.dataset.enHtml || 'Miracles<br />that make people<br /><span class="hero-accent">wonder</span>';
     } else if (pack.heroTitle) {
       heroTitleEl.innerHTML = pack.heroTitle;
     }
   }
   const heroInput = el('hero-search-input');
-  if (heroInput && pack.searchPlaceholder) heroInput.placeholder = pack.searchPlaceholder;
+  if (heroInput) {
+    heroInput.placeholder = code === 'en' ? (heroInput.dataset.enPh || heroInput.placeholder) : (pack.searchPlaceholder || heroInput.placeholder);
+  }
 }
 
 function getCurrentWikiHost() {
@@ -389,16 +411,22 @@ function getCurrentWikiHost() {
   return `https://${host}.wikipedia.org/w/api.php`;
 }
 
-function applyLanguage(code, toastMsg = true, allowRedirect = false) {
+function applyLanguage(code, toastMsg = true, _allowRedirect = false) {
   const langObj = WORLD_LANGUAGES.find((l) => l.code === code) || WORLD_LANGUAGES[0];
+  const prevLang = state.lang;
   state.lang = langObj.code;
   state.wikiLang = langObj.wiki || 'en';
 
+  saveLanguage(langObj.code);
   document.documentElement.lang = langObj.code;
   document.documentElement.dir = RTL_LANGS.has(langObj.code) ? 'rtl' : 'ltr';
-  el('lang-code-label').textContent = langObj.code.toUpperCase().slice(0, 2);
+  const codeBadge = el('lang-code-label');
+  if (codeBadge) {
+    codeBadge.classList.add('notranslate');
+    codeBadge.textContent = langObj.code.toUpperCase().slice(0, 2);
+  }
 
-  // Update full-page Google Translate link inside modal
+  // Optional secondary link in modal (never auto-redirects out of installed PWA!)
   const fullLink = el('google-translate-full-link');
   if (fullLink) {
     if (langObj.code === 'en') {
@@ -406,50 +434,55 @@ function applyLanguage(code, toastMsg = true, allowRedirect = false) {
       fullLink.textContent = 'View Original English ↗';
     } else {
       fullLink.href = buildTranslateProxyUrl(langObj.code);
-      fullLink.textContent = `Translate Full Site (${langObj.name}) ↗`;
+      fullLink.textContent = `Open Web Copy (${langObj.name}) ↗`;
     }
   }
 
-  // Always apply the selected language's built-in UI pack immediately
-  // (never silently revert a user's choice back to English!)
-  applyBuiltInUiPack(langObj.code);
+  // Always restore pure English originals before applying a new target language
+  const switchCleanly = prevLang !== 'en' && prevLang !== langObj.code;
+  if (switchCleanly || langObj.code === 'en') {
+    applyBuiltInUiPack('en');
+  }
+
+  if (langObj.code === 'en') {
+    void translatePage('en', {
+      onStatus: () => {
+        applyBuiltInUiPack('en');
+        if (toastMsg) showToast('Language set to English');
+      }
+    });
+  } else {
+    // Run full in-app live translation across EVERY visible element (static + dynamic JS cards & modals!)
+    const startTranslation = () => {
+      void translatePage(langObj.code, {
+        root: document.body,
+        onStatus: (status) => {
+          if (!toastMsg) return;
+          if (status === 'translating') {
+            showToast(`Translating full app to ${langObj.native}…`);
+          } else if (status === 'done') {
+            showToast(`Translated to ${langObj.native} (${langObj.name}) ✓`);
+          } else if (status === 'partial') {
+            showToast(`Partially translated to ${langObj.native} (check connection & retry)`);
+          }
+        }
+      });
+    };
+    if (switchCleanly) {
+      // Restore cached original English text nodes first, then translate cleanly into the new language
+      void translatePage('en').then(() => {
+        applyBuiltInUiPack('en');
+        startTranslation();
+      });
+    } else {
+      startTranslation();
+    }
+  }
+
   renderLanguageGrid(el('lang-search-input')?.value || '');
-
-  // On the live domain or inside translate.goog, route cleanly through
-  // Google Translate's official full-page proxy so EVERY word translates!
-  if (allowRedirect && isProductionHost()) {
-    if (langObj.code === 'en') {
-      if (isTranslateProxyHost()) {
-        window.location.href = PROD_ORIGIN;
-      } else if (toastMsg) {
-        showToast('Language set to English');
-      }
-      return;
-    }
-    const currentProxyLang = getProxyActiveLang();
-    if (currentProxyLang !== langObj.code) {
-      if (toastMsg) {
-        showToast(`Opening full ${langObj.name} translation…`);
-      }
-      window.location.href = buildTranslateProxyUrl(langObj.code);
-      return;
-    }
-  }
 
   if (state.uniQuery) {
     void loadUniversalSearch(state.uniQuery, state.uniMode, 0, false);
-  }
-
-  if (toastMsg) {
-    if (langObj.code === 'en') {
-      showToast('Language set to English');
-    } else if (isTranslateProxyHost()) {
-      showToast(`Showing full page in ${langObj.native} (${langObj.name})`);
-    } else if (UI_TRANSLATIONS[langObj.code]) {
-      showToast(`Switched UI to ${langObj.native} — tap "Translate Full Site ↗" for Google full-page translation`);
-    } else {
-      showToast(`Wikipedia set to ${langObj.name} — tap "Translate Full Site ↗" for full-page translation`);
-    }
   }
 }
 
@@ -2016,18 +2049,24 @@ function init() {
   renderCalendar();
   renderMiracleTypes();
   renderUniversalTabs();
-  const proxyLang = getProxyActiveLang();
-  if (proxyLang && proxyLang !== 'en') {
-    applyLanguage(proxyLang, false, false);
-  } else {
-    applyLanguage('en', false, false);
-  }
   bindEvents();
   initScrollExperience();
   initWebGLScene();
   initCouncils();
   initDevotions();
   initAdminStudio();
+  captureEnglishOriginals();
+  const proxyLang = getProxyActiveLang();
+  const savedLang = getSavedLanguage();
+  const bootLang = (proxyLang && proxyLang !== 'en') ? proxyLang : (savedLang && savedLang !== 'en' ? savedLang : 'en');
+  applyLanguage(bootLang, false, false);
+  const splash = el('boot-splash');
+  if (splash) {
+    window.setTimeout(() => {
+      splash.classList.add('is-hidden');
+      window.setTimeout(() => splash.remove(), 520);
+    }, 380);
+  }
   void fetchLiveSiteConfig();
   void loadExtendedSaints();
   void initCatalog10k();
