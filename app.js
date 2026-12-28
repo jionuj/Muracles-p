@@ -452,8 +452,10 @@ function applyLanguage(code, toastMsg = true, _allowRedirect = false) {
       }
     });
   } else {
-    // Run full in-app live translation across EVERY visible element (static + dynamic JS cards & modals!)
+    // Apply instant built-in UI pack first (works offline / slow networks),
+    // then run live full-page translation across EVERY remaining dynamic card, modal & text node!
     const startTranslation = () => {
+      applyBuiltInUiPack(langObj.code);
       void translatePage(langObj.code, {
         root: document.body,
         onStatus: (status) => {
@@ -463,7 +465,7 @@ function applyLanguage(code, toastMsg = true, _allowRedirect = false) {
           } else if (status === 'done') {
             showToast(`Translated to ${langObj.native} (${langObj.name}) ✓`);
           } else if (status === 'partial') {
-            showToast(`Partially translated to ${langObj.native} (check connection & retry)`);
+            showToast(`Showing built-in ${langObj.native} — reconnect for full-page translation`);
           }
         }
       });
