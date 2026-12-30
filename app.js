@@ -2053,8 +2053,14 @@ async function loadExtendedSaints() {
 
     const saintsStr = SAINTS.length.toLocaleString();
     const miraclesStr = getTotalMiracles().toLocaleString();
-    if (el('stat-saints')) el('stat-saints').textContent = saintsStr;
-    if (el('stat-miracles')) el('stat-miracles').textContent = miraclesStr;
+    if (el('stat-saints')) {
+      el('stat-saints').dataset.targetVal = String(SAINTS.length);
+      el('stat-saints').textContent = saintsStr;
+    }
+    if (el('stat-miracles')) {
+      el('stat-miracles').dataset.targetVal = String(getTotalMiracles());
+      el('stat-miracles').textContent = miraclesStr;
+    }
     const catStr = catalogState.loaded ? catalogState.entries.length.toLocaleString() : '14,487';
     const subD = document.querySelector('.ai-sub-desktop');
     const subM = document.querySelector('.ai-sub-mobile');

@@ -7878,3 +7878,11 @@ body::before,
   scroll-snap-type: x proximity !important;
   -webkit-overflow-scrolling: touch;
 }
+
+/* v7.2.2: Keep contrast card CTA sleek & content-sized (not stretched 742px wide) */
+.feast-today-card.nf-contrast-card .feast-today-body button,
+.feast-today-card.nf-contrast-card .feast-today-body .btn-secondary {
+  align-self: flex-start !important;
+  width: auto !important;
+  padding: 10px 22px !important;
+}
