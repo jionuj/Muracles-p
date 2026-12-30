@@ -2227,6 +2227,66 @@ function initNorthfoldInteractions() {
     nextBtn.addEventListener('click', (e) => { e.preventDefault(); slideGallery(1); });
   }
 
+  // v9.0: "Signs of Faith" rotating Scripture verse blockquote
+  const verseBtn = el('sof-next-verse');
+  const verseText = el('sof-verse-text');
+  const verseRef = el('sof-verse-ref');
+  if (verseBtn && verseText && verseRef) {
+    const VERSES = [
+      ['Blessed are they that have not seen, and have believed.', 'John 20:29 · Douay-Rheims'],
+      ['Thy faith hath made thee whole.', 'Luke 17:19 · Douay-Rheims'],
+      ['With God all things are possible.', 'Matthew 19:26 · Douay-Rheims'],
+      ['If thou canst believe, all things are possible to him that believeth.', 'Mark 9:22 · Douay-Rheims'],
+      ['The Lord ruleth me: and I shall want nothing.', 'Psalm 22:1 (23:1) · Douay-Rheims'],
+      ['Did I not say to thee, that if thou believe, thou shalt see the glory of God?', 'John 11:40 · Douay-Rheims'],
+      ['And now there remain faith, hope, and charity, these three: but the greatest of these is charity.', '1 Corinthians 13:13 · Douay-Rheims']
+    ];
+    let vi = 0;
+    const renderVerse = () => {
+      verseText.textContent = `“${VERSES[vi][0]}”`;
+      verseRef.textContent = VERSES[vi][1];
+    };
+    verseBtn.addEventListener('click', () => {
+      vi = (vi + 1) % VERSES.length;
+      verseText.classList.remove('sof-verse-pop');
+      void verseText.offsetWidth;
+      verseText.classList.add('sof-verse-pop');
+      renderVerse();
+    });
+  }
+
+  // v9.0: "Signs of Faith" floating skewed hero deck pointer parallax
+  const sofDeck = el('sof-deck');
+  const heroBox = el('nf-hero');
+  if (sofDeck && heroBox && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches && window.matchMedia?.('(pointer: fine)').matches) {
+    heroBox.addEventListener('pointermove', (e) => {
+      const dx = ((e.clientX / Math.max(1, window.innerWidth)) - 0.5) * 28;
+      const dy = ((e.clientY / Math.max(1, window.innerHeight)) - 0.5) * 18;
+      sofDeck.style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+    }, { passive: true });
+    heroBox.addEventListener('pointerleave', () => {
+      sofDeck.style.translate = '0px 0px';
+    });
+  }
+
+  // Right-edge Cinema Chapter Rail active indicator
+  const railLinksEarly = Array.from(document.querySelectorAll('#cinema-rail a[data-rail]'));
+  if (railLinksEarly.length && 'IntersectionObserver' in window) {
+    const setRailActive = (id) => {
+      railLinksEarly.forEach((a) => a.classList.toggle('active', a.dataset.rail === id));
+    };
+    const rObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setRailActive(entry.target.id === 'nf-hero' ? 'top' : entry.target.id);
+      });
+    }, { rootMargin: '-42% 0px -48% 0px', threshold: 0 });
+    ['nf-hero', 'manifesto', 'miracles-gallery', 'explore', 'bible', 'universal', 'devotions', 'councils'].forEach((id) => {
+      const sec = el(id);
+      if (sec) rObs.observe(sec);
+    });
+    railLinksEarly.forEach((a) => a.addEventListener('click', () => setRailActive(a.dataset.rail)));
+  }
+
   const viewport = el('nf-spiral-viewport');
   const stage = el('nf-spiral-stage');
   if (!viewport || !stage) return;

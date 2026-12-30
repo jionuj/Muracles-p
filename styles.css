@@ -8675,3 +8675,408 @@ main,
   position: relative;
   z-index: 1201;
 }
+
+
+/* =====================================================================
+   v9.0 — "SIGNS OF FAITH" DESIGN & ANIMATION SYSTEM
+   Directly modeled after user's uploaded miracles-site-cvvdqt.zip:
+   Warm Olive-Charcoal (#151613) · Cream Ink (#EEEDE6) · Orange-Red (#FF5236)
+   Fonts: Bricolage Grotesque + IBM Plex Mono (+ Source Serif 4 prose)
+   Animations: Floating skewY(12deg) hero deck + pointer parallax
+   Preserves: Glowing Saint Thomas Kerala Cross, Pope/Book/Origin Ledger,
+              Exact 2,380/2,519/73/14,487 stats, Modal Escape & Light mode!
+   ===================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg: #151613;
+  --bg-alt: #181915;
+  --surface: rgba(29, 30, 26, 0.88);
+  --surface-elevated: rgba(36, 37, 32, 0.94);
+  --ink: #EEEDE6;
+  --ink-soft: #C7C6BC;
+  --ink-muted: #97978E;
+  --red: #FF5236;
+  --ember: #FF5236;
+  --burgundy: #FF5236;
+  --burgundy-deep: #E04026;
+  --burgundy-soft: rgba(255, 82, 54, 0.14);
+  --line: rgba(238, 237, 230, 0.15);
+  --border: rgba(238, 237, 230, 0.15);
+  --border-strong: rgba(238, 237, 230, 0.30);
+  --header-bg: rgba(21, 22, 19, 0.90);
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-engraved: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-ui: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="light"] {
+  --bg: #F5F4EE;
+  --bg-alt: #ECEAE2;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --ink: #151613;
+  --ink-soft: #43433D;
+  --ink-muted: #66665E;
+  --red: #D93D24;
+  --ember: #D93D24;
+  --burgundy: #D93D24;
+  --line: rgba(21, 22, 19, 0.15);
+  --border: rgba(21, 22, 19, 0.15);
+  --border-strong: rgba(21, 22, 19, 0.28);
+  --header-bg: rgba(245, 244, 238, 0.94);
+}
+
+/* Base Surface */
+[data-theme="dark"] body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-ui) !important;
+}
+.scroll-progress {
+  height: 2px !important;
+  background: var(--red) !important;
+  box-shadow: none !important;
+}
+
+/* Crisp Hairline Pill Header */
+.site-header {
+  background: var(--header-bg) !important;
+  border-bottom: 1px solid var(--line) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.brand-name {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+.nav-links a {
+  font-family: var(--font-ui) !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  padding: 6px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 99px !important;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease !important;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  background: rgba(238, 237, 230, 0.05) !important;
+}
+
+/* ---------------------------------------------------------------------
+   "SIGNS OF FAITH" HERO: Skewed Floating Sacred Deck + Massive Headline
+   --------------------------------------------------------------------- */
+.sof-hero {
+  position: relative !important;
+  min-height: clamp(580px, 86vh, 780px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  padding: 36px 0 42px !important;
+  background: rgba(21, 22, 19, 0.62) !important;
+  border-bottom: 1px solid var(--line) !important;
+  overflow: hidden !important;
+}
+[data-theme="light"] .sof-hero {
+  background: rgba(21, 22, 19, 0.90) !important;
+}
+
+.sof-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 58% at 68% 38%, transparent 18%, rgba(21, 22, 19, 0.62) 100%),
+    linear-gradient(to top, rgba(21, 22, 19, 0.92) 0%, rgba(21, 22, 19, 0.45) 38%, rgba(21, 22, 19, 0.18) 100%) !important;
+}
+
+@keyframes sofFloat {
+  from { translate: 0 0; }
+  to   { translate: 0 -28px; }
+}
+
+.sof-deck {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+.sof-card {
+  position: absolute;
+  left: var(--lx, 60%);
+  top: var(--ly, 18%);
+  width: clamp(132px, 13.5vw, 188px);
+  height: clamp(166px, 17vw, 236px);
+  padding: 0;
+  border: 1px solid rgba(238, 237, 230, 0.18);
+  border-radius: 4px;
+  background: var(--tint, #2a2b26);
+  transform: skewY(12deg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.56);
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: sofFloat 6s ease-in-out var(--d, 0s) infinite alternate;
+  transition: border-color 0.22s ease, box-shadow 0.25s ease, filter 0.22s ease;
+}
+.sof-card:hover {
+  border-color: #FF5236;
+  box-shadow: 0 26px 56px rgba(255, 82, 54, 0.28);
+  z-index: 5;
+}
+.sof-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sof-card span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 10px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #EEEDE6;
+  background: linear-gradient(to top, rgba(21, 22, 19, 0.88), transparent);
+  text-align: left;
+}
+
+.sof-mono-k,
+.section-eyebrow {
+  font-family: var(--font-mono) !important;
+  font-size: 0.74rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--red) !important;
+}
+
+.hero-title.sof-display-title {
+  margin: 0 0 18px !important;
+  font-family: var(--font-display) !important;
+  font-size: clamp(3.3rem, 9.2vw, 6.6rem) !important;
+  font-weight: 700 !important;
+  line-height: 0.90 !important;
+  letter-spacing: -0.045em !important;
+  color: #EEEDE6 !important;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.65) !important;
+  animation: nfRiseIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+.sof-red {
+  color: #FF5236 !important;
+}
+.sof-search {
+  max-width: 490px !important;
+  background: rgba(21, 22, 19, 0.84) !important;
+  border: 1px solid rgba(238, 237, 230, 0.24) !important;
+  border-radius: 99px !important;
+  padding: 5px 5px 5px 16px !important;
+}
+.sof-search .btn-primary,
+.sof-search .btn-ember {
+  border-radius: 99px !important;
+  background: #FF5236 !important;
+  color: #151613 !important;
+  font-weight: 700 !important;
+  padding: 0 22px !important;
+}
+
+/* Mobile hero: neat vertical layout — floating deck tucked cleanly above headline */
+@media (max-width: 760px) {
+  .sof-hero {
+    min-height: auto !important;
+    padding: 20px 0 32px !important;
+    justify-content: flex-start !important;
+  }
+  .sof-deck {
+    position: relative !important;
+    inset: auto !important;
+    height: 220px !important;
+    width: 100% !important;
+    margin-bottom: 18px !important;
+    overflow: hidden;
+  }
+  .sof-card {
+    width: 110px !important;
+    height: 138px !important;
+  }
+  .sof-card:nth-child(1) { left: 4% !important;  top: 28px !important; }
+  .sof-card:nth-child(2) { left: 26% !important; top: 10px !important; }
+  .sof-card:nth-child(3) { left: 48% !important; top: 34px !important; }
+  .sof-card:nth-child(4) { left: 69% !important; top: 14px !important; }
+  .sof-card:nth-child(5) { display: none !important; }
+  .hero-title.sof-display-title {
+    font-size: clamp(2.85rem, 13vw, 4rem) !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   SECTIONS, PILLS, ACCORDIONS & ROTATING SCRIPTURE VERSE BAND
+   --------------------------------------------------------------------- */
+[data-theme="dark"] .section {
+  background: rgba(21, 22, 19, 0.80) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+[data-theme="dark"] .section.section-alt {
+  background: rgba(25, 26, 22, 0.82) !important;
+}
+[data-theme="dark"] .site-footer {
+  background: rgba(21, 22, 19, 0.90) !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+.section-title,
+.nf-manifesto-title {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* Signature Pill Filters & Active Red Button with Dark #151613 Ink */
+.era-chip,
+.uni-mode-btn,
+.month-tab,
+.passage-chip,
+.saved-filter-btn,
+.nf-circle-btn {
+  border-radius: 99px !important;
+  border: 1px solid var(--line) !important;
+  font-family: var(--font-ui) !important;
+}
+.era-chip.active,
+.uni-mode-btn.active,
+.month-tab.active,
+.passage-chip.active,
+.saved-filter-btn[aria-pressed="true"] {
+  background: #FF5236 !important;
+  border-color: #FF5236 !important;
+  color: #151613 !important;
+  font-weight: 700 !important;
+}
+
+/* Signature Circular +/- Accordions (#guide) */
+.canon-row summary {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+}
+.canon-toggle {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--line) !important;
+}
+.canon-row[open] .canon-toggle {
+  background: #FF5236 !important;
+  border-color: #FF5236 !important;
+}
+.canon-row[open] .canon-toggle::before,
+.canon-row[open] .canon-toggle::after {
+  background: #151613 !important;
+}
+
+/* Signature "Signs of Faith" Warm Cream Rotating Scripture Quote Band */
+@keyframes sofVersePop {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.sof-verse-band {
+  margin: 28px 0 0;
+  padding: 28px 32px;
+  background: #EEEDE6;
+  color: #151613;
+  border-radius: 6px;
+  border: 1px solid rgba(21, 22, 19, 0.08);
+}
+.sof-verse-text {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.8vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #151613;
+}
+.sof-verse-text.sof-verse-pop {
+  animation: sofVersePop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.sof-verse-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sof-verse-ref {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.78rem;
+  color: #55554D;
+  letter-spacing: 0.04em;
+}
+.sof-verse-btn {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #151613;
+  background: transparent;
+  border: 1px solid rgba(21, 22, 19, 0.32);
+  border-radius: 99px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.sof-verse-btn:hover {
+  background: #151613;
+  color: #EEEDE6;
+  border-color: #151613;
+}
+@media (max-width: 600px) {
+  .sof-verse-band {
+    padding: 22px 20px;
+  }
+}
+
+/* Match Today's Feast stark block seamlessly to #EEEDE6 */
+.feast-today-card.nf-contrast-card,
+.feast-today-card.nf-contrast-card .feast-today-body {
+  background: #EEEDE6 !important;
+  color: #151613 !important;
+}
+
+/* Massive "Signs of Faith" Footer Display CTA */
+.footer-big-cta {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.8rem, 8.5vw, 5.4rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  color: #EEEDE6 !important;
+}
+
+/* Keep Cinema Rail compact & unobtrusive, hide on narrower viewports */
+.cinema-rail a.active {
+  background: #FF5236 !important;
+  color: #151613 !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sof-card,
+  .sof-verse-text.sof-verse-pop,
+  .hero-title.sof-display-title {
+    animation: none !important;
+  }
+  .sof-deck {
+    transition: none !important;
+  }
+}
