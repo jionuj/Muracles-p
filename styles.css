@@ -7886,3 +7886,426 @@ body::before,
   width: auto !important;
   padding: 10px 22px !important;
 }
+
+
+/* =====================================================================
+   v8.0 — FUTURISTIC CINEMATIC DESIGN LAYER
+   Obsidian Cinema (#070709) · Vermilion (#FF4426) · Molten Gold (#E6BE73)
+   Anamorphic Flares · Orbital Reticle Rings · Cursor Volumetric Spotlight
+   Glass Capsule Navbar · Specular Corner-Bracket Cards · Scroll Timeline
+   (100% preserves v7.2.2 layout guarantees & Light mode toggle!)
+   ===================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg: #070709;
+  --bg-alt: #0C0C10;
+  --surface: rgba(19, 19, 24, 0.78);
+  --surface-elevated: rgba(26, 26, 33, 0.90);
+  --ember: #FF4426;
+  --burgundy: #FF4426;
+  --cinema-gold: #E6BE73;
+  --cinema-gold-soft: rgba(230, 190, 115, 0.16);
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme="light"] {
+  --cinema-gold: #9A7530;
+  --cinema-gold-soft: rgba(154, 117, 48, 0.14);
+}
+
+/* Deep IMAX Obsidian Surface + Subtle Vignette */
+[data-theme="dark"] body {
+  background: radial-gradient(ellipse 90% 50% at 50% -8%, rgba(255, 68, 38, 0.08), transparent 60%), #070709 !important;
+}
+
+/* Luminous Vermilion -> Gold Scroll Progress Rail */
+.scroll-progress {
+  height: 2.5px !important;
+  background: linear-gradient(90deg, #FF4426 0%, #FF7A45 55%, #E6BE73 100%) !important;
+  box-shadow: 0 0 12px rgba(255, 68, 38, 0.65) !important;
+}
+
+/* Sleek Floating Glass Header on Scroll */
+.site-header {
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
+}
+[data-theme="dark"] .site-header.scrolled {
+  background: rgba(9, 9, 12, 0.84) !important;
+  border-bottom-color: rgba(230, 190, 115, 0.20) !important;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+}
+
+/* ---------------------------------------------------------------------
+   CINEMATIC HERO ATMOSPHERE (Grid + Beams + Anamorphic Flare + Spotlight)
+   --------------------------------------------------------------------- */
+.cinema-hero {
+  background: #070709 !important;
+  position: relative !important;
+}
+[data-theme="light"] .cinema-hero {
+  background: #101012 !important;
+}
+
+.cinema-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.cinema-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 75% at 55% 45%, rgba(0,0,0,0.9) 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 55% 45%, rgba(0,0,0,0.9) 0%, transparent 78%);
+}
+
+@keyframes cinemaBeamDrift {
+  0%, 100% { transform: translate3d(-4%, -2%, 0) scale(1); opacity: 0.72; }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.08); opacity: 1; }
+}
+
+.cinema-beam {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  will-change: transform, opacity;
+  animation: cinemaBeamDrift 14s ease-in-out infinite;
+}
+.cinema-beam-a {
+  width: 58vw;
+  height: 46vh;
+  right: -8%;
+  top: 4%;
+  background: radial-gradient(circle, rgba(255, 68, 38, 0.24) 0%, rgba(255, 68, 38, 0.04) 48%, transparent 72%);
+}
+.cinema-beam-b {
+  width: 46vw;
+  height: 40vh;
+  left: -10%;
+  bottom: 8%;
+  background: radial-gradient(circle, rgba(230, 190, 115, 0.14) 0%, rgba(230, 190, 115, 0.02) 52%, transparent 72%);
+  animation-delay: -7s;
+  animation-duration: 18s;
+}
+
+@keyframes cinemaFlareSweep {
+  0%, 100% { transform: translateX(-18%) scaleX(0.9); opacity: 0.35; }
+  50% { transform: translateX(18%) scaleX(1.1); opacity: 0.72; }
+}
+.cinema-flare {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, rgba(255, 68, 38, 0.65) 35%, rgba(230, 190, 115, 0.9) 50%, rgba(255, 68, 38, 0.45) 68%, transparent 95%);
+  box-shadow: 0 0 28px 2px rgba(255, 68, 38, 0.45);
+  animation: cinemaFlareSweep 9s ease-in-out infinite;
+}
+
+.cinema-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    460px circle at var(--hx, 64%) var(--hy, 42%),
+    rgba(255, 92, 56, 0.14),
+    rgba(230, 190, 115, 0.05) 35%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* Orbital Reticle Rings Framing the 3D Spiral Gallery */
+@keyframes orbitalSpinCW {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes orbitalSpinCCW {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+.cinema-orbital {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.cinema-orbital-outer {
+  width: 520px;
+  height: 520px;
+  border: 1px dashed rgba(230, 190, 115, 0.22);
+  box-shadow: inset 0 0 80px rgba(255, 68, 38, 0.05);
+  animation: orbitalSpinCW 48s linear infinite;
+}
+.cinema-orbital-inner {
+  width: 370px;
+  height: 370px;
+  border: 1px solid rgba(255, 68, 38, 0.20);
+  border-top-color: rgba(230, 190, 115, 0.58);
+  border-right-color: transparent;
+  animation: orbitalSpinCCW 34s linear infinite;
+}
+@media (max-width: 680px) {
+  .cinema-orbital-outer { width: 280px; height: 280px; }
+  .cinema-orbital-inner { width: 205px; height: 205px; }
+}
+
+/* Telemetry Strip & Pulsing Live Dot */
+@keyframes cinemaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 68, 38, 0.65); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 68, 38, 0); }
+}
+.cinema-telemetry-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(230, 190, 115, 0.24);
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(244, 243, 239, 0.80);
+  backdrop-filter: blur(10px);
+}
+.cinema-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF4426;
+  animation: cinemaPulse 2.2s ease-in-out infinite;
+}
+.cinema-sep {
+  color: rgba(230, 190, 115, 0.55);
+}
+
+/* Molten Vermilion-to-Gold Shimmer on Hero Accent Word */
+@keyframes cinemaShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.cinema-shimmer {
+  background: linear-gradient(105deg, #FF4426 0%, #FF7A45 38%, #E6BE73 62%, #FF4426 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #FF4426;
+  animation: cinemaShimmer 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 28px rgba(255, 68, 38, 0.28));
+}
+
+/* Luminous Frosted Hero Search Command Bar */
+.nf-hero-search {
+  background: rgba(14, 14, 19, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+.nf-hero-search:focus-within {
+  border-color: rgba(255, 68, 38, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(255, 68, 38, 0.18), 0 18px 48px rgba(0, 0, 0, 0.60) !important;
+}
+
+/* Desktop Right-Edge Vertical Cinema Chapter Rail */
+.cinema-rail {
+  position: fixed;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 6px;
+  border-radius: 9999px;
+  background: rgba(12, 12, 16, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+}
+.cinema-rail a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 18px;
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(244, 243, 239, 0.42);
+  text-decoration: none !important;
+  border-radius: 9999px;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+.cinema-rail a:hover {
+  color: #FFFFFF;
+  transform: scale(1.12);
+}
+.cinema-rail a.active {
+  background: #FF4426;
+  color: #FFFFFF;
+  box-shadow: 0 0 12px rgba(255, 68, 38, 0.65);
+}
+[data-theme="light"] .cinema-rail {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(17, 17, 16, 0.12);
+}
+[data-theme="light"] .cinema-rail a {
+  color: rgba(17, 17, 16, 0.48);
+}
+@media (max-width: 1339px) {
+  .cinema-rail {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   SPECULAR FROSTED GLASS CARDS & HOVER SPOTLIGHT SHEEN
+   --------------------------------------------------------------------- */
+[data-theme="dark"] .artwork-card,
+[data-theme="dark"] .saint-card,
+[data-theme="dark"] .uni-card,
+[data-theme="dark"] .mtype-card,
+[data-theme="dark"] .cal-card,
+[data-theme="dark"] .council-card,
+[data-theme="dark"] .book-card,
+[data-theme="dark"] .guide-ref-card,
+[data-theme="dark"] .cat-entry,
+[data-theme="dark"] .rosary-active-card,
+[data-theme="dark"] .rosary-list-card,
+[data-theme="dark"] .bible-reader,
+[data-theme="dark"] .filter-panel,
+[data-theme="dark"] .liturgical-banner {
+  background: linear-gradient(180deg, rgba(24, 24, 30, 0.86), rgba(14, 14, 18, 0.90)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.095) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.065), 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+
+[data-theme="dark"] .artwork-card:hover,
+[data-theme="dark"] .saint-card:hover,
+[data-theme="dark"] .council-card:hover,
+[data-theme="dark"] .mtype-card:hover,
+[data-theme="dark"] .cal-card:hover,
+[data-theme="dark"] .cat-entry:hover {
+  border-color: rgba(255, 68, 38, 0.55) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(230, 190, 115, 0.28),
+    0 20px 50px rgba(0, 0, 0, 0.58),
+    0 0 28px rgba(255, 68, 38, 0.14) !important;
+  transform: translateY(-4px) !important;
+}
+
+/* Luminous Specular Corner Glow on Hovered Cards (uses existing --mx/--my!) */
+[data-theme="dark"] .artwork-card,
+[data-theme="dark"] .saint-card,
+[data-theme="dark"] .mtype-card {
+  position: relative;
+  overflow: hidden;
+}
+[data-theme="dark"] .artwork-card::after,
+[data-theme="dark"] .saint-card::after,
+[data-theme="dark"] .mtype-card::after {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 20%),
+    rgba(255, 92, 56, 0.14),
+    rgba(230, 190, 115, 0.05) 45%,
+    transparent 75%
+  );
+  transition: opacity 0.28s ease;
+}
+[data-theme="dark"] .artwork-card:hover::after,
+[data-theme="dark"] .saint-card:hover::after,
+[data-theme="dark"] .mtype-card:hover::after {
+  opacity: 1;
+}
+
+/* Upgraded 3D Spiral Frame Sheen */
+.nf-spiral-card {
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+.nf-spiral-card:hover {
+  border-color: #E6BE73 !important;
+  box-shadow: 0 26px 68px rgba(255, 68, 38, 0.34), 0 0 24px rgba(230, 190, 115, 0.28) !important;
+}
+
+/* Cinematic Zoom on Off-White Contrast Feast Card */
+.feast-today-card.nf-contrast-card .feast-today-media img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.feast-today-card.nf-contrast-card:hover .feast-today-media img {
+  transform: scale(1.06);
+}
+.feast-today-card.nf-contrast-card:hover {
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.56), 0 0 36px rgba(230, 190, 115, 0.14) !important;
+}
+
+/* Cinematic Footer Horizon Glow */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 68, 38, 0.12), transparent 65%), #070709 !important;
+}
+.footer-big-cta:hover {
+  background: linear-gradient(105deg, #FFFFFF 0%, #E6BE73 48%, #FF4426 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Scroll-Driven Progressive Enhancement (smooth depth on supporting browsers) */
+@supports (animation-timeline: view()) {
+  @keyframes cinemaRuleReveal {
+    from { opacity: 0.55; transform: translate3d(0, 18px, 0) scale(0.988); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  .nf-stats-list,
+  .feast-today-card.nf-contrast-card {
+    animation: cinemaRuleReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+/* Full accessibility for prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .cinema-beam,
+  .cinema-flare,
+  .cinema-orbital,
+  .cinema-live-dot,
+  .cinema-shimmer,
+  .nf-stats-list,
+  .feast-today-card.nf-contrast-card {
+    animation: none !important;
+  }
+  .cinema-shimmer {
+    -webkit-text-fill-color: #FF4426 !important;
+    background: none !important;
+  }
+}

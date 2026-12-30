@@ -13,7 +13,7 @@ export const UI_TRANSLATIONS = {
     navCalendar: 'Calendar',
     navGuide: 'Evidence',
     heroEyebrow: 'CHRISTIAN SAINTS & MIRACLES',
-    heroTitle: 'For seekers<br />of faith<br /><span class="nf-accent">examined</span>',
+    heroTitle: 'For seekers<br />of faith<br /><span class="nf-accent cinema-shimmer">examined</span>',
     heroLead: '2,380 curated saints, 2,519 labeled miracle accounts, the complete 73-book Catholic Bible, and 14,487 indexed entries—with real sources and open questions.',
     searchPlaceholder: 'Search a saint, miracle, country, or Bible book…',
     searchBtn: 'Explore',

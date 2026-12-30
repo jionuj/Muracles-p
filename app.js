@@ -2241,6 +2241,36 @@ function initNorthfoldInteractions() {
     window.requestAnimationFrame(moveCursor);
   }
 
+  // v8.0: Cursor-reactive volumetric hero spotlight (desktop fine pointer)
+  const heroSpotlight = el('cinema-spotlight');
+  if (heroEl && heroSpotlight && !prefersReduced && window.matchMedia?.('(pointer: fine)').matches) {
+    heroEl.addEventListener('pointermove', (e) => {
+      const r = heroEl.getBoundingClientRect();
+      heroSpotlight.style.setProperty('--hx', `${(((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`);
+      heroSpotlight.style.setProperty('--hy', `${(((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`);
+    }, { passive: true });
+  }
+
+  // v8.0: Right-edge Cinema Chapter Rail active indicator
+  const railLinks = Array.from(document.querySelectorAll('#cinema-rail a[data-rail]'));
+  if (railLinks.length && 'IntersectionObserver' in window) {
+    const setRailActive = (id) => {
+      railLinks.forEach((a) => a.classList.toggle('active', a.dataset.rail === id));
+    };
+    const rObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setRailActive(entry.target.id === 'nf-hero' ? 'top' : entry.target.id);
+        }
+      });
+    }, { rootMargin: '-42% 0px -48% 0px', threshold: 0 });
+    ['nf-hero', 'manifesto', 'miracles-gallery', 'explore', 'bible', 'universal', 'devotions', 'councils'].forEach((id) => {
+      const sec = el(id);
+      if (sec) rObs.observe(sec);
+    });
+    railLinks.forEach((a) => a.addEventListener('click', () => setRailActive(a.dataset.rail)));
+  }
+
   // Smooth animated stat counters on scroll into view
   const statsWrap = document.querySelector('.nf-stats-list');
   if (statsWrap && !prefersReduced && 'IntersectionObserver' in window) {
