@@ -2042,7 +2042,7 @@ async function loadExtendedSaints() {
     const subD = document.querySelector('.ai-sub-desktop');
     const subM = document.querySelector('.ai-sub-mobile');
     if (subD) subD.textContent = `${saintsStr} Saints · 73-Book Bible · ${catStr} Index`;
-    if (subM) subM.textContent = `${saintsStr} Saints · 73 Books · 15K+`;
+    if (subM) subM.textContent = `${saintsStr} Saints · 73 Books · 14.5K`;
 
     populateFilterControls();
     renderDirectory();
@@ -2151,6 +2151,32 @@ function initNorthfoldInteractions() {
   window.addEventListener('resize', layoutCards, { passive: true });
   layoutCards();
   if (!rafId) rafId = window.requestAnimationFrame(tick);
+
+  // Smooth animated stat counters on scroll into view
+  const statsWrap = document.querySelector('.nf-stats-list');
+  if (statsWrap && !prefersReduced && 'IntersectionObserver' in window) {
+    const numObs = new IntersectionObserver((entries, obs) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      obs.disconnect();
+      statsWrap.querySelectorAll('strong').forEach((node) => {
+        const target = parseInt(String(node.textContent || '').replace(/[^\d]/g, ''), 10);
+        if (!Number.isFinite(target) || target <= 0) return;
+        const start = performance.now();
+        const dur = target > 5000 ? 1150 : 880;
+        const step = (now) => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const latestTarget = parseInt(String(node.dataset.targetVal || target), 10) || target;
+          node.textContent = Math.round(latestTarget * eased).toLocaleString();
+          if (p < 1) window.requestAnimationFrame(step);
+          else node.textContent = latestTarget.toLocaleString();
+        };
+        node.dataset.targetVal = String(target);
+        window.requestAnimationFrame(step);
+      });
+    }, { threshold: 0.25 });
+    numObs.observe(statsWrap);
+  }
 }
 
 function init() {
