@@ -7571,3 +7571,201 @@ body::before,
     transition: none !important;
   }
 }
+
+
+/* =====================================================================
+   v7.1 — QA DEFECT FIXES & NORTHFOLD PIXEL POLISH
+   Fixes:
+   1. .reveal.in-view visibility (matches app.js IntersectionObserver!)
+   2. Right-side 3D spiral axis (x ~62%, zero headline clash, no top cut)
+   3. Backface-visibility hidden on mobile 3D spiral (no mirrored text!)
+   4. Today's Feast stark off-white 2-col card (caps image height + 19:1 pill)
+   5. True horizontal snap carousel on #spotlight-gallery (circular arrows work!)
+   6. Sticky #guide manuscript photo + footer clearance above Ask AI pill
+   7. Northfold custom trailing vermilion cursor ring (desktop fine pointer)
+   ===================================================================== */
+
+/* 1. CRITICAL FIX: Match .in-view class toggled by app.js! */
+.reveal.in-view,
+.reveal.visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+/* 2. Right-Side Desktop 3D Spiral (matches Canva Northfold reference!) */
+@media (min-width: 900px) {
+  .nf-spiral-viewport {
+    inset: 28px 0 6% 24% !important;
+  }
+}
+@media (max-width: 680px) {
+  .nf-spiral-viewport {
+    inset: 10px 0 42% 0 !important;
+  }
+  .nf-spiral-card {
+    width: 112px !important;
+    height: 142px !important;
+    margin-left: -56px !important;
+    margin-top: -71px !important;
+  }
+}
+
+/* 3. ZERO mirrored/backwards captions on rotated 3D cards */
+.nf-spiral-card,
+.nf-card-cap {
+  backface-visibility: hidden !important;
+  -webkit-backface-visibility: hidden !important;
+}
+
+/* 4. Today's Feast Stark Off-White Contrast Block (Sleek 2-col horizontal card!) */
+.feast-today-card.nf-contrast-card {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 380px) 1fr !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  align-items: stretch !important;
+}
+.feast-today-card.nf-contrast-card .feast-today-media {
+  position: relative !important;
+  height: 100% !important;
+  min-height: 280px !important;
+  max-height: 360px !important;
+  overflow: hidden !important;
+  background: #1A1A17 !important;
+}
+.feast-today-card.nf-contrast-card .feast-today-media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+}
+.feast-today-card.nf-contrast-card .feast-today-date {
+  position: absolute !important;
+  left: 14px !important;
+  bottom: 14px !important;
+  background: #111110 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  padding: 5px 11px !important;
+  border-radius: 9999px !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+.feast-today-card.nf-contrast-card .feast-today-body {
+  padding: 34px 38px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 10px !important;
+}
+.feast-today-card.nf-contrast-card .feast-today-kicker {
+  color: #D63A22 !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  margin: 0 !important;
+}
+@media (max-width: 760px) {
+  .feast-today-card.nf-contrast-card {
+    grid-template-columns: 1fr !important;
+  }
+  .feast-today-card.nf-contrast-card .feast-today-media {
+    min-height: 220px !important;
+    max-height: 260px !important;
+  }
+  .feast-today-card.nf-contrast-card .feast-today-body {
+    padding: 22px 20px !important;
+  }
+}
+
+/* 5. True Single-Row Horizontal Snap Carousel on #spotlight-gallery */
+#spotlight-gallery.gallery-scroll {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory !important;
+  gap: 20px !important;
+  padding-bottom: 16px !important;
+  scrollbar-color: rgba(232, 67, 42, 0.55) transparent;
+}
+#spotlight-gallery.gallery-scroll > .artwork-card {
+  flex: 0 0 clamp(275px, 28vw, 336px) !important;
+  scroll-snap-align: start !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#spotlight-gallery.gallery-scroll > .artwork-card .artwork-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+#spotlight-gallery.gallery-scroll > .artwork-card .artwork-footer {
+  margin-top: auto;
+}
+
+/* 6. Sticky #guide Manuscript Photo + Footer Clearance Above Ask AI Pill */
+.guide-spread {
+  align-items: start !important;
+}
+@media (min-width: 900px) {
+  .guide-photo {
+    position: sticky !important;
+    top: 86px !important;
+  }
+}
+.site-footer {
+  padding-bottom: 108px !important;
+}
+
+/* 7. Northfold Signature Trailing Vermilion Cursor Ring */
+.nf-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 243, 239, 0.42);
+  pointer-events: none;
+  z-index: 99998;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              margin 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.18s ease,
+              opacity 0.2s ease,
+              background-color 0.2s ease;
+  will-change: transform;
+}
+.nf-cursor-ring.is-active {
+  opacity: 1;
+}
+.nf-cursor-ring.is-hover {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: #E8432A;
+  background: rgba(232, 67, 42, 0.08);
+}
+.nf-cursor-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #E8432A;
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .nf-cursor-ring {
+    display: none !important;
+  }
+}

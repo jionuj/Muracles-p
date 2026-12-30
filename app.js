@@ -202,16 +202,33 @@ function initScrollExperience() {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
+          entry.target.classList.add('in-view', 'visible');
           if (entry.target.classList.contains('manifesto-section')) {
             animateAllStatCounters();
           }
           observer.unobserve(entry.target);
         }
       }
-    }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+    }, { threshold: 0.01, rootMargin: '160px 0px 120px 0px' });
 
     revealEls.forEach((node) => observer.observe(node));
+    // Ensure sections jumped to via nav links reveal immediately (no blank flash)
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = (link.getAttribute('href') || '').slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (target && target.classList.contains('reveal')) {
+        target.classList.add('in-view', 'visible');
+      }
+    });
+    // Safety fallback: reveal anything already above the fold
+    window.setTimeout(() => {
+      revealEls.forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 220) node.classList.add('in-view', 'visible');
+      });
+    }, 120);
   }
 
   initInteractiveMotion(reducedMotion);
@@ -2081,20 +2098,20 @@ function initNorthfoldInteractions() {
 
   function layoutCards() {
     const mobile = window.innerWidth < 680;
-    const radiusX = mobile ? Math.min(138, window.innerWidth * 0.34) : Math.min(310, window.innerWidth * 0.24);
-    const radiusZ = mobile ? 95 : 190;
-    const yStep = mobile ? 50 : 62;
+    const radiusX = mobile ? Math.min(112, window.innerWidth * 0.29) : Math.min(285, window.innerWidth * 0.22);
+    const radiusZ = mobile ? 88 : 195;
+    const yStep = mobile ? 32 : 48;
     const centerY = ((total - 1) * yStep) * 0.5;
 
     cards.forEach((card, idx) => {
       const theta = ((idx / total) * Math.PI * 2) + angle;
       const x = Math.sin(theta) * radiusX;
       const z = Math.cos(theta) * radiusZ;
-      const y = (idx * yStep) - centerY + Math.sin(theta * 0.5) * 14;
-      const rotY = (theta * 180 / Math.PI) * 0.28;
-      const rotZ = Math.sin(theta) * (mobile ? 4 : 6.5);
-      const scale = 0.78 + ((z + radiusZ) / (radiusZ * 2)) * 0.32;
-      const opacity = 0.42 + ((z + radiusZ) / (radiusZ * 2)) * 0.58;
+      const y = (idx * yStep) - centerY + Math.sin(theta * 0.5) * (mobile ? 8 : 12);
+      const rotY = (theta * 180 / Math.PI) * 0.26;
+      const rotZ = Math.sin(theta) * (mobile ? 3.5 : 5.5);
+      const scale = (mobile ? 0.72 : 0.76) + ((z + radiusZ) / (radiusZ * 2)) * 0.30;
+      const opacity = z < -30 ? 0.22 : (0.48 + ((z + radiusZ) / (radiusZ * 2)) * 0.52);
       const zIndex = Math.round(z + 300);
 
       card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
@@ -2110,7 +2127,7 @@ function initNorthfoldInteractions() {
         angle += velocity;
         velocity *= 0.94;
       } else if (!prefersReduced) {
-        angle += 0.0022;
+        angle += 0.0024;
       }
     }
     layoutCards();
@@ -2151,6 +2168,47 @@ function initNorthfoldInteractions() {
   window.addEventListener('resize', layoutCards, { passive: true });
   layoutCards();
   if (!rafId) rafId = window.requestAnimationFrame(tick);
+
+  // Northfold signature trailing vermilion cursor ring (desktop fine pointer only)
+  if (!prefersReduced && window.matchMedia?.('(pointer: fine)').matches && !document.getElementById('nf-cursor-ring')) {
+    const ring = document.createElement('div');
+    ring.id = 'nf-cursor-ring';
+    ring.className = 'nf-cursor-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    const dot = document.createElement('span');
+    dot.className = 'nf-cursor-dot';
+    ring.appendChild(dot);
+    document.body.appendChild(ring);
+
+    let cx = window.innerWidth * 0.5;
+    let cy = window.innerHeight * 0.5;
+    let tx = cx;
+    let ty = cy;
+    let shown = false;
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!shown) {
+        shown = true;
+        cx = tx;
+        cy = ty;
+        ring.classList.add('is-active');
+      }
+      const interactive = e.target.closest?.('a, button, summary, [role="button"], .nf-spiral-card, input, select');
+      ring.classList.toggle('is-hover', Boolean(interactive));
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => ring.classList.remove('is-active'));
+
+    const moveCursor = () => {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      ring.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      window.requestAnimationFrame(moveCursor);
+    };
+    window.requestAnimationFrame(moveCursor);
+  }
 
   // Smooth animated stat counters on scroll into view
   const statsWrap = document.querySelector('.nf-stats-list');
