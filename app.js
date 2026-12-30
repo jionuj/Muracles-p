@@ -1672,6 +1672,14 @@ function toggleTheme() {
 
 function bindEvents() {
   document.addEventListener('click', (e) => {
+    if (e.target.closest('#modal-close-btn')) { e.preventDefault(); closeSaintModal(); return; }
+    if (e.target.closest('#lang-close-btn')) { e.preventDefault(); closeLangModal(); return; }
+    if (e.target.closest('#sof-next-verse')) {
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('mp:next-verse'));
+      return;
+    }
+
     const saveBtn = e.target.closest('[data-save-saint]');
     if (saveBtn) {
       e.preventDefault();
@@ -2246,13 +2254,14 @@ function initNorthfoldInteractions() {
       verseText.textContent = `“${VERSES[vi][0]}”`;
       verseRef.textContent = VERSES[vi][1];
     };
-    verseBtn.addEventListener('click', () => {
+    const advanceVerse = () => {
       vi = (vi + 1) % VERSES.length;
       verseText.classList.remove('sof-verse-pop');
       void verseText.offsetWidth;
       verseText.classList.add('sof-verse-pop');
       renderVerse();
-    });
+    };
+    window.addEventListener('mp:next-verse', advanceVerse);
   }
 
   // v9.0: "Signs of Faith" floating skewed hero deck pointer parallax
@@ -2710,6 +2719,7 @@ function initAdminStudio() {
 let activeCouncilTab = 'vatican';
 let vaticanDocs = [];
 let papalRecords = [];
+let allPopes = [];
 let vaticanQuery = '';
 let vaticanPope = 'all';
 let vaticanVisible = 24;
@@ -2717,6 +2727,18 @@ let vaticanVisible = 24;
 function renderVaticanPopes() {
   const sel = el('vatican-pope-select');
   if (!sel) return;
+  if (activeCouncilTab === 'popes') {
+    const prev = vaticanPope;
+    sel.innerHTML = '<option value="all">All 267 Popes (St. Peter → Leo XIV)</option>'
+      + '<option value="status:Saint">Canonized Saints</option>'
+      + '<option value="status:Blessed">Blesseds</option>'
+      + '<option value="status:Venerable">Venerables</option>'
+      + '<option value="has:vatican">With Vatican.va Page</option>'
+      + '<option value="sort:newest">Newest First (Leo XIV → Peter)</option>';
+    if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+    else { sel.value = 'all'; vaticanPope = 'all'; }
+    return;
+  }
   const list = activeCouncilTab === 'papal' ? papalRecords : vaticanDocs;
   const prev = vaticanPope;
   sel.innerHTML = '<option value="all">All Popes &amp; Holy See Sources</option>';
@@ -2739,16 +2761,62 @@ function renderCouncils() {
   const searchInp = el('vatican-search-input');
   if (!grid) return;
 
-  const showFilter = activeCouncilTab === 'vatican' || activeCouncilTab === 'papal';
+  const showFilter = activeCouncilTab === 'vatican' || activeCouncilTab === 'papal' || activeCouncilTab === 'popes';
   if (filterRow) filterRow.style.display = showFilter ? 'flex' : 'none';
   if (searchInp) {
     searchInp.placeholder = activeCouncilTab === 'papal'
       ? 'Search canonized saint, date, Pope (e.g. Carlo Acutis, Leo XIV, Francis)…'
-      : 'Search encyclicals, Catechism, Canon Law, Leo XIV, Francis…';
+      : activeCouncilTab === 'popes'
+        ? 'Search any Pope (#1–#267), birth name, origin, or year (e.g. Peter, Leo XIV, Chicago)…'
+        : 'Search encyclicals, Catechism, Canon Law, Leo XIV, Francis…';
   }
   if (moreWrap) moreWrap.innerHTML = '';
 
-  if (activeCouncilTab === 'vatican') {
+  if (activeCouncilTab === 'popes') {
+    if (!allPopes.length) {
+      grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">Loading all 267 legitimate Popes of the Catholic Church…</p>';
+      return;
+    }
+    const q = vaticanQuery.trim().toLowerCase();
+    let filtered = allPopes.filter((p) => {
+      if (vaticanPope === 'status:Saint' && !/saint/i.test(p.status || '')) return false;
+      if (vaticanPope === 'status:Blessed' && !/blessed/i.test(p.status || '')) return false;
+      if (vaticanPope === 'status:Venerable' && !/venerable/i.test(p.status || '')) return false;
+      if (vaticanPope === 'has:vatican' && !p.vaticanUrl) return false;
+      if (q && !(`#${p.num} ${p.num} ${p.name} ${p.birthName} ${p.origin} ${p.pontificate} ${p.status} ${p.note}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    if (vaticanPope === 'sort:newest') filtered = [...filtered].reverse();
+    const shown = filtered.slice(0, vaticanVisible);
+    if (!shown.length) {
+      grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">No matching Popes found. Try clearing your search filter.</p>';
+      return;
+    }
+    grid.innerHTML = shown.map((p) => `
+      <article class="council-card">
+        <div class="council-meta">
+          <span class="council-badge${p.status ? ' approved' : ''}">Pope #${p.num}${p.status ? ` &middot; ${escapeHtml(p.status)}` : ''}</span>
+          <span class="council-date">${escapeHtml(p.pontificate)}</span>
+        </div>
+        <h3 class="council-title">${escapeHtml(p.status && /saint/i.test(p.status) ? `Pope St. ${p.name}` : p.status === 'Blessed' ? `Pope Bl. ${p.name}` : `Pope ${p.name}`)}</h3>
+        ${p.birthName ? `<p class="council-sub"><strong>Birth name:</strong> ${escapeHtml(p.birthName)}</p>` : ''}
+        ${p.origin ? `<p class="council-desc"><strong>Origin:</strong> ${escapeHtml(p.origin)}</p>` : ''}
+        ${p.note ? `<p class="council-desc" style="opacity:.88;">${escapeHtml(p.note)}</p>` : ''}
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;">
+          ${p.vaticanUrl ? `<a class="link-subtle council-link" href="${safeHttpUrl(p.vaticanUrl)}" target="_blank" rel="noopener noreferrer">Official vatican.va &nearr;</a>` : ''}
+          ${p.url ? `<a class="link-subtle council-link" href="${safeHttpUrl(p.url)}" target="_blank" rel="noopener noreferrer">Biography &nearr;</a>` : ''}
+        </div>
+      </article>
+    `).join('');
+    if (moreWrap && filtered.length > shown.length) {
+      const rem = filtered.length - shown.length;
+      moreWrap.innerHTML = `<button class="btn-primary btn-ember" type="button" id="vatican-more-btn">Load 24 More (${rem} remaining)</button>`;
+      el('vatican-more-btn')?.addEventListener('click', () => {
+        vaticanVisible += 24;
+        renderCouncils();
+      });
+    }
+  } else if (activeCouncilTab === 'vatican') {
     if (!vaticanDocs.length) {
       grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">Loading 345 official documents from Vatican.va archive…</p>';
       return;
@@ -2862,9 +2930,10 @@ function renderCouncils() {
 
 async function loadVaticanDocs() {
   try {
-    const [vResp, pResp] = await Promise.all([
-      fetchWithTimeout('./data/vatican.json?v=20261228e', {}, 12000),
-      fetchWithTimeout('./data/papal-canonizations.json?v=20261228e', {}, 12000)
+    const [vResp, pResp, popesResp] = await Promise.all([
+      fetchWithTimeout('./data/vatican.json?v=20261230l', {}, 12000),
+      fetchWithTimeout('./data/papal-canonizations.json?v=20261230l', {}, 12000),
+      fetchWithTimeout('./data/popes.json?v=20261230l', {}, 12000)
     ]);
     if (vResp.ok) {
       const vData = await vResp.json();
@@ -2874,11 +2943,15 @@ async function loadVaticanDocs() {
       const pData = await pResp.json();
       papalRecords = Array.isArray(pData.records) ? pData.records : [];
     }
+    if (popesResp.ok) {
+      const popesData = await popesResp.json();
+      allPopes = Array.isArray(popesData.popes) ? popesData.popes : [];
+    }
     renderVaticanPopes();
     renderCouncils();
   } catch {
     const grid = el('councils-grid');
-    if (grid && (activeCouncilTab === 'vatican' || activeCouncilTab === 'papal')) {
+    if (grid && (activeCouncilTab === 'vatican' || activeCouncilTab === 'papal' || activeCouncilTab === 'popes')) {
       grid.innerHTML = '<p class="section-sub" style="grid-column:1/-1;">Unable to load Vatican archive right now. Please refresh.</p>';
     }
   }

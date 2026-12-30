@@ -9080,3 +9080,38 @@ main,
     transition: none !important;
   }
 }
+
+/* v9.0.1: Fit desktop navbar buttons cleanly inside 1280px (no right-edge clip!) & ensure interactive z-index */
+.header-inner {
+  width: min(100% - 32px, var(--container)) !important;
+  gap: 12px !important;
+}
+.nav-links {
+  gap: 4px !important;
+  min-width: 0;
+}
+.nav-links a {
+  padding: 6px 8px !important;
+  font-size: 0.82rem !important;
+  white-space: nowrap !important;
+}
+.header-actions {
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+.sof-verse-band,
+.feast-today-card.nf-contrast-card,
+.feast-today-action,
+.canon-row summary {
+  position: relative;
+  z-index: 4;
+}
+.modal-toolbar {
+  z-index: 30 !important;
+  pointer-events: auto !important;
+}
+#modal-close-btn {
+  position: relative;
+  z-index: 31;
+  pointer-events: auto !important;
+}
