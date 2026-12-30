@@ -44,7 +44,7 @@ const state = {
   activeSaintId: null,
   activeUniversalTitle: null,
   readerFontPx: 17,
-  theme: 'light',
+  theme: 'dark',
   // World Language state
   lang: 'en',
   wikiLang: 'en',
@@ -1504,13 +1504,13 @@ function applyTheme(theme) {
   if (moon) moon.style.display = state.theme === 'dark' ? 'none' : 'block';
   if (sun) sun.style.display = state.theme === 'dark' ? 'block' : 'none';
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#141311' : '#F6F4EE');
+  if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#0E0E0D' : '#F6F4EE');
 }
 
 function toggleTheme() {
   const next = state.theme === 'light' ? 'dark' : 'light';
   applyTheme(next);
-  try { localStorage.setItem('mp_theme_v2', next); } catch {}
+  try { localStorage.setItem('mp_theme_v3', next); } catch {}
 }
 
 function bindEvents() {
@@ -2053,10 +2053,110 @@ async function loadExtendedSaints() {
   }
 }
 
+function initNorthfoldInteractions() {
+  const prevBtn = el('gallery-prev-btn');
+  const nextBtn = el('gallery-next-btn');
+  const gallery = el('spotlight-gallery');
+  if (prevBtn && gallery) {
+    prevBtn.addEventListener('click', () => gallery.scrollBy({ left: -360, behavior: 'smooth' }));
+  }
+  if (nextBtn && gallery) {
+    nextBtn.addEventListener('click', () => gallery.scrollBy({ left: 360, behavior: 'smooth' }));
+  }
+
+  const viewport = el('nf-spiral-viewport');
+  const stage = el('nf-spiral-stage');
+  if (!viewport || !stage) return;
+  const cards = Array.from(stage.querySelectorAll('.nf-spiral-card'));
+  const total = cards.length;
+  if (!total) return;
+
+  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let angle = 0;
+  let velocity = 0;
+  let isDragging = false;
+  let startX = 0;
+  let dragDist = 0;
+  let lastX = 0;
+
+  function layoutCards() {
+    const mobile = window.innerWidth < 680;
+    const radiusX = mobile ? Math.min(138, window.innerWidth * 0.34) : Math.min(310, window.innerWidth * 0.24);
+    const radiusZ = mobile ? 95 : 190;
+    const yStep = mobile ? 50 : 62;
+    const centerY = ((total - 1) * yStep) * 0.5;
+
+    cards.forEach((card, idx) => {
+      const theta = ((idx / total) * Math.PI * 2) + angle;
+      const x = Math.sin(theta) * radiusX;
+      const z = Math.cos(theta) * radiusZ;
+      const y = (idx * yStep) - centerY + Math.sin(theta * 0.5) * 14;
+      const rotY = (theta * 180 / Math.PI) * 0.28;
+      const rotZ = Math.sin(theta) * (mobile ? 4 : 6.5);
+      const scale = 0.78 + ((z + radiusZ) / (radiusZ * 2)) * 0.32;
+      const opacity = 0.42 + ((z + radiusZ) / (radiusZ * 2)) * 0.58;
+      const zIndex = Math.round(z + 300);
+
+      card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+      card.style.opacity = opacity.toFixed(2);
+      card.style.zIndex = String(zIndex);
+    });
+  }
+
+  let rafId = null;
+  function tick() {
+    if (!isDragging) {
+      if (Math.abs(velocity) > 0.0002) {
+        angle += velocity;
+        velocity *= 0.94;
+      } else if (!prefersReduced) {
+        angle += 0.0022;
+      }
+    }
+    layoutCards();
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  viewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    isDragging = true;
+    startX = e.clientX;
+    lastX = e.clientX;
+    dragDist = 0;
+    velocity = 0;
+    viewport.classList.add('is-dragging');
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    dragDist += Math.abs(e.clientX - startX);
+    startX = e.clientX;
+    angle += dx * 0.0065;
+    velocity = dx * 0.0032;
+  }, { passive: true });
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    viewport.classList.remove('is-dragging');
+  });
+  stage.addEventListener('click', (e) => {
+    if (dragDist > 10) {
+      e.preventDefault();
+      e.stopPropagation();
+      dragDist = 0;
+    }
+  }, true);
+
+  window.addEventListener('resize', layoutCards, { passive: true });
+  layoutCards();
+  if (!rafId) rafId = window.requestAnimationFrame(tick);
+}
+
 function init() {
-  let savedTheme = 'light';
+  let savedTheme = 'dark';
   try {
-    const t = localStorage.getItem('mp_theme_v2');
+    const t = localStorage.getItem('mp_theme_v3');
     if (t === 'dark' || t === 'light') savedTheme = t;
   } catch {}
   applyTheme(savedTheme);
@@ -2065,6 +2165,7 @@ function init() {
 
   renderTodaySpotlight();
   renderSpotlightGallery();
+  initNorthfoldInteractions();
   populateFilterControls();
   renderDirectory();
   initBibleControls();
