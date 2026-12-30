@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -29,195 +29,148 @@
     "description": "MIRACLESPROOF (miraclesp.xyz) is an illustrated Catholic archive with 14,487 indexed entries (saints, blesseds, Venerables, miracles and shrines), 2,380 curated biographies, the 73-book Catholic Bible, and machine translation into 109 languages via Google Translate."
   }
   </script>
-  <meta name="theme-color" content="#09090C" />
+  <meta name="theme-color" content="#F6F4EE" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MIRACLESPROOF" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self' https://miraclesp.xyz https://*.translate.goog; script-src 'self' 'unsafe-inline' https://miraclesp.xyz https://*.translate.goog https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://miraclesp.xyz https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' https://miraclesp.xyz https://fonts.gstatic.com data:; img-src 'self' data: https://miraclesp.xyz https://*.translate.goog https://upload.wikimedia.org https://thumb.wikimedia.org https://www.gstatic.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://miraclesp.xyz https://*.translate.goog https://miraclesproof-ai.jionuj09.workers.dev https://miraclesproof-admin.jionuj09.workers.dev https://*.wikipedia.org https://api.getbible.net https://bible-api.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com; frame-src 'self' https://translate.google.com https://translate.googleapis.com https://*.translate.goog; object-src 'none'; base-uri 'self' https://miraclesp.xyz; form-action 'self' https://*.translate.goog" />
-  <link rel="manifest" href="./manifest.webmanifest?v=20261228e" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=20261228e" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20261228e" />
+  <link rel="manifest" href="./manifest.webmanifest?v=20261230b" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=20261230b" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png?v=20261230b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261228e" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261230b" />
 </head>
 <body>
-  <!-- Sacred Obsidian Boot Splash (smoothly fades out once app initializes) -->
+  <!-- Warm Ivory Archival Boot Splash (smoothly fades out once app initializes) -->
   <div class="boot-splash notranslate" id="boot-splash" aria-hidden="true">
     <div class="boot-splash-ring">
-      <img src="./assets/icon-192.png?v=20261228e" alt="" width="112" height="112" />
+      <img src="./assets/icon-192.png?v=20261230b" alt="" width="96" height="96" />
     </div>
     <span class="boot-splash-title">MIRACLESPROOF</span>
   </div>
 
-  <!-- Live Full-Viewport Three.js WebGL & Custom GLSL Shader Canvas -->
+  <!-- Optional Subtle Three.js Canvas (hidden cleanly in Ivory Editorial mode, gentle in Night mode) -->
   <canvas id="webgl-canvas" class="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- Luminous Scroll Progress Bar -->
+  <!-- Minimal Reading Scroll Progress Line -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Scroll-Driven Futuristic HUD Chapter Indicator (Desktop) -->
-  <aside class="hud-chapter" id="hud-chapter" aria-hidden="true">
+  <!-- Hidden Chapter Node (kept for JS hook compatibility) -->
+  <aside class="hud-chapter" id="hud-chapter" aria-hidden="true" hidden>
     <span class="hud-dot"></span>
     <span class="hud-num" id="hud-num">01</span>
     <span class="hud-sep">/</span>
     <span class="hud-label" id="hud-label">ORIGIN</span>
   </aside>
 
-  <!-- Ambient CSS Fallback Glow (when WebGL is unavailable) -->
+  <!-- Ambient Fallback Layer -->
   <div class="ambient-glow" aria-hidden="true"></div>
 
-  <!-- Floating Glass Capsule Navbar -->
+  <!-- Editorial Warm Ivory Navbar -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="MIRACLESPROOF Home">
         <span class="brand-logo-wrap">
-          <img class="brand-logo" src="./assets/icon-192.png?v=20261228e" alt="MIRACLESPROOF Saint Thomas Kerala Cross (Mar Thoma Sliba) emblem" />
+          <img class="brand-logo" src="./assets/icon-192.png?v=20261230b" alt="MIRACLESPROOF Saint Thomas Kerala Cross (Mar Thoma Sliba) emblem" />
         </span>
         <span class="brand-text">
-          <span class="brand-name notranslate">MIRACLESPROOF</span>
+          <span class="brand-name notranslate">MIRACLES<span class="brand-amp">PROOF</span></span>
           <span class="brand-sub">Faith accounts and their sources</span>
         </span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-        <a href="#miracles-gallery" data-i18n="navArt">Miracle Art</a>
         <a href="#explore" data-i18n="navSaints">Saints</a>
-        <a href="#bible" data-i18n="navBible">Holy Bible</a>
-        <a href="#universal" data-i18n="navUniversal">14.5K Index</a>
+        <a href="#miracles-gallery" data-i18n="navArt">Miracles</a>
+        <a href="#universal" data-i18n="navUniversal">Directory</a>
+        <a href="#bible" data-i18n="navBible">Bible</a>
         <a href="#calendar" data-i18n="navCalendar">Calendar</a>
         <a href="#devotions">Devotions</a>
-        <a href="#councils">Councils</a>
-        <a href="#guide" data-i18n="navGuide">Guide</a>
+        <a href="#guide" data-i18n="navGuide">Evidence</a>
+        <a href="#councils">Sources</a>
       </nav>
 
       <div class="header-actions">
         <button class="icon-btn lang-btn" id="lang-btn" type="button" title="Machine translation into 109 languages via Google Translate" aria-label="Choose language">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
           <span id="lang-code-label">EN</span>
         </button>
         <button class="icon-btn header-search-btn" id="quick-search-btn" type="button" title="Search saints (/)" aria-label="Search saints">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
         </button>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle reading theme" title="Switch obsidian / parchment theme">
-          <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle reading theme" title="Switch ivory / dark reading theme">
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
         <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Spatial Dark Obsidian Hero powered by Live WebGL GLSL Shaders -->
+    <!-- Full-Bleed Editorial Hero matching Canva "Miracles & Saints" -->
     <section class="hero" aria-label="Introduction">
-      <div class="aurora-stage" aria-hidden="true">
-        <div class="aurora-orb aurora-orb-1"></div>
-        <div class="aurora-orb aurora-orb-2"></div>
-        <div class="aurora-orb aurora-orb-3"></div>
-        <div class="hero-particles">
-          <span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
-      </div>
       <img class="hero-bg" id="hero-bg" src="./assets/hero-cathedral.jpg" alt="" aria-hidden="true" />
       <div class="hero-overlay"></div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hero-pill-row">
-            <span class="hero-telemetry">
-              <span class="accent-diamond" aria-hidden="true">&#9670;</span>
-              <span data-i18n="heroEyebrow">LIVE ARCHIVE &middot; 1ST – 21ST C.</span>
-            </span>
-            <a class="hero-ghost-pill" href="#miracles-gallery">See miracles &rarr;</a>
-          </div>
+          <p class="hero-eyebrow-line" data-i18n="heroEyebrow">CHRISTIAN SAINTS AND MIRACLES</p>
 
-          <h1 class="hero-title chromatic-title" id="hero-title" data-text="Miracles that make people wonder">
-            Miracles<br />that make people<br /><span class="hero-accent">wonder</span>
+          <h1 class="hero-title" id="hero-title">
+            Signs, saints, and the evidence<br />we can actually check
           </h1>
 
           <p class="hero-lead" data-i18n="heroLead">
-            An illustrated Catholic archive pairing real-source masterpieces, historic shrine photographs, 2,380 curated flagship saints, 2,519 explained miracles, the complete 73-book Catholic Bible, and 14,487 indexed entries: saints, blesseds, Venerables, miracles and shrines.
+            Meet 2,380 documented saints, inspect 2,519 labeled miracle accounts, read the complete 73-book Catholic Bible, and search 14,487 indexed entries—with clear notes on what history, medicine, and Church teaching each say.
           </p>
 
-          <form class="hero-search" id="hero-search-form" role="search">
-            <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input id="hero-search-input" type="search" placeholder="Search saint, miracle, India, Bible…" aria-label="Search saints and miracles" />
-            <button class="btn-primary btn-ember" type="submit" data-i18n="searchBtn">Explore Archive</button>
-          </form>
-
-          <div class="hero-quick-links">
-            <a class="hero-link-pill" href="#bible"><span>01</span> 73-Book Bible &rarr;</a>
-            <a class="hero-link-pill" href="#universal"><span>02</span> 14,487 Catalog &rarr;</a>
-            <a class="hero-link-pill" href="#explore"><span>03</span> 2,380 Saints &rarr;</a>
+          <div class="hero-cta-row">
+            <a class="btn-hero-solid" href="#miracles-gallery">Explore the miracles</a>
+            <a class="btn-hero-outline" href="#guide">Read the evidence</a>
           </div>
-        </div>
 
-        <!-- Clean Non-Overlapping Holographic 2x2 Glass Art Deck (frames the live 3D GLSL relic behind it!) -->
-        <div class="hero-collage hero-bento-deck" id="hero-collage" aria-label="Featured miracle paintings and shrines">
-          <button class="collage-card holo-card tilt-card" type="button" data-open-saint="mary-mother-of-god" aria-label="Open Our Lady and the Wedding at Cana">
-            <span class="holo-index">01</span>
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Paolo_Veronese_008.jpg/960px-Paolo_Veronese_008.jpg" alt="The Wedding at Cana by Paolo Veronese" referrerpolicy="no-referrer" />
-            <span class="collage-label">Cana &middot; Veronese</span>
-          </button>
-          <button class="collage-card holo-card tilt-card" type="button" data-open-saint="matthew" aria-label="Open St. Matthew">
-            <span class="holo-index">02</span>
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg/960px-Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg" alt="The Calling of St. Matthew by Caravaggio" referrerpolicy="no-referrer" />
-            <span class="collage-label">Calling of St. Matthew</span>
-          </button>
-          <button class="collage-card holo-card tilt-card" type="button" data-open-saint="francis-of-assisi" aria-label="Open St. Francis of Assisi">
-            <span class="holo-index">03</span>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Saint_Francis_of_Assisi_Receiving_the_Stigmata_Turin.jpg" alt="St. Francis Receiving the Stigmata by Jan van Eyck" referrerpolicy="no-referrer" />
-            <span class="collage-label">Stigmata &middot; van Eyck</span>
-          </button>
-          <button class="collage-card holo-card tilt-card" type="button" data-open-saint="paul" aria-label="Open St. Paul">
-            <span class="holo-index">04</span>
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Conversion_on_the_Way_to_Damascus-Caravaggio_%28c.1600-1%29.jpg/960px-Conversion_on_the_Way_to_Damascus-Caravaggio_%28c.1600-1%29.jpg" alt="Conversion on the Way to Damascus by Caravaggio" referrerpolicy="no-referrer" />
-            <span class="collage-label">Damascus &middot; Caravaggio</span>
-          </button>
+          <form class="hero-search" id="hero-search-form" role="search">
+            <svg class="hero-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="hero-search-input" type="search" placeholder="Search a saint, miracle, country, or Bible book…" aria-label="Search saints and miracles" />
+            <button class="btn-primary btn-ember" type="submit" data-i18n="searchBtn">Search</button>
+          </form>
         </div>
       </div>
-
-      <a class="scroll-cue" href="#manifesto" aria-label="Scroll down">
-        <span>Scroll</span>
-        <span class="scroll-cue-line" aria-hidden="true"></span>
-      </a>
     </section>
 
-    <!-- Infinite Kinetic Marquee Ticker Ribbon -->
+    <!-- Quiet Archival Index Strip -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> 14,487 Indexed Entries</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> 2,380 Curated Flagship Saints</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> 2,519 Explained Miracles</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> Complete 73-Book Catholic Bible</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> Google Translate &middot; 109 Languages</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> Three.js WebGL GLSL Shaders</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> Ask MIRACLESPROOF AI</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> 14,487 Indexed Entries</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> 2,380 Curated Flagship Saints</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> 2,519 Explained Miracles</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> Complete 73-Book Catholic Bible</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> Google Translate &middot; 109 Languages</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> Three.js WebGL GLSL Shaders</span>
-        <span class="marquee-item"><span class="marquee-dot">&#9670;</span> Ask MIRACLESPROOF AI</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 14,487 Indexed Entries</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 2,380 Curated Saints</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 2,519 Labeled Miracle Accounts</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> Complete 73-Book Catholic Bible</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 345 Official Vatican.va Documents</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 109 Languages via Google Translate</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 14,487 Indexed Entries</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 2,380 Curated Saints</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 2,519 Labeled Miracle Accounts</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> Complete 73-Book Catholic Bible</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 345 Official Vatican.va Documents</span>
+        <span class="marquee-item"><span class="marquee-dot">&bull;</span> 109 Languages via Google Translate</span>
       </div>
     </div>
 
-    <!-- Futuristic Glass Bento Grid: Manifesto + Telemetry Stats + Today's Feast -->
+    <!-- Editorial Methodology, Feast Spotlight & Archive Counts (Warm Ivory) -->
     <section class="section manifesto-section reveal" id="manifesto" aria-label="About the archive">
       <div class="container">
         <div class="bento-grid">
-          <div class="bento-tile bento-manifesto tilt-card">
+          <div class="bento-tile bento-manifesto">
             <div class="bento-hud-row">
-              <span class="hud-chip">02 // METHODOLOGY</span>
-              <span class="hud-chip hud-live"><span class="hud-live-dot"></span> SOURCE-LABELED ARCHIVE</span>
+              <span class="section-eyebrow">METHODOLOGY</span>
+              <span class="editorial-tag-note">Source-Labeled Archive</span>
             </div>
             <h2 class="manifesto-title">
               Stories of faith, told with the evidence <span class="muted-phrase">and the open questions.</span>
@@ -227,27 +180,27 @@
             </p>
           </div>
 
-          <aside class="feast-today-card bento-feast tilt-card" id="feast-today-card" aria-label="Feast day spotlight">
+          <aside class="feast-today-card bento-feast" id="feast-today-card" aria-label="Feast day spotlight">
             <!-- Populated dynamically by app.js -->
           </aside>
 
-          <div class="bento-tile bento-stat tilt-card" aria-label="Curated Flagship Saints">
-            <span class="bento-stat-code">SYS.01 // CURATED</span>
+          <div class="bento-tile bento-stat" aria-label="Curated Flagship Saints">
+            <span class="bento-stat-code">CURATED</span>
             <strong id="stat-saints">2,380</strong>
             <span class="bento-stat-label">Curated Flagship Saints</span>
           </div>
-          <div class="bento-tile bento-stat tilt-card" aria-label="Miracles Explained">
-            <span class="bento-stat-code">SYS.02 // ACCOUNTS</span>
+          <div class="bento-tile bento-stat" aria-label="Miracles Explained">
+            <span class="bento-stat-code">ACCOUNTS</span>
             <strong id="stat-miracles">2,519</strong>
             <span class="bento-stat-label">Miracles &amp; Accounts (labeled)</span>
           </div>
-          <div class="bento-tile bento-stat tilt-card" aria-label="Complete Bible Books">
-            <span class="bento-stat-code">SYS.03 // CANON</span>
+          <div class="bento-tile bento-stat" aria-label="Complete Bible Books">
+            <span class="bento-stat-code">CANON</span>
             <strong>73</strong>
             <span class="bento-stat-label">Complete Bible Books</span>
           </div>
-          <div class="bento-tile bento-stat bento-stat-accent tilt-card" aria-label="Indexed Saints and Miracles">
-            <span class="bento-stat-code">SYS.04 // INDEX</span>
+          <div class="bento-tile bento-stat bento-stat-accent" aria-label="Indexed Saints and Miracles">
+            <span class="bento-stat-code">INDEX</span>
             <strong id="stat-catalog">14,487</strong>
             <span class="bento-stat-label">Indexed Entries (saints, blesseds, Venerables, miracles &amp; shrines)</span>
           </div>
@@ -508,8 +461,8 @@
       </div>
     </section>
 
-    <!-- Understanding Miracles Guide (Futuristic Accordion Process) -->
-    <section class="section reveal" id="guide">
+    <!-- Understanding Miracles Guide (Editorial Evidence & Discernment) -->
+    <section class="section section-alt reveal" id="guide">
       <div class="container">
         <div class="guide-spread">
           <figure class="guide-photo" style="margin:0;">
@@ -578,7 +531,7 @@
     </section>
 
     <!-- Official Catholic Ecumenical Councils, Vatican II Documents & Approved Apparitions -->
-    <section class="section section-alt reveal" id="councils" aria-label="Ecumenical Councils and Vatican II">
+    <section class="section reveal" id="councils" aria-label="Ecumenical Councils and Vatican II">
       <div class="container">
         <div class="section-head">
           <div>
@@ -635,7 +588,7 @@
 
       <div class="footer-grid">
         <div class="footer-rose">
-          <img src="./assets/icon-192.png?v=20261228e" alt="MIRACLESPROOF Saint Thomas Kerala Cross emblem" />
+          <img src="./assets/icon-192.png?v=20261230b" alt="MIRACLESPROOF Saint Thomas Kerala Cross emblem" />
         </div>
         <div>
           <h3 class="footer-heading">About Scope &amp; Honesty</h3>
@@ -643,7 +596,7 @@
             <strong>MIRACLESPROOF</strong> is an <strong>independently maintained</strong> Catholic information resource — <strong>not</strong> an official publication of the Holy See, the Vatican, a dicastery, or any diocese. References to Church documents are provided for education and do not imply endorsement.
           </p>
           <p class="footer-text">
-            Ecumenical Councils define universal doctrine and the 73-book biblical canon (Trent, Session IV, 8 April 1546); Popes proclaim canonizations and beatifications via <a href="https://www.causesanti.va/en.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">causesanti.va</a>. Wikipedia-derived summaries are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">CC BY-SA 4.0</a>. Last reviewed: <strong>28 December 2026</strong>.
+            Ecumenical Councils define universal doctrine and the 73-book biblical canon (Trent, Session IV, 8 April 1546); Popes proclaim canonizations and beatifications via <a href="https://www.causesanti.va/en.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">causesanti.va</a>. Wikipedia-derived summaries are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" style="color:var(--gold-bright);">CC BY-SA 4.0</a>. Last reviewed: <strong>30 December 2026</strong>.
           </p>
         </div>
         <div>
@@ -848,6 +801,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./app.js?v=20261230a"></script>
+  <script type="module" src="./app.js?v=20261230b"></script>
 </body>
 </html>

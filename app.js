@@ -44,7 +44,7 @@ const state = {
   activeSaintId: null,
   activeUniversalTitle: null,
   readerFontPx: 17,
-  theme: 'dark',
+  theme: 'light',
   // World Language state
   lang: 'en',
   wikiLang: 'en',
@@ -286,10 +286,10 @@ function initInteractiveMotion(reducedMotion) {
     card.style.setProperty('--mx', `${lx}px`);
     card.style.setProperty('--my', `${ly}px`);
 
-    if (rect.width >= 140 && rect.height >= 90) {
+    if (rect.width >= 140 && rect.height >= 90 && document.documentElement.getAttribute('data-theme') === 'dark') {
       const px = lx / Math.max(1, rect.width) - 0.5;
       const py = ly / Math.max(1, rect.height) - 0.5;
-      const maxDeg = card.classList.contains('holo-card') ? 10 : card.classList.contains('bento-tile') ? 4.5 : 6;
+      const maxDeg = card.classList.contains('holo-card') ? 6 : card.classList.contains('bento-tile') ? 2.5 : 3;
       card.style.setProperty('--tilt-x', `${(-py * maxDeg).toFixed(2)}deg`);
       card.style.setProperty('--tilt-y', `${(px * maxDeg).toFixed(2)}deg`);
       activeTiltCard = card;
@@ -583,7 +583,7 @@ function renderSpotlightGallery() {
         <h3 class="artwork-title" data-open-saint="${escapeHtml(item.saintId)}">${escapeHtml(item.title)}</h3>
         <p class="artwork-desc">${formatRichText(item.explanation)}</p>
         <div class="artwork-footer">
-          <button class="reset-btn" style="text-decoration:none;" type="button" data-open-saint="${escapeHtml(item.saintId)}">Read saint &rarr;</button>
+          <button class="reset-btn editorial-arrow-link" style="text-decoration:none;" type="button" data-open-saint="${escapeHtml(item.saintId)}">Examine the case &rarr;</button>
           ${item.commonsUrl
             ? `<a class="link-subtle" href="${safeHttpUrl(item.commonsUrl)}" target="_blank" rel="noopener noreferrer">Image source &nearr;</a>`
             : item.sourceUrl
@@ -729,12 +729,16 @@ function renderDirectory() {
           </div>
         </div>
         <div class="saint-card-body">
+          <span class="saint-card-eyebrow">${escapeHtml(saint.category || (/blessed/i.test(saint.title || '') ? 'BLESSED' : /miracle/i.test(saint.title || '') ? 'MIRACLE' : 'SAINT'))}</span>
           <h3 class="saint-card-name">${escapeHtml(saint.name)}</h3>
           <p class="saint-card-title">${escapeHtml(saint.title)}</p>
           <p class="saint-card-dates">${escapeHtml(saint.lived)}${saint.origin && !saint.title.toLowerCase().includes(saint.origin.toLowerCase().slice(0, 16)) && !saint.origin.toLowerCase().includes(saint.title.toLowerCase().slice(0, 16)) ? ` &middot; ${escapeHtml(saint.origin)}` : ''}</p>
           <p class="saint-card-summary">${formatRichText(saint.shortSummary)}</p>
           <div class="patron-row">
             ${(saint.patronage || []).slice(0, 3).map((p) => `<span class="patron-tag">${escapeHtml(p)}</span>`).join('')}
+          </div>
+          <div class="saint-card-footer">
+            <span class="editorial-arrow-link">Read the story &rarr;</span>
           </div>
         </div>
       </article>
@@ -1492,11 +1496,21 @@ function navigateModal(delta) {
 // =====================================================================
 // THEME & EVENTS
 // =====================================================================
+function applyTheme(theme) {
+  state.theme = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const moon = el('theme-icon-moon');
+  const sun = el('theme-icon-sun');
+  if (moon) moon.style.display = state.theme === 'dark' ? 'none' : 'block';
+  if (sun) sun.style.display = state.theme === 'dark' ? 'block' : 'none';
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#141311' : '#F6F4EE');
+}
+
 function toggleTheme() {
-  state.theme = state.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
-  el('theme-icon-moon').style.display = state.theme === 'dark' ? 'none' : 'block';
-  el('theme-icon-sun').style.display = state.theme === 'dark' ? 'block' : 'none';
+  const next = state.theme === 'light' ? 'dark' : 'light';
+  applyTheme(next);
+  try { localStorage.setItem('mp_theme_v2', next); } catch {}
 }
 
 function bindEvents() {
@@ -1889,7 +1903,7 @@ function renderCatalog10k() {
   if (!grid || !status || !moreWrap) return;
 
   if (!catalogState.loaded) {
-    status.textContent = 'Loading stored 15,103 saints & miracles catalog…';
+    status.textContent = 'Loading stored 14,487 saints, blesseds & miracles catalog…';
     return;
   }
 
@@ -2040,6 +2054,12 @@ async function loadExtendedSaints() {
 }
 
 function init() {
+  let savedTheme = 'light';
+  try {
+    const t = localStorage.getItem('mp_theme_v2');
+    if (t === 'dark' || t === 'light') savedTheme = t;
+  } catch {}
+  applyTheme(savedTheme);
   el('stat-saints').textContent = SAINTS.length.toLocaleString();
   el('stat-miracles').textContent = getTotalMiracles().toLocaleString();
 

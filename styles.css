@@ -6432,3 +6432,1251 @@ section[id] {
 [data-theme="dark"] .bento-tile .bento-label {
   color: rgba(244, 240, 232, 0.88);
 }
+
+
+/* =====================================================================
+   v6.8 — CANVA EDITORIAL DESIGN SYSTEM ("Miracles & Saints" Aesthetic)
+   Warm Ivory (#F6F4EE) · Warm Stone (#ECE8DF) · Deep Crimson (#8B262B)
+   Crisp White Specimen Cards (#FFFFFF) · Classic Serif + Clean Sans UI
+   Default: Light Archival Journal · Toggleable: Archival Night
+   ===================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg: #F6F4EE;
+  --bg-alt: #ECE8DF;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-muted: #EAE6DC;
+  --ink: #1C1B18;
+  --ink-soft: #4F4D47;
+  --ink-muted: #6E6B64;
+  --burgundy: #8B262B;
+  --burgundy-deep: #6E1C20;
+  --burgundy-soft: rgba(139, 38, 43, 0.08);
+  --ember: #8B262B;
+  --ember-glow: rgba(139, 38, 43, 0.14);
+  --gold: #9A7B3E;
+  --gold-bright: #C9B282;
+  --gold-soft: rgba(201, 178, 130, 0.16);
+  --border: #E5E0D5;
+  --border-strong: #C8C3B8;
+  --header-bg: rgba(246, 244, 238, 0.96);
+  --pill-active-bg: #161616;
+  --pill-active-ink: #FFFFFF;
+  --shadow-sm: 0 1px 3px rgba(28, 27, 24, 0.045);
+  --shadow-md: 0 8px 24px rgba(28, 27, 24, 0.065);
+  --shadow-lg: 0 22px 54px rgba(28, 27, 24, 0.14);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --font-display: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
+  --font-serif-display: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
+  --font-engraved: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+  --font-prose: 'Source Serif 4', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --container: 1180px;
+}
+
+[data-theme="dark"] {
+  --bg: #141311;
+  --bg-alt: #1B1916;
+  --surface: #201E1A;
+  --surface-elevated: #27241F;
+  --surface-muted: #2B2822;
+  --ink: #F4F1EA;
+  --ink-soft: #CFCAC0;
+  --ink-muted: #9E988D;
+  --burgundy: #DF7479;
+  --burgundy-deep: #C4595F;
+  --burgundy-soft: rgba(223, 116, 121, 0.14);
+  --ember: #C95B61;
+  --ember-glow: rgba(201, 91, 97, 0.22);
+  --gold: #C9B282;
+  --gold-bright: #E2CCA0;
+  --gold-soft: rgba(201, 178, 130, 0.15);
+  --border: rgba(244, 241, 234, 0.11);
+  --border-strong: rgba(244, 241, 234, 0.24);
+  --header-bg: rgba(20, 19, 17, 0.94);
+  --pill-active-bg: #F4F1EA;
+  --pill-active-ink: #161616;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.56);
+}
+
+/* Base Paper Surface — zero neon grain, zero cyber HUD, calm scholarly canvas */
+html, body {
+  background: var(--bg) !important;
+  color: var(--ink) !important;
+}
+body::before {
+  display: none !important;
+}
+
+/* Hide cyber overlays cleanly */
+.aurora-stage,
+.hero-particles,
+.orbital-ring,
+.hud-chapter,
+.ambient-glow {
+  display: none !important;
+}
+
+/* Keep WebGL Three.js canvas completely hidden in Ivory editorial mode; subtle in Night mode */
+[data-theme="light"] #webgl-canvas {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+[data-theme="dark"] #webgl-canvas {
+  opacity: 0.18 !important;
+  visibility: visible !important;
+}
+
+/* Minimal Crimson Reading Progress Line */
+.scroll-progress {
+  height: 2px !important;
+  background: linear-gradient(90deg, var(--burgundy), var(--gold-bright)) !important;
+  box-shadow: none !important;
+}
+
+/* ---------------------------------------------------------------------
+   BOOT SPLASH (Warm Ivory Archival Wax Seal)
+   --------------------------------------------------------------------- */
+.boot-splash {
+  background: #F6F4EE !important;
+}
+[data-theme="dark"] .boot-splash {
+  background: #141311 !important;
+}
+.boot-splash-ring::before {
+  border: 1px solid rgba(139, 38, 43, 0.28) !important;
+  box-shadow: 0 0 28px rgba(139, 38, 43, 0.10) !important;
+}
+.boot-splash-ring img {
+  width: 92px !important;
+  height: 92px !important;
+  box-shadow: 0 8px 24px rgba(28, 27, 24, 0.16);
+}
+.boot-splash-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  color: #1C1B18 !important;
+}
+[data-theme="dark"] .boot-splash-title {
+  color: #F4F1EA !important;
+}
+
+/* ---------------------------------------------------------------------
+   TOP NAVIGATION BAR (Clean Ivory Header — Matches Canva)
+   --------------------------------------------------------------------- */
+.site-header {
+  position: sticky !important;
+  top: 0 !important;
+  background: var(--header-bg) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+.header-inner {
+  min-height: 64px !important;
+  max-width: min(100% - 40px, var(--container));
+  padding-inline: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.brand-logo-wrap {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #09090C !important;
+  border: 1px solid rgba(154, 123, 62, 0.35) !important;
+  box-shadow: 0 1px 4px rgba(28, 27, 24, 0.12) !important;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-logo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+.brand-name {
+  font-family: var(--font-display) !important;
+  font-size: 1.32rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.brand-name .brand-amp {
+  color: var(--burgundy) !important;
+  -webkit-text-fill-color: var(--burgundy) !important;
+}
+.brand-sub {
+  font-family: var(--font-ui) !important;
+  font-size: 0.62rem !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-muted) !important;
+  margin-top: 1px !important;
+}
+
+.nav-links {
+  gap: 22px !important;
+}
+.nav-links a {
+  font-family: var(--font-ui) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--ink-soft) !important;
+  letter-spacing: 0 !important;
+  padding: 6px 2px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border-bottom: 1.5px solid transparent !important;
+  transition: color 0.18s ease, border-color 0.18s ease !important;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--burgundy) !important;
+  border-bottom-color: var(--burgundy) !important;
+  background: transparent !important;
+  text-decoration: none !important;
+}
+
+.icon-btn {
+  background: transparent !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--ink-soft) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+  min-height: 34px !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+.icon-btn:hover {
+  background: var(--surface) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+  transform: none !important;
+}
+.lang-btn {
+  padding-inline: 10px !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+}
+
+/* ---------------------------------------------------------------------
+   HERO SECTION (Exact Canva Editorial Composition)
+   Full-bleed cathedral photograph · Charcoal scrim · Serif headline
+   --------------------------------------------------------------------- */
+.hero {
+  position: relative !important;
+  min-height: 550px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 86px 0 84px !important;
+  background: #181A1E !important;
+  overflow: hidden !important;
+  border-bottom: 1px solid rgba(28, 27, 24, 0.08) !important;
+}
+.hero-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 42% !important;
+  opacity: 0.86 !important;
+  filter: saturate(0.76) contrast(1.04) !important;
+  transform: none !important;
+}
+.hero-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 22, 26, 0.56) 0%,
+    rgba(18, 21, 27, 0.70) 52%,
+    rgba(16, 18, 23, 0.88) 100%
+  ) !important;
+  pointer-events: none !important;
+}
+.hero-grid {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  grid-template-columns: 1fr !important;
+  max-width: var(--container) !important;
+  gap: 0 !important;
+}
+.hero-copy {
+  max-width: 720px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-align: left !important;
+}
+.hero-eyebrow-line {
+  margin: 0 0 18px !important;
+  font-family: var(--font-ui) !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #C9B282 !important;
+}
+.hero-title,
+.hero-title.chromatic-title {
+  margin: 0 0 22px !important;
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.55rem, 5.1vw, 3.9rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.07 !important;
+  letter-spacing: -0.015em !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25) !important;
+  animation: none !important;
+  filter: none !important;
+}
+.hero-title::before,
+.hero-title::after {
+  display: none !important;
+  content: none !important;
+}
+.hero-lead {
+  margin: 0 0 30px !important;
+  max-width: 580px !important;
+  font-family: var(--font-ui) !important;
+  font-size: 1.02rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  color: rgba(244, 241, 234, 0.90) !important;
+  animation: none !important;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.btn-hero-solid,
+.btn-hero-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.btn-hero-solid {
+  background: #FFFFFF;
+  color: #1C1B18;
+  border: 1px solid #FFFFFF;
+}
+.btn-hero-solid:hover {
+  background: #F6F4EE;
+  border-color: #F6F4EE;
+  transform: translateY(-1px);
+}
+.btn-hero-outline {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.48);
+}
+.btn-hero-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #FFFFFF;
+}
+
+.hero-search {
+  max-width: 560px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 4px !important;
+  padding: 5px 5px 5px 14px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22) !important;
+  backdrop-filter: none !important;
+  animation: none !important;
+}
+.hero-search-icon {
+  color: #6E6B64 !important;
+}
+.hero-search input {
+  color: #1C1B18 !important;
+  background: transparent !important;
+  font-size: 0.92rem !important;
+}
+.hero-search input::placeholder {
+  color: #7A766D !important;
+}
+.hero-search .btn-primary,
+.hero-search .btn-ember {
+  min-height: 36px !important;
+  padding: 0 18px !important;
+  border-radius: 3px !important;
+  background: #1C1B18 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+}
+.hero-search .btn-primary:hover,
+.hero-search .btn-ember:hover {
+  background: #8B262B !important;
+}
+
+/* ---------------------------------------------------------------------
+   QUIET ARCHIVAL INDEX STRIP (Replaces neon marquee)
+   --------------------------------------------------------------------- */
+.marquee-band {
+  background: var(--bg-alt) !important;
+  border-top: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 13px 0 !important;
+  backdrop-filter: none !important;
+}
+.marquee-item {
+  font-family: var(--font-ui) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-muted) !important;
+}
+.marquee-dot {
+  color: var(--burgundy) !important;
+  opacity: 0.8 !important;
+}
+
+/* ---------------------------------------------------------------------
+   ALTERNATING SECTIONS (Warm Ivory #F6F4EE ↔ Warm Stone #ECE8DF)
+   --------------------------------------------------------------------- */
+.section {
+  position: relative;
+  padding: 78px 0 !important;
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--border);
+}
+.section.section-alt {
+  background: var(--bg-alt) !important;
+}
+.section-head {
+  margin-bottom: 34px !important;
+  align-items: flex-end;
+  gap: 20px;
+}
+.section-eyebrow,
+.ember-eyebrow {
+  margin: 0 0 10px !important;
+  font-family: var(--font-ui) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--burgundy) !important;
+}
+.section-title {
+  margin: 0 0 12px !important;
+  font-family: var(--font-display) !important;
+  font-size: clamp(2rem, 3.6vw, 2.65rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ink) !important;
+}
+.section-sub {
+  max-width: 680px !important;
+  font-family: var(--font-ui) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.62 !important;
+  color: var(--ink-soft) !important;
+}
+
+/* ---------------------------------------------------------------------
+   BUTTONS & FILTER PILLS (Exact Canva Spec)
+   --------------------------------------------------------------------- */
+.btn-primary,
+.btn-ember {
+  background: #1C1B18 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #1C1B18 !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+  font-family: var(--font-ui) !important;
+  font-weight: 500 !important;
+  padding: 10px 20px !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease !important;
+}
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-ember {
+  background: var(--burgundy) !important;
+  border-color: var(--burgundy) !important;
+  color: #FFFFFF !important;
+}
+.btn-primary::before,
+.btn-primary::after,
+.btn-ember::before,
+.btn-ember::after {
+  display: none !important;
+}
+.btn-primary:hover,
+.btn-ember:hover {
+  background: var(--burgundy) !important;
+  border-color: var(--burgundy) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-secondary {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+  font-family: var(--font-ui) !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  padding: 9px 16px !important;
+  transition: border-color 0.18s ease, background-color 0.18s ease !important;
+}
+.btn-secondary:hover {
+  background: var(--surface) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  transform: none !important;
+}
+
+/* Pill Filters: Solid #161616 active / #C8C3B8 outline inactive */
+.era-chip,
+.uni-mode-btn,
+.month-tab,
+.passage-chip,
+.saved-filter-btn {
+  border-radius: 9999px !important;
+  background: transparent !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  font-family: var(--font-ui) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  padding: 7px 14px !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+.era-chip:hover,
+.uni-mode-btn:hover,
+.month-tab:hover,
+.passage-chip:hover,
+.saved-filter-btn:hover {
+  background: var(--surface) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+.era-chip.active,
+.uni-mode-btn.active,
+.month-tab.active,
+.passage-chip.active,
+.saved-filter-btn[aria-pressed="true"] {
+  background: var(--pill-active-bg) !important;
+  border-color: var(--pill-active-bg) !important;
+  color: var(--pill-active-ink) !important;
+  box-shadow: none !important;
+}
+.uni-mode-switch {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  box-shadow: none !important;
+}
+
+.editorial-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-ui) !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: var(--burgundy) !important;
+  text-decoration: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+.editorial-arrow-link:hover {
+  color: var(--burgundy-deep) !important;
+  text-decoration: underline !important;
+}
+
+/* ---------------------------------------------------------------------
+   MANIFESTO & STATS BENTO (Clean White Archival Cards)
+   --------------------------------------------------------------------- */
+.bento-tile,
+.feast-today-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+}
+.bento-tile::before,
+.bento-tile::after,
+.feast-today-card::before,
+.feast-today-card::after {
+  display: none !important;
+}
+.bento-tile:hover,
+.feast-today-card:hover {
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow-md) !important;
+  transform: none !important;
+}
+.bento-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.bento-hud-row .section-eyebrow {
+  margin: 0 !important;
+}
+.editorial-tag-note {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 3px 10px;
+  background: var(--bg);
+}
+.manifesto-title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.75rem, 3vw, 2.3rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.15 !important;
+  color: var(--ink) !important;
+}
+.manifesto-title .muted-phrase {
+  color: var(--ink-muted) !important;
+}
+.manifesto-body {
+  font-family: var(--font-ui) !important;
+  color: var(--ink-soft) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.65 !important;
+}
+.bento-stat-code {
+  font-family: var(--font-ui) !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  color: var(--burgundy) !important;
+}
+.bento-stat strong {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2rem, 3.2vw, 2.75rem) !important;
+  font-weight: 500 !important;
+  color: var(--ink) !important;
+  line-height: 1.05 !important;
+}
+.bento-stat-label {
+  color: var(--ink-muted) !important;
+  font-size: 0.82rem !important;
+}
+.bento-stat-accent {
+  background: var(--surface) !important;
+  border-top: 2px solid var(--burgundy) !important;
+}
+
+/* ---------------------------------------------------------------------
+   MIRACLE ART & SHRINES GALLERY (Crisp Specimen Cards)
+   --------------------------------------------------------------------- */
+.artwork-card,
+.saint-card,
+.uni-card,
+.mtype-card,
+.cal-card,
+.council-card,
+.book-card,
+.guide-ref-card,
+.cat-entry,
+.rosary-active-card,
+.rosary-list-card,
+.bible-reader,
+.filter-panel,
+.liturgical-banner {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-sm) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+}
+.artwork-card::before,
+.artwork-card::after,
+.saint-card::before,
+.saint-card::after,
+.uni-card::before,
+.uni-card::after,
+.mtype-card::before,
+.cal-card::before,
+.council-card::before,
+.cat-entry::before {
+  display: none !important;
+}
+.artwork-card:hover,
+.saint-card:hover,
+.uni-card:hover,
+.mtype-card:hover,
+.cal-card:hover,
+.council-card:hover,
+.cat-entry:hover {
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow-md) !important;
+  transform: translateY(-2px) !important;
+}
+
+.artwork-frame {
+  border-radius: 5px 5px 0 0 !important;
+  overflow: hidden;
+  background: var(--surface-muted) !important;
+}
+.artwork-tag {
+  background: rgba(28, 27, 24, 0.78) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 3px !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  backdrop-filter: blur(4px);
+}
+.artwork-meta {
+  font-family: var(--font-ui) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--burgundy) !important;
+}
+.artwork-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.38rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  color: var(--ink) !important;
+}
+.artwork-desc {
+  color: var(--ink-soft) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.56 !important;
+}
+.artwork-footer {
+  border-top: 1px solid var(--border) !important;
+  padding-top: 12px !important;
+}
+.link-subtle {
+  color: var(--ink-muted) !important;
+  font-size: 0.78rem !important;
+}
+
+/* ---------------------------------------------------------------------
+   CURATED SAINTS GRID (4-column Canva Specimen Cards)
+   --------------------------------------------------------------------- */
+.saints-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+@media (max-width: 1100px) {
+  .saints-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 820px) {
+  .saints-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 520px) {
+  .saints-grid { grid-template-columns: 1fr !important; }
+}
+
+.saint-card {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.saint-portrait {
+  aspect-ratio: 4 / 3 !important;
+  height: auto !important;
+  background: var(--surface-muted) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.saint-portrait.is-fallback {
+  background: #EAE6DC !important;
+}
+[data-theme="dark"] .saint-portrait.is-fallback {
+  background: #24221D !important;
+}
+.saint-portrait.is-fallback img {
+  padding: 28px !important;
+  opacity: 0.9;
+}
+.saint-era-badge {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #1C1B18 !important;
+  border: 1px solid rgba(28, 27, 24, 0.12) !important;
+  border-radius: 3px !important;
+  font-size: 0.65rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+}
+.saint-feast-pill {
+  background: rgba(28, 27, 24, 0.78) !important;
+  color: #F6F4EE !important;
+  border: none !important;
+  border-radius: 3px !important;
+  font-size: 0.68rem !important;
+  backdrop-filter: blur(4px);
+}
+.saint-save-btn {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #1C1B18 !important;
+  border: 1px solid rgba(28, 27, 24, 0.15) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+}
+.saint-save-btn.saved {
+  background: #8B262B !important;
+  color: #FFFFFF !important;
+  border-color: #8B262B !important;
+}
+.saint-card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+  padding: 18px 18px 16px !important;
+}
+.saint-card-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+.saint-card-name {
+  margin: 0 0 3px !important;
+  font-family: var(--font-display) !important;
+  font-size: 1.32rem !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  color: var(--ink) !important;
+}
+.saint-card-title {
+  margin: 0 0 4px !important;
+  font-size: 0.8rem !important;
+  color: var(--ink-soft) !important;
+}
+.saint-card-dates {
+  margin: 0 0 10px !important;
+  font-size: 0.76rem !important;
+  color: var(--ink-muted) !important;
+}
+.saint-card-summary {
+  margin: 0 0 12px !important;
+  font-size: 0.86rem !important;
+  line-height: 1.54 !important;
+  color: var(--ink-soft) !important;
+}
+.patron-tag {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 3px !important;
+  font-size: 0.68rem !important;
+}
+.saint-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------------
+   FILTER TOOLBARS, SEARCH & A-Z DIRECTORY (2-Col Canva Specimen Cards)
+   --------------------------------------------------------------------- */
+.filter-panel {
+  padding: 20px !important;
+}
+.search-box,
+.filter-select,
+.vatican-search,
+.vatican-select {
+  background: var(--bg) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--ink) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: none !important;
+}
+.search-box:focus-within,
+.filter-select:focus,
+.vatican-search:focus,
+.vatican-select:focus {
+  border-color: var(--burgundy) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px var(--burgundy-soft) !important;
+}
+.alpha-btn {
+  border-radius: 3px !important;
+  border: 1px solid transparent !important;
+  color: var(--ink-soft) !important;
+}
+.alpha-btn.active {
+  background: var(--pill-active-bg) !important;
+  color: var(--pill-active-ink) !important;
+}
+.results-bar {
+  color: var(--ink-muted) !important;
+  font-size: 0.84rem !important;
+}
+.reset-btn {
+  color: var(--burgundy) !important;
+}
+
+/* 2-Column Canva Directory Cards */
+.catalog-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+@media (max-width: 680px) {
+  .catalog-grid { grid-template-columns: 1fr !important; }
+}
+.cat-entry {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 5px !important;
+  padding: 16px 18px !important;
+  text-align: left !important;
+  border-left: 2.5px solid transparent !important;
+}
+.cat-entry:hover {
+  border-left-color: var(--burgundy) !important;
+}
+.cat-entry-badge {
+  font-family: var(--font-ui) !important;
+  font-size: 0.65rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--burgundy) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+.cat-entry-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.2rem !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+  line-height: 1.22 !important;
+}
+
+/* ---------------------------------------------------------------------
+   BIBLE, CALENDAR, DEVOTIONS, GUIDE & COUNCILS
+   --------------------------------------------------------------------- */
+.bible-chapter-title {
+  font-family: var(--font-display) !important;
+  color: var(--ink) !important;
+}
+.bible-meta {
+  color: var(--burgundy) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+.verse-num {
+  color: var(--burgundy) !important;
+}
+.book-card.active {
+  border-color: var(--burgundy) !important;
+  background: var(--burgundy-soft) !important;
+}
+.book-name {
+  font-family: var(--font-display) !important;
+  font-size: 1.15rem !important;
+  color: var(--ink) !important;
+}
+.deut-pill {
+  background: var(--burgundy-soft) !important;
+  color: var(--burgundy) !important;
+  border-color: rgba(139, 38, 43, 0.25) !important;
+}
+.canon-row {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 14px 18px !important;
+  margin-bottom: 10px !important;
+}
+.step-num {
+  color: var(--burgundy) !important;
+  font-family: var(--font-ui) !important;
+  font-weight: 700 !important;
+}
+.ornament-divider {
+  color: var(--gold) !important;
+}
+.mtype-count {
+  color: var(--burgundy) !important;
+}
+.liturgical-banner {
+  border-left: 4px solid var(--burgundy) !important;
+}
+[data-theme="light"] .liturgical-banner,
+[data-theme="light"] .liturgical-banner * {
+  color: var(--ink) !important;
+}
+[data-theme="light"] .liturgical-banner p {
+  color: var(--ink-soft) !important;
+}
+
+/* ---------------------------------------------------------------------
+   MODALS, AI ASSISTANT & BACK TO TOP
+   --------------------------------------------------------------------- */
+.modal-sheet {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+.modal-toolbar {
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.ai-fab {
+  background: #1C1B18 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 8px 24px rgba(28, 27, 24, 0.26) !important;
+  animation: none !important;
+}
+.ai-fab::before,
+.ai-fab::after {
+  display: none !important;
+}
+.ai-fab:hover {
+  background: #8B262B !important;
+  transform: translateY(-2px) !important;
+}
+.ai-drawer {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--shadow-lg) !important;
+  backdrop-filter: none !important;
+}
+.ai-drawer-head {
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.ai-avatar-badge {
+  background: var(--burgundy) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.ai-send-btn {
+  background: var(--burgundy) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.ai-msg-user {
+  background: #1C1B18 !important;
+  color: #FFFFFF !important;
+}
+[data-theme="dark"] .ai-msg-user {
+  background: var(--burgundy) !important;
+}
+.ai-starter-card {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--ink) !important;
+}
+.ai-starter-card:hover {
+  border-color: var(--burgundy) !important;
+}
+
+.back-to-top {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+.back-to-top:hover {
+  background: var(--burgundy) !important;
+  color: #FFFFFF !important;
+  border-color: var(--burgundy) !important;
+}
+
+/* ---------------------------------------------------------------------
+   DEEP ARCHIVAL CHARCOAL FOOTER
+   --------------------------------------------------------------------- */
+.site-footer {
+  background: #181714 !important;
+  color: #E8E3D9 !important;
+  border-top: 1px solid rgba(201, 178, 130, 0.22) !important;
+  padding: 64px 0 42px !important;
+}
+.site-footer .footer-heading,
+.site-footer .footer-big-cta {
+  font-family: var(--font-display) !important;
+  color: #FFFFFF !important;
+}
+.site-footer .footer-text,
+.site-footer .footer-bottom {
+  color: #B9B3A7 !important;
+}
+.site-footer .footer-sources a,
+.site-footer .footer-meta-right a {
+  color: #D7D1C5 !important;
+}
+.site-footer .footer-sources a:hover,
+.site-footer .footer-meta-right a:hover {
+  color: #C9B282 !important;
+}
+.site-footer .ember-eyebrow {
+  color: #C9B282 !important;
+}
+.site-footer .instagram-badge {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(201, 178, 130, 0.32) !important;
+  color: #FFFFFF !important;
+  border-radius: 4px !important;
+}
+.site-footer .instagram-badge:hover {
+  background: rgba(201, 178, 130, 0.16) !important;
+}
+.site-footer .footer-admin-link {
+  color: #B9B3A7 !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.site-footer .footer-rose img {
+  border-radius: 50% !important;
+  border: 1px solid rgba(201, 178, 130, 0.35) !important;
+}
+
+/* ---------------------------------------------------------------------
+   MOBILE RESPONSIVENESS (390×844 & Tablet)
+   --------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .header-inner {
+    max-width: calc(100% - 28px);
+  }
+  .nav-links {
+    background: var(--bg) !important;
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: var(--shadow-md) !important;
+  }
+  .hero {
+    min-height: 460px !important;
+    padding: 64px 0 60px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-sub {
+    display: none !important;
+  }
+  .brand-name {
+    font-size: 1.12rem !important;
+  }
+  .hero {
+    padding: 52px 0 50px !important;
+  }
+  .hero-title,
+  .hero-title.chromatic-title {
+    font-size: 2.25rem !important;
+    line-height: 1.1 !important;
+  }
+  .hero-cta-row {
+    width: 100%;
+  }
+  .btn-hero-solid,
+  .btn-hero-outline {
+    flex: 1 1 auto;
+    padding: 0 14px;
+    font-size: 0.85rem;
+  }
+  .hero-search {
+    flex-direction: row !important;
+  }
+  .section {
+    padding: 54px 0 !important;
+  }
+}
+
+/* Light-mode mobile contrast guard */
+[data-theme="light"] .mobile-menu-btn {
+  color: var(--ink) !important;
+}
+[data-theme="dark"] .site-header .brand-logo-wrap {
+  border-color: rgba(201, 178, 130, 0.42) !important;
+}
+[data-theme="dark"] .artwork-tag {
+  background: rgba(20, 19, 17, 0.86) !important;
+}
+[data-theme="dark"] .hero-search {
+  background: rgba(26, 24, 21, 0.94) !important;
+  border-color: rgba(244, 241, 234, 0.24) !important;
+}
+[data-theme="dark"] .hero-search input {
+  color: #F4F1EA !important;
+}
+[data-theme="dark"] .hero-search input::placeholder {
+  color: #9E988D !important;
+}
+[data-theme="dark"] .hero-search .btn-primary,
+[data-theme="dark"] .hero-search .btn-ember {
+  background: #DF7479 !important;
+  color: #141311 !important;
+}
+[data-theme="dark"] .saint-era-badge,
+[data-theme="dark"] .saint-save-btn {
+  background: rgba(20, 19, 17, 0.86) !important;
+  color: #F4F1EA !important;
+  border-color: rgba(244, 241, 234, 0.22) !important;
+}
+[data-theme="dark"] .saint-save-btn.saved {
+  background: #C95B61 !important;
+  color: #FFFFFF !important;
+}
