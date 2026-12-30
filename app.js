@@ -12,7 +12,7 @@ import { answerQuestion } from './assistant.js';
 import { initWebGLScene } from './scene3d.js?v=20261228e';
 import { ECUMENICAL_COUNCILS, VATICAN_II_DOCUMENTS, APPROVED_APPARITIONS } from './data/councils.js?v=20261228e';
 import { getLiturgicalSeason, ROSARY_MYSTERIES, getTodaysMysteryKey, CATHOLIC_GUIDES, DEVOTION_LINKS } from './data/devotions.js?v=20261228e';
-import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261228e';
+import { translatePage, getSavedLanguage, saveLanguage, resetOriginalTextCache } from './translator.js?v=20261230a';
 
 const FALLBACK_PORTRAIT = './assets/icon-192.png?v=20261228e';
 const FALLBACK_ART = './assets/manuscript.jpg';

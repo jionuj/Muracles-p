@@ -158,15 +158,22 @@ function restoreEnglish(root = document.body) {
 
 async function fetchSingle(text, lang) {
   const url = `${GT_ENDPOINT}?client=gtx&sl=en&tl=${encodeURIComponent(lang)}&dt=t`;
-  const resp = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-    body: new URLSearchParams({ q: text })
-  });
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  const data = await resp.json();
-  if (!Array.isArray(data?.[0])) return text;
-  return data[0].map((seg) => (seg && seg[0] ? seg[0] : '')).join('');
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: new URLSearchParams({ q: text }),
+      signal: ctrl.signal
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    if (!Array.isArray(data?.[0])) return text;
+    return data[0].map((seg) => (seg && seg[0] ? seg[0] : '')).join('');
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 async function fetchBatch(strings, lang) {
