@@ -235,33 +235,137 @@ function initScrollExperience() {
 }
 
 let statsAnimated = false;
-function animateCounter(node, target, duration = 1250) {
+function animateCounter(node, target, duration = 1100) {
   if (!node || !Number.isFinite(target) || target <= 0) return;
-  const start = performance.now();
+  const token = String(Date.now() + Math.random());
+  node.dataset.animToken = token;
+  node.dataset.targetVal = String(target);
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    node.textContent = target.toLocaleString();
+    return;
+  }
+  const startVal = Math.max(0, parseInt((node.textContent || '0').replace(/[^\d]/g, ''), 10) || 0);
+  const from = startVal > 0 && startVal < target ? startVal : 0;
+  let start = null;
   function frame(now) {
-    const t = Math.min(1, (now - start) / duration);
+    if (node.dataset.animToken !== token) return;
+    if (start === null) start = now;
+    const latestTarget = parseInt(node.dataset.targetVal || String(target), 10) || target;
+    const t = Math.max(0, Math.min(1, (now - start) / duration));
     const eased = 1 - Math.pow(1 - t, 3);
-    const current = Math.round(target * eased);
+    const current = Math.round(from + (latestTarget - from) * eased);
     node.textContent = current.toLocaleString();
     if (t < 1) {
       window.requestAnimationFrame(frame);
     } else {
-      node.textContent = target.toLocaleString();
+      node.textContent = latestTarget.toLocaleString();
     }
   }
   window.requestAnimationFrame(frame);
 }
 
+function setStatExact(id, val) {
+  const node = el(id);
+  if (!node || !Number.isFinite(val) || val <= 0) return;
+  node.dataset.animToken = 'exact';
+  node.dataset.targetVal = String(val);
+  node.textContent = val.toLocaleString();
+}
+
 function animateAllStatCounters() {
   if (statsAnimated) return;
   statsAnimated = true;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const saintsTarget = SAINTS.length;
   const miraclesTarget = getTotalMiracles();
-  const catalogTarget = catalogState.loaded ? catalogState.entries.length : parseInt((el('stat-catalog')?.textContent || '0').replace(/,/g, ''), 10);
-  animateCounter(el('stat-saints'), saintsTarget, 1000);
-  animateCounter(el('stat-miracles'), miraclesTarget, 1150);
-  animateCounter(el('stat-catalog'), catalogTarget, 1500);
+  const catalogTarget = catalogState.loaded ? catalogState.entries.length : 14487;
+  animateCounter(el('stat-saints'), saintsTarget, 900);
+  animateCounter(el('stat-miracles'), miraclesTarget, 1000);
+  animateCounter(el('stat-catalog'), catalogTarget, 1250);
+}
+
+// =====================================================================
+// PROVENANCE & SOURCE ENGINE (Pope · Book/Scripture · Origin · Link)
+// Strictly grounded in repo data — never fabricates Church approvals
+// =====================================================================
+const papalCanonMap = new Map();
+function normalizeSaintKey(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/^(saint|st\.?|blessed|bl\.?|venerable|pope|our lady of)\s+/i, '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+async function loadPapalProvenance() {
+  try {
+    const resp = await fetch('./data/papal-canonizations.json?v=20261230i');
+    if (!resp.ok) return;
+    const data = await resp.json();
+    for (const r of (data.records || [])) {
+      const k = normalizeSaintKey(r.name);
+      if (k && !papalCanonMap.has(k)) papalCanonMap.set(k, r);
+    }
+  } catch {
+    // Graceful fallback to inline saint.canonized text
+  }
+}
+
+const SCRIPTURE_REF_RE = /\b(?:(?:1|2|3|I|II|III)\s+)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Tobit|Judith|Esther|Maccabees|Job|Psalms?|Proverbs|Ecclesiastes|Song of Songs|Wisdom|Sirach|Isaiah|Jeremiah|Lamentations|Baruch|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation|Gospel of [A-Z][a-z]+)(?:\s+\d{1,3}(?:[:.,]\d{1,3}(?:[–-]\d{1,3})?)?)?\b/g;
+
+function extractBookRefs(text) {
+  const hits = String(text || '').match(SCRIPTURE_REF_RE) || [];
+  const seen = new Set();
+  const out = [];
+  for (const h of hits) {
+    const clean = h.trim();
+    if (!seen.has(clean.toLowerCase())) {
+      seen.add(clean.toLowerCase());
+      out.push(clean);
+    }
+  }
+  return out.slice(0, 3);
+}
+
+function getSaintProvenance(saint) {
+  const rec = papalCanonMap.get(normalizeSaintKey(saint.name)) || papalCanonMap.get(normalizeSaintKey(saint.fullName));
+  const canonText = String(saint.canonized || '');
+  const popeMatch = rec?.pope || (canonText.match(/Pope\s+(?:St\.\s+|Saint\s+|Blessed\s+)?[A-Z][a-z]+(?:\s+[IVX]+)?/i)?.[0] || '');
+  const authority = rec
+    ? `${rec.pope}${rec.date ? ` (${rec.date})` : ''}`
+    : canonText || 'See linked source record';
+  const scriptureHits = extractBookRefs([
+    ...(saint.story || []),
+    ...(saint.miracles || []).map((m) => `${m.title || ''} ${m.description || ''} ${m.date || ''} ${m.explanation || ''}`),
+    saint.quote?.source || ''
+  ].join(' '));
+  const bookOrDoc = scriptureHits.length
+    ? scriptureHits.join('; ')
+    : (saint.sourceTitle || 'Historical reference archive');
+  const whereFrom = [saint.origin, saint.region].filter(Boolean).join(' · ') || 'See source record';
+  const shortPope = popeMatch || (/pre[- ]?congregation/i.test(canonText) ? 'Pre-Congregation' : /tradition/i.test(canonText) ? 'Traditional' : /blessed/i.test(canonText) ? 'Beatified (see source)' : 'Catholic Record');
+  const shortBook = scriptureHits[0] || (String(saint.sourceTitle || '').replace(/^Wikipedia\s*[—–-]\s*/i, '').slice(0, 34) || 'Source Archive');
+  return {
+    authority,
+    shortPope,
+    bookOrDoc,
+    shortBook,
+    whereFrom,
+    decreeUrl: rec?.url || '',
+    sourceUrl: saint.sourceUrl || '',
+    sourceLabel: saint.sourceTitle || 'Reference Page'
+  };
+}
+
+function getMiracleProvenance(saint, m) {
+  const refs = extractBookRefs(`${m.title || ''} ${m.date || ''} ${m.description || ''} ${m.explanation || ''}`);
+  const sourceUrl = m.sourceUrl || saint.sourceUrl || '';
+  const whereFrom = saint.origin || saint.region || '';
+  return {
+    book: refs.length ? refs.join(', ') : (saint.sourceTitle || 'Encyclopedia / Historical Record'),
+    whereFrom,
+    sourceUrl
+  };
 }
 
 function initInteractiveMotion(reducedMotion) {
@@ -728,6 +832,7 @@ function renderDirectory() {
     const era = getEraLabel(saint.era);
     const mCount = (saint.miracles || []).length;
     const isSaved = savedSaintsSet.has(saint.id);
+    const prov = getSaintProvenance(saint);
     return `
       <article class="saint-card" data-open-saint="${escapeHtml(saint.id)}" role="button" tabindex="0" aria-label="Read about ${escapeHtml(saint.name)}">
         <div class="saint-portrait${!saint.image ? ' is-fallback' : ''}">
@@ -751,6 +856,10 @@ function renderDirectory() {
           <p class="saint-card-title">${escapeHtml(saint.title)}</p>
           <p class="saint-card-dates">${escapeHtml(saint.lived)}${saint.origin && !saint.title.toLowerCase().includes(saint.origin.toLowerCase().slice(0, 16)) && !saint.origin.toLowerCase().includes(saint.title.toLowerCase().slice(0, 16)) ? ` &middot; ${escapeHtml(saint.origin)}` : ''}</p>
           <p class="saint-card-summary">${formatRichText(saint.shortSummary)}</p>
+          <div class="saint-card-prov" title="Authority and source reference">
+            <span><strong>Authority:</strong> ${escapeHtml(prov.shortPope)}</span>
+            <span><strong>Source:</strong> ${escapeHtml(prov.shortBook)}</span>
+          </div>
           <div class="patron-row">
             ${(saint.patronage || []).slice(0, 3).map((p) => `<span class="patron-tag">${escapeHtml(p)}</span>`).join('')}
           </div>
@@ -1354,6 +1463,32 @@ function openSaintModal(saintId, pushHash = true) {
     </div>
 
     <div class="modal-body">
+      ${(() => {
+        const prov = getSaintProvenance(saint);
+        return `
+          <section class="provenance-ledger" aria-label="Source and provenance">
+            <div class="provenance-head">
+              <span class="provenance-eyebrow">&#10022; WHERE THIS RECORD COMES FROM</span>
+              ${prov.decreeUrl ? `<a class="provenance-link" href="${safeHttpUrl(prov.decreeUrl)}" target="_blank" rel="noopener noreferrer">Papal List &nearr;</a>` : (prov.sourceUrl ? `<a class="provenance-link" href="${safeHttpUrl(prov.sourceUrl)}" target="_blank" rel="noopener noreferrer">Primary Record &nearr;</a>` : '')}
+            </div>
+            <dl class="provenance-grid">
+              <div>
+                <dt>Pope / Authority</dt>
+                <dd>${escapeHtml(prov.authority)}</dd>
+              </div>
+              <div>
+                <dt>Book / Scripture / Source</dt>
+                <dd>${escapeHtml(prov.bookOrDoc)}</dd>
+              </div>
+              <div>
+                <dt>Where From / Origin</dt>
+                <dd>${escapeHtml(prov.whereFrom)}</dd>
+              </div>
+            </dl>
+          </section>
+        `;
+      })()}
+
       <section class="prose-section">
         <h3>The Life &amp; Story</h3>
         <div class="prose-text">
@@ -1365,6 +1500,7 @@ function openSaintModal(saintId, pushHash = true) {
         <h3>Recorded Miracles &amp; Explanations</h3>
         ${saint.miracles.map((m) => {
           const isCanon = /canonization|verified/i.test(m.type);
+          const mProv = getMiracleProvenance(saint, m);
           return `
             <article class="miracle-item">
               <div class="miracle-head">
@@ -1376,7 +1512,11 @@ function openSaintModal(saintId, pushHash = true) {
               <div class="miracle-explanation">
                 <strong>Explanation &amp; Source Context</strong>
                 ${escapeHtml(m.explanation)}
-                ${(m.sourceUrl || saint.sourceUrl) ? `<div style="margin-top:8px;"><a class="link-subtle" href="${safeHttpUrl(m.sourceUrl || saint.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source for this entry &nearr;</a></div>` : ''}
+                <div class="miracle-prov-row">
+                  <span><strong>Book / Source:</strong> ${escapeHtml(mProv.book)}</span>
+                  ${mProv.whereFrom ? `<span><strong>Origin:</strong> ${escapeHtml(mProv.whereFrom)}</span>` : ''}
+                  ${mProv.sourceUrl ? `<a class="link-subtle" href="${safeHttpUrl(mProv.sourceUrl)}" target="_blank" rel="noopener noreferrer">Open source &nearr;</a>` : ''}
+                </div>
               </div>
             </article>
           `;
@@ -1983,7 +2123,7 @@ async function initCatalog10k() {
     catalogState.loaded = true;
 
     const totalStr = catalogState.entries.length.toLocaleString();
-    if (el('stat-catalog')) el('stat-catalog').textContent = totalStr;
+    setStatExact('stat-catalog', catalogState.entries.length);
     if (el('catalog-total-eyebrow')) el('catalog-total-eyebrow').textContent = totalStr;
     renderCatalog10k();
   } catch {
@@ -2052,15 +2192,8 @@ async function loadExtendedSaints() {
     if (added === 0) return;
 
     const saintsStr = SAINTS.length.toLocaleString();
-    const miraclesStr = getTotalMiracles().toLocaleString();
-    if (el('stat-saints')) {
-      el('stat-saints').dataset.targetVal = String(SAINTS.length);
-      el('stat-saints').textContent = saintsStr;
-    }
-    if (el('stat-miracles')) {
-      el('stat-miracles').dataset.targetVal = String(getTotalMiracles());
-      el('stat-miracles').textContent = miraclesStr;
-    }
+    setStatExact('stat-saints', SAINTS.length);
+    setStatExact('stat-miracles', getTotalMiracles());
     const catStr = catalogState.loaded ? catalogState.entries.length.toLocaleString() : '14,487';
     const subD = document.querySelector('.ai-sub-desktop');
     const subM = document.querySelector('.ai-sub-mobile');
@@ -2270,32 +2403,6 @@ function initNorthfoldInteractions() {
     });
     railLinks.forEach((a) => a.addEventListener('click', () => setRailActive(a.dataset.rail)));
   }
-
-  // Smooth animated stat counters on scroll into view
-  const statsWrap = document.querySelector('.nf-stats-list');
-  if (statsWrap && !prefersReduced && 'IntersectionObserver' in window) {
-    const numObs = new IntersectionObserver((entries, obs) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      obs.disconnect();
-      statsWrap.querySelectorAll('strong').forEach((node) => {
-        const target = parseInt(String(node.textContent || '').replace(/[^\d]/g, ''), 10);
-        if (!Number.isFinite(target) || target <= 0) return;
-        const start = performance.now();
-        const dur = target > 5000 ? 1150 : 880;
-        const step = (now) => {
-          const p = Math.min(1, (now - start) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          const latestTarget = parseInt(String(node.dataset.targetVal || target), 10) || target;
-          node.textContent = Math.round(latestTarget * eased).toLocaleString();
-          if (p < 1) window.requestAnimationFrame(step);
-          else node.textContent = latestTarget.toLocaleString();
-        };
-        node.dataset.targetVal = String(target);
-        window.requestAnimationFrame(step);
-      });
-    }, { threshold: 0.25 });
-    numObs.observe(statsWrap);
-  }
 }
 
 function init() {
@@ -2336,6 +2443,7 @@ function init() {
     }, 380);
   }
   void fetchLiveSiteConfig();
+  void loadPapalProvenance().then(() => { renderDirectory(); });
   void loadExtendedSaints();
   void initCatalog10k();
 

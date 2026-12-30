@@ -8309,3 +8309,360 @@ body::before,
     background: none !important;
   }
 }
+
+
+/* =====================================================================
+   v8.1 — GLOWING SAINT THOMAS KERALA CROSS BACKDROP,
+          POPE / BOOK / ORIGIN PROVENANCE LEDGER,
+          & BOOK-GRADE SACRED READING TYPOGRAPHY
+   ===================================================================== */
+
+/* 1. Fixed Full-Viewport Glowing Saint Thomas Kerala Cross (Mar Thoma Sliba) */
+.sacred-cross-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sacred-cross-halo {
+  position: absolute;
+  width: min(76vw, 760px);
+  height: min(76vw, 760px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 196, 114, 0.22) 0%,
+    rgba(255, 86, 48, 0.09) 34%,
+    transparent 68%
+  );
+  filter: blur(42px);
+  animation: sacredCrossBreath 8s ease-in-out infinite;
+}
+
+.sacred-sun-shafts {
+  position: absolute;
+  inset: -12% -8%;
+  background:
+    conic-gradient(
+      from 200deg at 50% 18%,
+      transparent 0deg,
+      rgba(232, 196, 114, 0.055) 14deg,
+      transparent 30deg,
+      rgba(232, 196, 114, 0.04) 48deg,
+      transparent 66deg
+    );
+  pointer-events: none;
+}
+
+.sacred-cross-backdrop img {
+  position: relative;
+  height: min(76vh, 690px);
+  width: auto;
+  max-width: 82vw;
+  object-fit: contain;
+  opacity: 0.26;
+  filter:
+    sepia(0.92)
+    saturate(1.9)
+    hue-rotate(-8deg)
+    brightness(0.98)
+    drop-shadow(0 0 28px rgba(232, 196, 114, 0.52))
+    drop-shadow(0 0 72px rgba(255, 76, 42, 0.22));
+  animation: sacredCrossBreath 8s ease-in-out infinite;
+}
+
+@keyframes sacredCrossBreath {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.24; }
+  50% { transform: scale(1.028) translateY(-4px); opacity: 0.34; }
+}
+
+.sacred-cross-halo {
+  animation-name: sacredHaloBreath;
+}
+@keyframes sacredHaloBreath {
+  0%, 100% { transform: scale(0.96); opacity: 0.72; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* Light mode: graceful antique-bronze watermark */
+[data-theme="light"] .sacred-cross-backdrop img {
+  opacity: 0.08;
+  filter: sepia(0.85) saturate(1.2) brightness(0.45);
+  animation: none;
+}
+[data-theme="light"] .sacred-cross-halo,
+[data-theme="light"] .sacred-sun-shafts {
+  display: none;
+}
+
+/* Ensure main content layers cleanly over the Cross with translucent obsidian so the Cross glows through EVERY section! */
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+[data-theme="dark"] .cinema-hero {
+  background: rgba(7, 7, 10, 0.58) !important;
+}
+[data-theme="dark"] .nf-hero-scrim {
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 42%, transparent 25%, rgba(7, 7, 10, 0.62) 100%),
+    linear-gradient(to top, rgba(7, 7, 10, 0.90) 0%, rgba(7, 7, 10, 0.58) 34%, rgba(7, 7, 10, 0.10) 68%, rgba(7, 7, 10, 0.38) 100%) !important;
+}
+[data-theme="dark"] .section {
+  background: rgba(8, 8, 12, 0.78) !important;
+  backdrop-filter: blur(2px);
+}
+[data-theme="dark"] .section.section-alt {
+  background: rgba(13, 13, 19, 0.80) !important;
+}
+[data-theme="dark"] .site-footer {
+  background: rgba(7, 7, 10, 0.88) !important;
+}
+
+/* Give hero outer orbital ring clean breathing room away from H1 */
+@media (min-width: 900px) {
+  .cinema-orbital-outer {
+    width: 470px !important;
+    height: 470px !important;
+  }
+  .cinema-orbital-inner {
+    width: 340px !important;
+    height: 340px !important;
+  }
+}
+
+/* 2. Sacred Star Hairline Dividers between Sections */
+.section::after {
+  content: '\2726';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  font-size: 0.78rem;
+  color: rgba(232, 196, 114, 0.72);
+  background: #08080C;
+  padding: 0 12px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 3;
+}
+[data-theme="light"] .section::after {
+  color: #9A7530;
+  background: var(--bg);
+}
+
+/* 3. Book-Grade Sacred Reading Comfort & High Contrast (>10:1) */
+[data-theme="dark"] {
+  --ink: #F7F4EC;
+  --ink-soft: #D8D4C9;
+  --ink-muted: #A6A298;
+}
+.section-sub,
+.manifesto-body {
+  font-size: 1.02rem !important;
+  line-height: 1.68 !important;
+  max-width: 66ch !important;
+  color: var(--ink-soft) !important;
+}
+.artwork-desc,
+.saint-card-summary {
+  font-family: var(--font-prose) !important;
+  font-size: 0.94rem !important;
+  line-height: 1.64 !important;
+  color: var(--ink-soft) !important;
+}
+.bible-verses {
+  font-family: var(--font-prose) !important;
+  font-size: var(--bible-size, 1.15rem) !important;
+  line-height: 1.92 !important;
+  max-height: 70vh !important;
+  padding: 28px 34px !important;
+  color: var(--ink) !important;
+}
+.verse-line {
+  padding: 2px 6px;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.verse-line:hover {
+  background: rgba(232, 196, 114, 0.08);
+  border-left-color: #E6BE73;
+}
+.verse-num {
+  color: #E6BE73 !important;
+  font-weight: 700 !important;
+  margin-right: 4px;
+}
+
+/* Modal Optimal Reading Measure & Illuminated Drop-Cap */
+.modal-body {
+  padding: 36px 40px !important;
+}
+.prose-section {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+.prose-text p {
+  font-family: var(--font-prose) !important;
+  font-size: 1.06rem !important;
+  line-height: 1.78 !important;
+  color: var(--ink-soft) !important;
+  margin-bottom: 1.15em !important;
+}
+.prose-text p:first-of-type::first-letter {
+  font-family: var(--font-serif-display);
+  font-size: 3.1em;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  padding-right: 8px;
+  padding-top: 4px;
+  color: #E6BE73;
+}
+[data-theme="light"] .prose-text p:first-of-type::first-letter {
+  color: #9A7530;
+}
+.detail-quote blockquote {
+  font-family: var(--font-serif-display) !important;
+  font-style: italic !important;
+  font-size: 1.24rem !important;
+  line-height: 1.48 !important;
+}
+@media (max-width: 600px) {
+  .modal-body {
+    padding: 22px 18px !important;
+  }
+  .bible-verses {
+    padding: 20px 16px !important;
+  }
+}
+
+/* 4. Provenance Ledger (Pope · Book / Scripture · Where From) */
+.provenance-ledger {
+  max-width: 68ch;
+  margin: 0 auto 30px;
+  padding: 18px 22px;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 196, 114, 0.34);
+  background: linear-gradient(135deg, rgba(232, 196, 114, 0.08), rgba(255, 68, 38, 0.04));
+}
+[data-theme="light"] .provenance-ledger {
+  border-color: rgba(154, 117, 48, 0.35);
+  background: rgba(154, 117, 48, 0.06);
+}
+.provenance-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.provenance-eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #E6BE73;
+  text-transform: uppercase;
+}
+[data-theme="light"] .provenance-eyebrow {
+  color: #8B262B;
+}
+.provenance-link {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #FF6B52 !important;
+  text-decoration: none;
+}
+.provenance-link:hover {
+  text-decoration: underline;
+}
+.provenance-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 640px) {
+  .provenance-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+.provenance-grid dt {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+.provenance-grid dd {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.saint-card-prov {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: rgba(232, 196, 114, 0.06);
+  border-left: 2px solid rgba(232, 196, 114, 0.55);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.saint-card-prov strong {
+  color: #E6BE73;
+  font-weight: 600;
+}
+[data-theme="light"] .saint-card-prov {
+  background: rgba(154, 117, 48, 0.07);
+  border-left-color: #9A7530;
+}
+[data-theme="light"] .saint-card-prov strong {
+  color: #7A5B22;
+}
+
+.miracle-prov-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.miracle-prov-row strong {
+  color: #E6BE73;
+}
+[data-theme="light"] .miracle-prov-row strong {
+  color: #8B262B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sacred-cross-backdrop img,
+  .sacred-cross-halo {
+    animation: none !important;
+  }
+}
