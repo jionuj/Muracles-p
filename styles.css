@@ -8666,3 +8666,12 @@ main,
     animation: none !important;
   }
 }
+
+/* v8.1.1: Guarantee modals sit strictly above sticky header, chapter rail & FABs */
+.modal-backdrop {
+  z-index: 1200 !important;
+}
+.modal-sheet {
+  position: relative;
+  z-index: 1201;
+}

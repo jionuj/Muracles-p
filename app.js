@@ -1746,9 +1746,9 @@ function bindEvents() {
     }
     if (e.key === 'Escape') {
       const adminModal = el('admin-modal');
-      if (adminModal && !adminModal.hidden) return;
+      if (adminModal && adminModal.classList.contains('open')) return;
       if (el('lang-modal')?.classList.contains('open')) closeLangModal();
-      else if (state.activeSaintId || state.activeUniversalTitle) closeSaintModal();
+      else if (el('saint-modal')?.classList.contains('open')) closeSaintModal();
     } else if (e.key === 'ArrowRight' && state.activeSaintId) {
       navigateModal(1);
     } else if (e.key === 'ArrowLeft' && state.activeSaintId) {
