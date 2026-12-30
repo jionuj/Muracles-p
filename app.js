@@ -2074,11 +2074,18 @@ function initNorthfoldInteractions() {
   const prevBtn = el('gallery-prev-btn');
   const nextBtn = el('gallery-next-btn');
   const gallery = el('spotlight-gallery');
+  const slideGallery = (dir) => {
+    if (!gallery) return;
+    const card = gallery.querySelector('.artwork-card');
+    const step = card ? Math.round(card.getBoundingClientRect().width + 20) : 356;
+    const nextLeft = Math.max(0, Math.min(gallery.scrollWidth - gallery.clientWidth, gallery.scrollLeft + dir * step));
+    gallery.scrollTo({ left: nextLeft, behavior: 'smooth' });
+  };
   if (prevBtn && gallery) {
-    prevBtn.addEventListener('click', () => gallery.scrollBy({ left: -360, behavior: 'smooth' }));
+    prevBtn.addEventListener('click', (e) => { e.preventDefault(); slideGallery(-1); });
   }
   if (nextBtn && gallery) {
-    nextBtn.addEventListener('click', () => gallery.scrollBy({ left: 360, behavior: 'smooth' }));
+    nextBtn.addEventListener('click', (e) => { e.preventDefault(); slideGallery(1); });
   }
 
   const viewport = el('nf-spiral-viewport');
@@ -2092,26 +2099,27 @@ function initNorthfoldInteractions() {
   let angle = 0;
   let velocity = 0;
   let isDragging = false;
+  let heroVisible = true;
   let startX = 0;
   let dragDist = 0;
   let lastX = 0;
 
   function layoutCards() {
     const mobile = window.innerWidth < 680;
-    const radiusX = mobile ? Math.min(112, window.innerWidth * 0.29) : Math.min(285, window.innerWidth * 0.22);
-    const radiusZ = mobile ? 88 : 195;
-    const yStep = mobile ? 32 : 48;
+    const radiusX = mobile ? Math.min(108, window.innerWidth * 0.28) : Math.min(220, window.innerWidth * 0.16);
+    const radiusZ = mobile ? 80 : 185;
+    const yStep = mobile ? 20 : 42;
     const centerY = ((total - 1) * yStep) * 0.5;
 
     cards.forEach((card, idx) => {
       const theta = ((idx / total) * Math.PI * 2) + angle;
       const x = Math.sin(theta) * radiusX;
       const z = Math.cos(theta) * radiusZ;
-      const y = (idx * yStep) - centerY + Math.sin(theta * 0.5) * (mobile ? 8 : 12);
-      const rotY = (theta * 180 / Math.PI) * 0.26;
-      const rotZ = Math.sin(theta) * (mobile ? 3.5 : 5.5);
-      const scale = (mobile ? 0.72 : 0.76) + ((z + radiusZ) / (radiusZ * 2)) * 0.30;
-      const opacity = z < -30 ? 0.22 : (0.48 + ((z + radiusZ) / (radiusZ * 2)) * 0.52);
+      const y = (idx * yStep) - centerY + Math.sin(theta * 0.5) * (mobile ? 6 : 10);
+      const rotY = (theta * 180 / Math.PI) * 0.24;
+      const rotZ = Math.sin(theta) * (mobile ? 3 : 5);
+      const scale = (mobile ? 0.72 : 0.74) + ((z + radiusZ) / (radiusZ * 2)) * 0.28;
+      const opacity = z < -35 ? 0.20 : (0.50 + ((z + radiusZ) / (radiusZ * 2)) * 0.50);
       const zIndex = Math.round(z + 300);
 
       card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
@@ -2122,16 +2130,32 @@ function initNorthfoldInteractions() {
 
   let rafId = null;
   function tick() {
+    if (!heroVisible && !isDragging) {
+      rafId = null;
+      return;
+    }
     if (!isDragging) {
       if (Math.abs(velocity) > 0.0002) {
         angle += velocity;
         velocity *= 0.94;
       } else if (!prefersReduced) {
-        angle += 0.0024;
+        angle += 0.0022;
       }
     }
     layoutCards();
     rafId = window.requestAnimationFrame(tick);
+  }
+  function ensureTick() {
+    if (!rafId) rafId = window.requestAnimationFrame(tick);
+  }
+
+  const heroEl = el('nf-hero');
+  if (heroEl && 'IntersectionObserver' in window) {
+    const hObs = new IntersectionObserver((entries) => {
+      heroVisible = entries.some((e) => e.isIntersecting);
+      if (heroVisible) ensureTick();
+    }, { threshold: 0.02 });
+    hObs.observe(heroEl);
   }
 
   viewport.addEventListener('pointerdown', (e) => {
@@ -2142,6 +2166,7 @@ function initNorthfoldInteractions() {
     dragDist = 0;
     velocity = 0;
     viewport.classList.add('is-dragging');
+    ensureTick();
   });
   window.addEventListener('pointermove', (e) => {
     if (!isDragging) return;
@@ -2167,7 +2192,7 @@ function initNorthfoldInteractions() {
 
   window.addEventListener('resize', layoutCards, { passive: true });
   layoutCards();
-  if (!rafId) rafId = window.requestAnimationFrame(tick);
+  ensureTick();
 
   // Northfold signature trailing vermilion cursor ring (desktop fine pointer only)
   if (!prefersReduced && window.matchMedia?.('(pointer: fine)').matches && !document.getElementById('nf-cursor-ring')) {
