@@ -2634,17 +2634,24 @@ function initAdminStudio() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
       }, 10000);
-      const data = await resp.json().catch(() => ({}));
+      const contentType = resp.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await resp.json().catch(() => ({}))
+        : {};
       if (!resp.ok || !data.token) {
         if (loginStatus) {
           loginStatus.className = 'admin-status is-error';
-          loginStatus.textContent = data.error || 'Invalid credentials or Worker not yet configured.';
+          loginStatus.textContent = data.error || (
+            !contentType.includes('application/json')
+              ? 'Admin Worker returned an HTML page instead of the JSON API. Paste cloudflare/admin-worker.js into your Worker, or click "Open Direct Worker Login ↗" below.'
+              : 'Invalid credentials or Worker not yet configured.'
+          );
         }
         return;
       }
       adminSessionToken = data.token;
       try { localStorage.setItem('mp_admin_worker_ready', '1'); } catch {}
-      el('admin-pass').value = '';
+      if (el('admin-pass')) el('admin-pass').value = '';
       loginForm.hidden = true;
       dash.hidden = false;
       if (data.config) {
@@ -2653,10 +2660,14 @@ function initAdminStudio() {
         if (el('cfg-lead')) el('cfg-lead').value = data.config.lead || '';
         if (el('cfg-spotlight')) el('cfg-spotlight').value = data.config.spotlight || '';
       }
+      if (saveStatus && data.kvBound === false) {
+        saveStatus.className = 'admin-status is-error';
+        saveStatus.textContent = 'Signed in, but KV binding SITE_CONFIG is not attached yet — publishing edits requires binding SITE_CONFIG in Cloudflare.';
+      }
     } catch {
       if (loginStatus) {
         loginStatus.className = 'admin-status is-error';
-        loginStatus.textContent = 'Admin Worker is not deployed yet. Deploy the Cloudflare Worker script with your private secret password to enable live login & editing.';
+        loginStatus.textContent = 'Could not reach the Admin Worker JSON API (CORS or format mismatch). Replace miraclesproof-admin with cloudflare/admin-worker.js, or click "Open Direct Worker Login ↗" below.';
       }
     }
   });

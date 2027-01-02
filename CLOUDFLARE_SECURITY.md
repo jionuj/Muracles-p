@@ -83,3 +83,9 @@ Currently `CAA` has **0 records** and `_dmarc.miraclesp.xyz` still sends reports
 
 ## 5. Optional: Move Hosting to Cloudflare Workers Static Assets
 Cloudflare recommends **Workers + Workers Static Assets** for static sites when you want edge-native `_headers` enforcement, zero origin-header leakage, and unified Worker APIs (`miraclesproof-ai` + static site under one account).
+
+---
+
+## 6. Admin Studio Worker (`miraclesproof-admin`)
+If `https://miraclesp.xyz/#admin` shows a CORS or JSON API mismatch error, replace the Worker code in **Cloudflare Dashboard → Workers & Pages → `miraclesproof-admin`** with [`cloudflare/admin-worker.js`](./cloudflare/admin-worker.js) and follow the 3-step setup guide in [`cloudflare/README.md`](./cloudflare/README.md).
+

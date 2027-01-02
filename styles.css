@@ -5717,6 +5717,36 @@ section[id] {
   width: 100%;
   justify-content: center;
 }
+.admin-alt-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.admin-alt-link:hover,
+.admin-alt-link:focus-visible {
+  border-color: var(--ember);
+  color: var(--ink);
+  background: rgba(255, 82, 54, 0.08);
+}
+[data-theme="light"] .admin-alt-link {
+  border-color: rgba(58, 42, 28, 0.22);
+  color: var(--ink-soft);
+}
+[data-theme="light"] .admin-alt-link:hover,
+[data-theme="light"] .admin-alt-link:focus-visible {
+  border-color: var(--ember);
+  color: var(--ink);
+}
 
 
 
